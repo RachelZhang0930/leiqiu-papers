@@ -32,46 +32,61 @@
     @media(max-width:850px){.library-stats{order:2;width:100%;padding:3px 0}}
     @media(max-width:850px){.library-refresh{margin-left:auto}}
     .copyright-note{display:block;margin-top:16px;padding-top:10px;line-height:1.5}
-    .copyright-note h2{margin:0 0 4px;color:var(--ink);font-size:13px}
-    .copyright-note p{max-width:95ch;margin:0 0 4px;font-size:12px}
+    .copyright-note h2{margin:0 0 3px;color:var(--ink);font-size:12px}
+    .copyright-note p{max-width:95ch;margin:0 0 3px;font-size:11px}
     .copyright-note p:last-child{margin-bottom:0}
-    .library-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+    .library-bottom{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:24px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
     .library-bottom .copyright-note{border:0;margin:0;padding:0}
     #libraryPages{margin-top:16px}
     #libraryPages:empty{display:none}
     @media(max-width:760px){.library-bottom{grid-template-columns:1fr;gap:14px}.library-bottom .wechat{justify-self:start}}
+  
+    .compact-filters{display:none}
+    .filter-panel{margin-top:0;border-radius:16px}
+    .resource-row{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 16px}
+    .resource-row:first-child{border-top:0}
+    .resource-row .title-text b{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+    .resource-row>.btn{grid-column:2;grid-row:1;white-space:nowrap}
+    @media(max-width:850px){
+      .compact-ready .filter-grid{display:none}
+      .compact-ready .compact-filters{display:block}
+      .filter-panel{padding:10px}
+      .compact-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+      .compact-tab{min-width:0;min-height:44px;padding:3px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .compact-tab[aria-expanded=true],.compact-tab.selected{color:var(--sage-dark);background:var(--sage-soft)}
+      .compact-options{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px;border-top:1px solid var(--line);margin-top:5px}
+      .compact-options .chosen{background:var(--sage-soft);color:var(--sage-dark)}
+    }
   </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 6c5-2 9-.7 13 3v18c-4-3.3-8-4.3-13-2V6Zm26 0c-5-2-9-.7-13 3v18c4-3.3 8-4.3 13-2V6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>蕾丘英语</div>
-    <p class="library-stats">慢慢收集试卷中</p>
     <button id="refreshLibrary" class="btn secondary small library-refresh" type="button">点击刷新查看最新试卷</button>
   </header>
 
   <main id="libraryView">
-    <section class="hero"><h1>蕾丘试卷资源库</h1><p>只分享获授权资料</p><div class="leaf"></div><div class="paper-art"></div></section>
     <section class="panel filter-panel" aria-label="资源筛选">
+      <div class="compact-filters"><div id="compactTabs" class="compact-tabs"></div><div id="compactOptions" class="compact-options hidden"></div></div>
       <div class="filter-grid">
         <div class="field"><label for="gradeFilter">年级</label><select id="gradeFilter"><option value="">全部年级</option><option>六年级</option><option>七年级</option><option>八年级</option><option>九年级</option><option>高一</option><option>高二</option><option>高三</option></select></div>
         <div class="field"><label for="subjectFilter">科目</label><select id="subjectFilter"><option value="">全部科目</option><option>语文</option><option>数学</option><option>英语</option><option>物理</option><option>化学</option></select></div>
-        <div class="field"><label for="yearFilter">学年</label><select id="yearFilter"><option value="">全部学年</option><option>2026-2027学年</option><option>2025-2026学年</option><option>2024-2025学年</option><option>2023-2024学年</option></select></div>
-        <div class="field"><label for="semesterFilter">学期</label><select id="semesterFilter"><option value="">全部学期</option><option>上学期</option><option>下学期</option><option>待确认</option></select></div>
+        <div class="field"><label for="yearFilter">学年</label><select id="yearFilter"><option value="">全部学年</option><option value="2026-2027学年">26-27</option><option value="2025-2026学年">25-26</option><option value="2024-2025学年">24-25</option><option value="2023-2024学年">23-24</option></select></div>
+        <div class="field"><label for="semesterFilter">学期</label><select id="semesterFilter"><option value="">全部学期</option><option>上学期</option><option>下学期</option></select></div>
         <div class="field"><label for="examFilter">考试类型</label><select id="examFilter"><option value="">全部类型</option></select></div>
       </div>
     </section>
-    <div class="list-meta"><strong id="resultCount">0 份资源</strong><label class="sort">排序：<select id="sortSelect"><option value="latest">最新发布</option><option value="title">名称排序</option></select></label></div>
-    <section class="resource-list" aria-live="polite"><div class="resource-head"><span>资源名称</span><span>文件</span><span>格式</span><span>操作</span></div><div id="resourceRows"></div></section>
+    <div class="list-meta"><strong id="resultCount">0 份资源</strong></div>
+    <section class="resource-list" aria-live="polite"><div id="resourceRows"></div></section>
     <div id="emptyState" class="panel hidden" style="text-align:center;color:var(--muted);margin-top:12px">没有符合当前筛选条件的资源</div>
     <nav class="pages" id="libraryPages" aria-label="试卷分页"></nav>
     <div class="library-bottom">
+    <aside class="wechat"><div><b>初高中线上小班课</b><span>每班 6–8 人 · 精准提分<br>欢迎扫码咨询课程</span></div><button type="button" class="wechat-qr" aria-label="放大微信二维码" onclick="document.getElementById('wechatDialog').showModal()"><img src="wechat-qr.jpg" alt="蕾丘微信二维码"></button></aside>
     <footer class="legal copyright-note" aria-labelledby="copyright-title">
       <h2 id="copyright-title">试卷分享与版权说明</h2>
       <p>本站试卷供学习参考，免费下载，无需报名课程。来自学习交流群或其他第三方渠道的资料，仅在取得公开分享授权或依法可以公开传播时提供下载。相关著作权归各权利人所有。</p>
-      <p>如权利人对资料的授权、署名或使用方式有异议，请通过页面微信联系我们，并提供试卷名称、页面链接及相关权属信息。收到后，我们会及时核实，并视情况暂停下载、更正署名或下架。</p>
     </footer>
-    <aside class="wechat"><div><b>初高中线上小班课</b><span>每班 6–8 人 · 精准提分<br>欢迎扫码咨询课程</span></div><button type="button" class="wechat-qr" aria-label="放大微信二维码" onclick="document.getElementById('wechatDialog').showModal()"><img src="wechat-qr.jpg" alt="蕾丘微信二维码"></button></aside>
     </div>
   </main>
 
@@ -112,7 +127,7 @@ function detectExam(title) {
 }
 resources = resources.map(item => ({...item, exam:displayExam(item.exam)}));
 const options={grade:['待确认','六年级','七年级','八年级','九年级','高一','高二','高三'],subject:['英语'],year:['待确认','2026-2027学年','2025-2026学年','2024-2025学年','2023-2024学年'],semester:['待确认','上学期','下学期'],exam:['待确认',...examTypes]};
-for (const type of examTypes) document.querySelector('#examFilter').add(new Option(type));
+for (const type of examTypes) document.querySelector('#examFilter').add(new Option(type.replace(/考$/,''),type));
 function save(){localStorage.setItem('leiqiu_resources',JSON.stringify(resources))}
 function showNotice(text){const n=$('#notice');n.textContent=text;n.classList.remove('hidden');setTimeout(()=>n.classList.add('hidden'),2600)}
 function go(view){const lib=view==='library';$('#libraryView').classList.toggle('hidden',!lib);$('#adminView').classList.toggle('hidden',lib);$('#libraryNav').classList.toggle('active',lib);$('#adminNav').classList.toggle('active',!lib);if(lib)renderLibrary();else renderAdmin();window.scrollTo({top:0})}
@@ -142,7 +157,53 @@ function renderPagination(pageCount) {
   nav.append(status);
   add('下一页',currentPage+1,currentPage===pageCount);
 }
-function renderLibrary(){let rows=[...resources];const map={grade:'#gradeFilter',subject:'#subjectFilter',year:'#yearFilter',semester:'#semesterFilter',exam:'#examFilter'};Object.entries(map).forEach(([k,id])=>{const v=$(id).value;if(v)rows=rows.filter(r=>r[k]===v)});rows.sort($('#sortSelect').value==='title'?(a,b)=>a.title.localeCompare(b.title,'zh'):(a,b)=>b.date.localeCompare(a.date));$('#resultCount').textContent=`${rows.length} 份资源`;const pageCount=Math.ceil(rows.length/pageSize);currentPage=Math.min(currentPage,Math.max(1,pageCount));renderPagination(pageCount);const start=(currentPage-1)*pageSize;$('#resourceRows').innerHTML=rows.slice(start,start+pageSize).map(r=>`<div class="resource-row"><div class="resource-title"><div class="doc-icon">${r.format}</div><div class="title-text"><b>${escapeHtml(r.title)}</b><span>${r.grade} · ${r.subject} · ${r.year} · ${r.semester} · ${r.exam}</span></div></div><span class="tag student">${r.fileCount ? r.fileCount + " 个文件" : "演示记录"}</span><span class="format ${formatClass(r.format)}">${r.format}</span><button class="btn primary small" onclick="downloadResource('${r.id}')">${r.fileCount?'下载':'演示下载'}</button></div>`).join('');$('#emptyState').classList.toggle('hidden',rows.length>0)}
+function renderLibrary(){let rows=[...resources];const map={grade:'#gradeFilter',subject:'#subjectFilter',year:'#yearFilter',semester:'#semesterFilter',exam:'#examFilter'};Object.entries(map).forEach(([k,id])=>{const v=$(id).value;if(v)rows=rows.filter(r=>r[k]===v)});rows.sort((a,b)=>(b.publishedAt||b.date).localeCompare(a.publishedAt||a.date));$('#resultCount').textContent=`${rows.length} 份资源`;const pageCount=Math.ceil(rows.length/pageSize);currentPage=Math.min(currentPage,Math.max(1,pageCount));renderPagination(pageCount);const start=(currentPage-1)*pageSize;$('#resourceRows').innerHTML=rows.slice(start,start+pageSize).map(r=>`<div class="resource-row"><div class="title-text"><b>${escapeHtml(r.title)}</b></div><button class="btn primary small" onclick="downloadResource('${r.id}')">${r.fileCount?'下载':'演示下载'}</button></div>`).join('');$('#emptyState').classList.toggle('hidden',rows.length>0)}
+
+const filterControls = [['gradeFilter','年级'],['subjectFilter','科目'],['yearFilter','学年'],['semesterFilter','学期'],['examFilter','考试']];
+let openedFilter = '';
+function compactFilters() {
+  const tabs = $('#compactTabs');
+  const panel = $('#compactOptions');
+  for (const [id,label] of filterControls) {
+    const select = document.getElementById(id);
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'compact-tab';
+    tab.setAttribute('aria-controls','compactOptions');
+    const update = () => {
+      const value = select.value ? select.selectedOptions[0].textContent : label;
+      tab.textContent = value+' ▾';
+      tab.setAttribute('aria-label',label+'：'+value);
+      tab.setAttribute('aria-expanded',String(openedFilter===id));
+      tab.classList.toggle('selected',Boolean(select.value));
+    };
+    tab.onclick = () => {
+      openedFilter = openedFilter===id ? '' : id;
+      panel.replaceChildren();
+      panel.classList.toggle('hidden',!openedFilter);
+      if (openedFilter) for (const option of select.options) {
+        const choice = document.createElement('button');
+        choice.type = 'button';
+        choice.className = 'btn secondary small'+(option.selected?' chosen':'');
+        choice.setAttribute('aria-pressed',String(option.selected));
+        choice.textContent = option.textContent;
+        choice.onclick = () => {
+          select.value = option.value;
+          tab.click();
+          select.dispatchEvent(new Event('change'));
+          tab.focus();
+        };
+        panel.append(choice);
+      }
+      for (const candidate of tabs.children) candidate.setAttribute('aria-expanded',String(candidate===tab&&openedFilter===id));
+    };
+    select.addEventListener('change',update);
+    update();
+    tabs.append(tab);
+  }
+  $('.filter-panel').classList.add('compact-ready');
+}
+compactFilters();
 $$('#libraryView select').forEach(select => select.addEventListener('change', () => {
   currentPage = 1;
   renderLibrary();
