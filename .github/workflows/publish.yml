@@ -18,10 +18,11 @@ jobs:
     environment:
       name: github-pages
     steps:
+      - uses: actions/checkout@v4
       - name: Mirror public pages and files
         run: |
           node --input-type=module <<'JS'
-          import {mkdir, writeFile} from 'node:fs/promises';
+          import {mkdir, readFile, writeFile} from 'node:fs/promises';
           const origin = 'https://leiqiu-english-papers.rachelzhang.chatgpt.site';
           async function get(path) {
             const response = await fetch(origin+path, {signal:AbortSignal.timeout(30000)});
@@ -43,7 +44,7 @@ jobs:
           }
           const safeCatalog = records.map(paper => ({...paper,files:paper.files.map(({name})=>({name}))}));
           await writeFile('site/papers.json',JSON.stringify(safeCatalog));
-          let html = await (await get('/')).text();
+          let html = await readFile('parent.html','utf8');
           if (!html.includes("fetch('/api/papers'")) throw new Error('Unexpected parent page');
           html = html.replace("fetch('/api/papers'", "fetch('./papers.json'");
           html = html.replace("'/api/papers/'+encodeURIComponent(id)+'/'+index", "'./api/papers/'+encodeURIComponent(id)+'/'+index+'.docx'");
