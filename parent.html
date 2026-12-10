@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蕾丘试卷资源库</title>
+  <style>
+    :root{--bg:#f7f6f1;--surface:#fff;--ink:#23332d;--muted:#6f7974;--sage:#6f927a;--sage-dark:#426b56;--sage-soft:#e6eee3;--blue:#849ca3;--blue-soft:#e9eff0;--terracotta:#b86f58;--terra-soft:#f6e7df;--line:#dfe3dd;--shadow:0 12px 36px rgba(45,69,58,.08);--radius:16px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+    .app{min-height:100vh}.topbar{height:72px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1240px)/2));position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+    .brand{display:flex;align-items:center;gap:12px;font-family:Georgia,"Songti SC",serif;font-weight:700;font-size:22px;color:#244f3d}.brand svg{width:33px;height:33px}.nav{display:flex;gap:6px}.nav button{border:0;background:transparent;color:#53605b;border-radius:9px;padding:10px 16px}.nav button.active{background:#dce7dc;color:#274b3b;font-weight:700}.storage-note{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:6px}.storage-note i{width:7px;height:7px;border-radius:50%;background:var(--sage);display:block}
+    main{max-width:1240px;margin:0 auto;padding:36px 24px 72px}.hero{min-height:172px;border-radius:20px 20px 0 0;padding:38px 42px;background:#eef1e9;position:relative;overflow:hidden;border:1px solid var(--line)}.hero h1{font-family:Georgia,"Songti SC",serif;font-size:42px;line-height:1.15;margin:0 0 12px;color:#214f3e;letter-spacing:.02em}.hero p{margin:0;color:#68746e;font-size:17px}.paper-art{position:absolute;right:70px;bottom:-45px;width:185px;height:170px;background:#fffaf2;border:1px solid #e3e0d5;border-radius:6px;transform:rotate(-7deg);box-shadow:var(--shadow)}.paper-art:after{content:"ENGLISH";position:absolute;top:32px;left:38px;color:#b3b6aa;font-family:Georgia,serif;letter-spacing:.12em}.leaf{position:absolute;width:42px;height:78px;border-radius:80% 8% 80% 8%;background:#9eb59d;opacity:.7;right:290px;bottom:14px;transform:rotate(30deg)}
+    .panel{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);padding:22px}.filter-panel{margin-top:-1px;border-radius:0 0 20px 20px;box-shadow:none}.filter-grid{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:14px}.field label{font-size:13px;font-weight:700;display:block;margin-bottom:7px}.field select,.field input{width:100%;height:43px;border:1px solid #d6dcd6;border-radius:9px;background:#fff;padding:0 12px;color:var(--ink);outline:none}.field select:focus,.field input:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(111,146,122,.14)}
+    .list-meta{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.list-meta strong{font-family:Georgia,"Songti SC",serif;font-size:20px}.sort{display:flex;gap:9px;align-items:center;color:var(--muted)}.sort select{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 34px 0 12px;background:#fff}
+    .resource-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.resource-head,.resource-row{display:grid;grid-template-columns:minmax(0,1fr) 105px 90px 104px;gap:14px;align-items:center;padding:14px 18px}.resource-head{background:#eef1ed;font-size:13px;font-weight:700}.resource-row{border-top:1px solid #edf0ec;transition:.18s}.resource-row:hover{background:#fafcf9}.resource-title{display:flex;gap:13px;align-items:flex-start;min-width:0}.doc-icon{width:34px;height:40px;border:1.7px solid var(--sage);border-radius:5px;color:var(--sage);display:grid;place-items:center;flex:0 0 auto;font-weight:800;font-size:10px}.title-text{min-width:0}.title-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.title-text span{color:var(--muted);font-size:12px}.tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:12px;width:max-content}.tag.student{background:var(--sage-soft);color:#4e7d58}.tag.teacher{background:var(--terra-soft);color:#a15a45}.format{font-weight:700;font-size:12px}.format.pdf{color:#c64e3c}.format.word{color:#3573b8}.format.zip{color:#7d63aa}.btn{height:39px;border:1px solid transparent;border-radius:9px;padding:0 15px;display:inline-flex;gap:7px;align-items:center;justify-content:center;transition:.18s}.btn:hover{transform:translateY(-1px)}.btn.primary{background:var(--sage);color:#fff}.btn.primary:hover{background:var(--sage-dark)}.btn.secondary{border-color:#cfd6d0;background:#fff;color:#384940}.btn.danger{border-color:#e7c2b7;background:#fff;color:#aa5944}.btn.small{height:34px;padding:0 11px;font-size:13px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .library-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px}.pages{display:flex;gap:8px}.page{width:38px;height:38px;border:1px solid var(--line);border-radius:8px;background:#fff}.page.active{background:var(--sage);color:#fff}.wechat{display:flex;gap:16px;align-items:center;background:#eef1e9;padding:16px 19px;border-radius:14px}.wechat b{display:block;margin-bottom:4px}.wechat span{font-size:12px;color:var(--muted);max-width:165px;display:block}.qr{width:76px;height:76px;background:repeating-conic-gradient(#26362f 0 25%,#fff 0 50%) 50%/12px 12px;border:7px solid #fff;outline:1px solid #ccd2cc;position:relative}.qr:after{content:"微信";font-size:10px;position:absolute;inset:20px 12px;background:#65a86d;color:#fff;display:grid;place-items:center}
+    .admin-title{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}.admin-title h1{font-family:Georgia,"Songti SC",serif;font-size:36px;margin:0 0 5px}.admin-title p{margin:0;color:var(--muted)}.drop-zone{border:1.5px dashed var(--sage);border-radius:15px;background:rgba(255,255,255,.62);padding:38px;text-align:center;transition:.2s}.drop-zone.drag{background:var(--sage-soft);border-color:var(--sage-dark)}.upload-icon{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:var(--sage-soft);display:grid;place-items:center;color:var(--sage-dark);font-size:26px}.drop-zone h2{font-size:18px;margin:0 0 5px}.drop-zone p{color:var(--muted);font-size:13px;margin:0 0 16px}.drop-zone input{display:none}
+    .queue{margin-top:20px;padding:0;overflow:hidden}.section-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}.section-bar h2{font-size:19px;margin:0}.actions{display:flex;gap:9px;flex-wrap:wrap}.queue-empty{padding:42px;text-align:center;color:var(--muted)}.queue-row{display:grid;grid-template-columns:34px minmax(180px,1.25fr) 2fr 135px 120px 72px;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #ecefeb}.queue-row:last-child{border-bottom:0}.check{width:18px;height:18px;accent-color:var(--sage)}.file-name b{font-size:13px;display:block;word-break:break-all}.file-name span{font-size:11px;color:var(--muted)}.tag-edit{display:flex;gap:6px;flex-wrap:wrap}.tag-edit select{height:31px;border:1px solid #d8ded8;border-radius:7px;background:#fff;padding:0 7px;font-size:12px}.tag-edit select.uncertain{border-color:#dc9e88;background:#fff7f3;color:#9c523e}.status{font-size:12px}.status.ok{color:#4a8159}.status.warn{color:#b66445}.pair{font-size:12px;color:#56635d}.icon-btn{border:0;background:transparent;color:#9c5546;font-size:18px;padding:7px}.batch-bar{display:flex;align-items:center;justify-content:space-between;background:#fafbf8;padding:13px 18px;border-top:1px solid var(--line)}.batch-bar span{font-size:12px;color:var(--muted)}
+    .resource-admin{margin-top:22px}.admin-table{overflow-x:auto}.table-row{min-width:930px;display:grid;grid-template-columns:32px minmax(260px,1.5fr) 70px 100px 82px 110px 80px 110px 105px 92px;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid #ecefeb;font-size:12px}.table-row.head{background:#eef1ed;font-weight:700}.new{background:var(--terra-soft);color:var(--terracotta);padding:3px 6px;border-radius:6px;font-weight:700}.published{background:var(--sage-soft);color:#4d7858;padding:3px 6px;border-radius:6px}.row-actions{display:flex;gap:4px}.notice{position:fixed;right:24px;bottom:24px;background:#edf6e8;border:1px solid #d7e8cf;color:#386848;padding:14px 18px;border-radius:11px;box-shadow:var(--shadow);z-index:50;animation:slide .22s ease}.modal-backdrop{position:fixed;inset:0;background:rgba(29,42,35,.35);display:grid;place-items:center;z-index:60;padding:20px}.modal{width:min(520px,100%);background:#fff;border-radius:18px;padding:24px;box-shadow:0 25px 70px rgba(0,0,0,.2)}.modal h2{margin:0 0 6px}.modal p{color:var(--muted);margin:0 0 20px}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}@keyframes slide{from{transform:translateY(12px);opacity:0}}
+    .legal{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px}.legal strong{color:#56655e}
+    @media(max-width:850px){.topbar{height:auto;min-height:66px;padding:10px 16px;flex-wrap:wrap;gap:8px}.brand{font-size:19px}.storage-note{display:none}.nav{order:3;width:100%}.nav button{flex:1}.nav{display:flex}.topbar{position:relative}main{padding:18px 14px 50px}.hero{min-height:150px;padding:28px 22px}.hero h1{font-size:31px}.paper-art{right:-35px;opacity:.55}.leaf{display:none}.filter-grid{grid-template-columns:1fr 1fr}.filter-grid .field:last-child{grid-column:1/-1}.resource-head{display:none}.resource-row{grid-template-columns:minmax(0,1fr) 84px;gap:10px;padding:15px}.resource-row>.tag{grid-column:1}.resource-row>.format{grid-column:2;grid-row:1}.resource-row>.btn{grid-column:2;grid-row:2}.title-text b{white-space:normal}.library-footer{align-items:stretch;flex-direction:column;gap:18px}.wechat{justify-content:space-between}.admin-title{display:block}.admin-title .storage-note{display:flex;margin-top:8px}.drop-zone{padding:28px 16px}.queue-row{grid-template-columns:24px minmax(0,1fr) 40px}.queue-row .tag-edit{grid-column:2/4}.queue-row .status,.queue-row .pair{grid-column:2}.batch-bar{align-items:flex-start;gap:12px;flex-direction:column}.modal-grid{grid-template-columns:1fr}.legal{flex-direction:column}.section-bar{align-items:flex-start;gap:12px;flex-direction:column}}
+    @media(max-width:440px){.filter-grid{grid-template-columns:1fr}.filter-grid .field:last-child{grid-column:auto}.hero h1{font-size:27px}.list-meta{align-items:flex-start;gap:10px;flex-direction:column}.resource-row{grid-template-columns:1fr 76px}.wechat{padding:13px}.qr{width:68px;height:68px}.brand svg{width:28px}.nav button{padding:9px 10px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+    .wechat-qr{position:relative;display:block;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0}
+    .wechat button.wechat-qr{width:112px;flex:0 0 112px}
+    .wechat-qr img{position:absolute;max-width:none;width:127.92%;height:auto;left:-13.89%;top:-75.83%}
+    #wechatDialog{border:1px solid var(--line);width:min(360px,calc(100% - 28px));color:var(--ink)}
+    #wechatDialog::backdrop{background:#23332d70}
+    #wechatDialog form{margin-top:14px;text-align:right}
+    .library-refresh{color:var(--sage-dark)}
+    .library-stats{margin:0;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+    @media(max-width:850px){.library-stats{order:2;width:100%;padding:3px 0}}
+    @media(max-width:850px){.library-refresh{margin-left:auto}}
+    .copyright-note{display:block;margin-top:16px;padding-top:10px;line-height:1.5}
+    .copyright-note h2{margin:0 0 4px;color:var(--ink);font-size:13px}
+    .copyright-note p{max-width:95ch;margin:0 0 4px;font-size:12px}
+    .copyright-note p:last-child{margin-bottom:0}
+    .library-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+    .library-bottom .copyright-note{border:0;margin:0;padding:0}
+    #libraryPages{margin-top:16px}
+    #libraryPages:empty{display:none}
+    @media(max-width:760px){.library-bottom{grid-template-columns:1fr;gap:14px}.library-bottom .wechat{justify-self:start}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 6c5-2 9-.7 13 3v18c-4-3.3-8-4.3-13-2V6Zm26 0c-5-2-9-.7-13 3v18c4-3.3 8-4.3 13-2V6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>蕾丘英语</div>
+    <p class="library-stats">慢慢收集试卷中</p>
+    <button id="refreshLibrary" class="btn secondary small library-refresh" type="button">点击刷新查看最新试卷</button>
+  </header>
+
+  <main id="libraryView">
+    <section class="hero"><h1>蕾丘试卷资源库</h1><p>只分享获授权资料</p><div class="leaf"></div><div class="paper-art"></div></section>
+    <section class="panel filter-panel" aria-label="资源筛选">
+      <div class="filter-grid">
+        <div class="field"><label for="gradeFilter">年级</label><select id="gradeFilter"><option value="">全部年级</option><option>六年级</option><option>七年级</option><option>八年级</option><option>九年级</option><option>高一</option><option>高二</option><option>高三</option></select></div>
+        <div class="field"><label for="subjectFilter">科目</label><select id="subjectFilter"><option value="">全部科目</option><option>语文</option><option>数学</option><option>英语</option><option>物理</option><option>化学</option></select></div>
+        <div class="field"><label for="yearFilter">学年</label><select id="yearFilter"><option value="">全部学年</option><option>2026-2027学年</option><option>2025-2026学年</option><option>2024-2025学年</option><option>2023-2024学年</option></select></div>
+        <div class="field"><label for="semesterFilter">学期</label><select id="semesterFilter"><option value="">全部学期</option><option>上学期</option><option>下学期</option><option>待确认</option></select></div>
+        <div class="field"><label for="examFilter">考试类型</label><select id="examFilter"><option value="">全部类型</option></select></div>
+      </div>
+    </section>
+    <div class="list-meta"><strong id="resultCount">0 份资源</strong><label class="sort">排序：<select id="sortSelect"><option value="latest">最新发布</option><option value="title">名称排序</option></select></label></div>
+    <section class="resource-list" aria-live="polite"><div class="resource-head"><span>资源名称</span><span>文件</span><span>格式</span><span>操作</span></div><div id="resourceRows"></div></section>
+    <div id="emptyState" class="panel hidden" style="text-align:center;color:var(--muted);margin-top:12px">没有符合当前筛选条件的资源</div>
+    <nav class="pages" id="libraryPages" aria-label="试卷分页"></nav>
+    <div class="library-bottom">
+    <footer class="legal copyright-note" aria-labelledby="copyright-title">
+      <h2 id="copyright-title">试卷分享与版权说明</h2>
+      <p>本站试卷供学习参考，免费下载，无需报名课程。来自学习交流群或其他第三方渠道的资料，仅在取得公开分享授权或依法可以公开传播时提供下载。相关著作权归各权利人所有。</p>
+      <p>如权利人对资料的授权、署名或使用方式有异议，请通过页面微信联系我们，并提供试卷名称、页面链接及相关权属信息。收到后，我们会及时核实，并视情况暂停下载、更正署名或下架。</p>
+    </footer>
+    <aside class="wechat"><div><b>初高中线上小班课</b><span>每班 6–8 人 · 精准提分<br>欢迎扫码咨询课程</span></div><button type="button" class="wechat-qr" aria-label="放大微信二维码" onclick="document.getElementById('wechatDialog').showModal()"><img src="wechat-qr.jpg" alt="蕾丘微信二维码"></button></aside>
+    </div>
+  </main>
+
+  <main id="adminView" class="hidden">
+    <div class="admin-title"><div><h1>资源管理</h1><p>先确认自动识别结果，再统一发布到资源库</p></div><div class="storage-note"><i></i> 更换浏览器或清除数据后，本地内容会消失</div></div>
+    <section id="dropZone" class="drop-zone"><div class="upload-icon">⇧</div><h2>拖拽文件到此处上传</h2><p>支持 PDF / Word / ZIP，可同时选择多个文件</p><label class="btn primary">选择文件<input id="fileInput" type="file" multiple accept=".pdf,.doc,.docx,.zip" /></label></section>
+    <section id="queuePanel" class="panel queue"><div class="section-bar"><h2>上传队列（<span id="queueCount">0</span>）</h2><div class="actions"><button id="batchEditBtn" class="btn secondary small">批量编辑</button><button id="clearQueueBtn" class="btn secondary small">清空队列</button></div></div><div id="queueRows"></div><div class="batch-bar"><span id="selectedCount">已选 0 项</span><div class="actions"><button id="pairBtn" class="btn secondary small">配对所选文件</button><button id="publishBtn" class="btn primary small">发布并加入资源库</button></div></div></section>
+    <section class="panel resource-admin"><div class="section-bar"><h2>资源列表</h2><span style="font-size:12px;color:var(--muted)">上传后 7 天内自动显示 NEW</span></div><div class="admin-table"><div class="table-row head"><span></span><span>资源名称</span><span>年级</span><span>学年</span><span>学期</span><span>考试类型</span><span>文件</span><span>格式</span><span>上传日期</span><span>操作</span></div><div id="adminRows"></div></div></section>
+    <footer class="legal"><span><strong>本地存储：</strong>发布记录和原文件保存在当前浏览器。清除浏览器数据会移除本地资源。</span><span>公开发布需另配云存储、数据库与正式域名。</span></footer>
+  </main>
+</div>
+<dialog id="downloadPanel" class="modal" aria-labelledby="downloadTitle" style="border:1px solid var(--line);overflow-wrap:anywhere"><h2 id="downloadTitle">选择要下载的文件</h2><ul id="downloadLinks" style="list-style:none;padding:0;max-height:55vh;overflow:auto"></ul><form method="dialog"><button class="btn secondary">关闭</button></form></dialog>
+<dialog id="wechatDialog" class="modal" aria-labelledby="wechatTitle"><h2 id="wechatTitle">微信联系</h2><div class="wechat-qr"><img src="wechat-qr.jpg" alt="蕾丘微信二维码"></div><form method="dialog"><button class="btn secondary">关闭</button></form></dialog>
+<div id="notice" class="notice hidden"></div>
+<div id="modal" class="modal-backdrop hidden"><div class="modal"><h2>批量修改标签</h2><p>留空表示保留每个文件现有标签。</p><div class="modal-grid" id="modalFields"></div><div class="modal-actions"><button id="cancelModal" class="btn secondary">取消</button><button id="applyBatch" class="btn primary">应用到已选文件</button></div></div></div>
+<script>
+const seed=[
+ {id:'r1',title:'2024-2025学年上海市静安区初三英语中考模拟试卷（一）',grade:'初三',subject:'英语',year:'2024-2025学年',semester:'下学期',exam:'中考模拟',version:'学生版',format:'PDF',date:'2026-12-03'},
+ {id:'r2',title:'2024-2025学年上海市静安区初三英语中考模拟试卷（一）含答案',grade:'初三',subject:'英语',year:'2024-2025学年',semester:'下学期',exam:'中考模拟',version:'教师版',format:'PDF',date:'2026-12-03'},
+ {id:'r3',title:'2024-2025学年上海市浦东新区初三英语一模试卷',grade:'初三',subject:'英语',year:'2024-2025学年',semester:'待确认',exam:'一模',version:'学生版',format:'WORD',date:'2026-12-02'},
+ {id:'r4',title:'2024-2025学年上海市徐汇区初二英语期中试卷',grade:'初二',subject:'英语',year:'2024-2025学年',semester:'上学期',exam:'期中',version:'学生版',format:'PDF',date:'2026-11-28'},
+ {id:'r5',title:'2023-2024学年上海市闵行区初一英语期末资料包',grade:'初一',subject:'英语',year:'2023-2024学年',semester:'下学期',exam:'期末',version:'教师版',format:'ZIP',date:'2026-11-19'}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let resources=JSON.parse(localStorage.getItem('leiqiu_resources')||'null')||seed;
+const legacyGrades = {'预初':'六年级','初一':'七年级','初二':'八年级','初三':'九年级'};
+resources = resources.map(resource => ({...resource, grade:legacyGrades[resource.grade] || resource.grade, exam:resource.exam === '中考模拟' ? '中考' : resource.exam}));
+let queue=[];
+const examTypes = ['期中考','期末考','一模考','二模考','三模考','开学考','自招考','分班考',...Array.from({length:12},(_,i)=>(i+1)+'月考'),'中考真题','高考真题'];
+const legacyExamLabels = {'期中':'期中考','期末':'期末考','一模':'一模考','二模':'二模考','三模':'三模考'};
+function displayExam(value) { return legacyExamLabels[value] || value; }
+function detectExam(title) {
+  const name = title.normalize('NFKC');
+  const matches = [...name.matchAll(/期中|期末|[一二三]模|开学考|自招考|自主招生|分班考|(?<!\d)(?:1[012]|0?[1-9])\s*月(?:份)?\s*(?:月)?考|中考真题|高考真题/g)]
+    .map(([word]) => /^\d/.test(word) ? Number.parseInt(word,10)+'月考' : word==='自主招生' ? '自招考' : displayExam(word));
+  const types = [...new Set(matches)];
+  return types.length===1 ? types[0] : '待确认';
+}
+resources = resources.map(item => ({...item, exam:displayExam(item.exam)}));
+const options={grade:['待确认','六年级','七年级','八年级','九年级','高一','高二','高三'],subject:['英语'],year:['待确认','2026-2027学年','2025-2026学年','2024-2025学年','2023-2024学年'],semester:['待确认','上学期','下学期'],exam:['待确认',...examTypes]};
+for (const type of examTypes) document.querySelector('#examFilter').add(new Option(type));
+function save(){localStorage.setItem('leiqiu_resources',JSON.stringify(resources))}
+function showNotice(text){const n=$('#notice');n.textContent=text;n.classList.remove('hidden');setTimeout(()=>n.classList.add('hidden'),2600)}
+function go(view){const lib=view==='library';$('#libraryView').classList.toggle('hidden',!lib);$('#adminView').classList.toggle('hidden',lib);$('#libraryNav').classList.toggle('active',lib);$('#adminNav').classList.toggle('active',!lib);if(lib)renderLibrary();else renderAdmin();window.scrollTo({top:0})}
+function formatClass(f){return f==='PDF'?'pdf':f==='WORD'?'word':'zip'}
+const pageSize = 10;
+let currentPage = 1;
+function renderPagination(pageCount) {
+  const nav = $('#libraryPages');
+  nav.replaceChildren();
+  if (pageCount <= 1) return;
+  const add = (label,page,disabled) => {
+    const button = document.createElement('button');
+    button.className = 'btn secondary small';
+    button.textContent = label;
+    button.disabled = disabled;
+    button.onclick = () => {
+      currentPage = page;
+      renderLibrary();
+      $('.list-meta').scrollIntoView({block:'center'});
+    };
+    nav.append(button);
+  };
+  add('上一页',currentPage-1,currentPage===1);
+  const status = document.createElement('span');
+  status.textContent = currentPage+' / '+pageCount;
+  status.setAttribute('aria-live','polite');
+  nav.append(status);
+  add('下一页',currentPage+1,currentPage===pageCount);
+}
+function renderLibrary(){let rows=[...resources];const map={grade:'#gradeFilter',subject:'#subjectFilter',year:'#yearFilter',semester:'#semesterFilter',exam:'#examFilter'};Object.entries(map).forEach(([k,id])=>{const v=$(id).value;if(v)rows=rows.filter(r=>r[k]===v)});rows.sort($('#sortSelect').value==='title'?(a,b)=>a.title.localeCompare(b.title,'zh'):(a,b)=>b.date.localeCompare(a.date));$('#resultCount').textContent=`${rows.length} 份资源`;const pageCount=Math.ceil(rows.length/pageSize);currentPage=Math.min(currentPage,Math.max(1,pageCount));renderPagination(pageCount);const start=(currentPage-1)*pageSize;$('#resourceRows').innerHTML=rows.slice(start,start+pageSize).map(r=>`<div class="resource-row"><div class="resource-title"><div class="doc-icon">${r.format}</div><div class="title-text"><b>${escapeHtml(r.title)}</b><span>${r.grade} · ${r.subject} · ${r.year} · ${r.semester} · ${r.exam}</span></div></div><span class="tag student">${r.fileCount ? r.fileCount + " 个文件" : "演示记录"}</span><span class="format ${formatClass(r.format)}">${r.format}</span><button class="btn primary small" onclick="downloadResource('${r.id}')">${r.fileCount?'下载':'演示下载'}</button></div>`).join('');$('#emptyState').classList.toggle('hidden',rows.length>0)}
+$$('#libraryView select').forEach(select => select.addEventListener('change', () => {
+  currentPage = 1;
+  renderLibrary();
+}));
+function downloadDemo(id){const r=resources.find(x=>x.id===id);const text=`蕾丘英语本地原型下载说明\n\n资源：${r.title}\n格式：${r.format}\n\n这是本地演示文件。真正公开发布时，需要把按钮连接到已获授权资料的云存储下载地址。`;const blob=new Blob([text],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${r.title}-下载说明.txt`;a.click();URL.revokeObjectURL(a.href);showNotice('已生成本地演示下载文件')}
+function detect(file){const base=file.name.replace(/\.(pdf|docx?|zip)$/i,'');const fmt=/\.pdf$/i.test(file.name)?'PDF':/\.zip$/i.test(file.name)?'ZIP':'WORD';const gradeLabel=base.match(/六年级|七年级|八年级|九年级|[6-9]年级/)?.[0] || base.match(/预初|初[一二三]|高[一二三]/)?.[0];const grade=legacyGrades[gradeLabel] || gradeLabel?.replace(/^[6-9]/, digit => '六七八九'[Number(digit)-6]) || '待确认';const yearRaw=base.match(/(20\d{2}|\d{2})\s*[-‐‑–—－至~～]\s*(20\d{2}|\d{2})\s*学年|(20\d{2})\s*[-‐‑–—－至~～]\s*(20\d{2})/);const start=yearRaw?.[1] || yearRaw?.[3];const end=yearRaw?.[2] || yearRaw?.[4];const fullYear=value=>value.length===2?'20'+value:value;const year=start&&Number(fullYear(end))===Number(fullYear(start))+1?fullYear(start)+'-'+fullYear(end)+'学年':'待确认';const upper=/上学期|第[一1]学期/.test(base);const lower=/下学期|第[二2]学期/.test(base);const semester=upper===lower?'待确认':upper?'上学期':'下学期';const exam=detectExam(base);return{id:'q'+Date.now()+Math.random(),name:file.name,title:base,size:(file.size/1024/1024).toFixed(1)+' MB',format:fmt,grade,subject:'英语',year,semester,exam,file,selected:true,duplicate:resources.some(r=>normalize(r.title)===normalize(base))}}
+function normalize(s){return s.replace(/(含答案|答案|教师版|学生版|试卷)/g,'').replace(/\s/g,'')}
+function addFiles(files){[...files].filter(f=>/\.(pdf|docx?|zip)$/i.test(f.name)).forEach(f=>queue.push(detect(f)));renderQueue();if(files.length)showNotice(`已读取 ${files.length} 个文件名并提取标签`)}
+$('#fileInput').onchange=e=>{addFiles(e.target.files);e.target.value=''};const dz=$('#dropZone');['dragenter','dragover'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.remove('drag')}));dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+function selectHtml(k,v,id){return `<select class="${v==='待确认'?'uncertain':''}" onchange="updateQueue('${id}','${k}',this.value)">${options[k].map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`}
+function renderQueue(){
+ $('#queueCount').textContent=queue.length;$('#selectedCount').textContent=`已选 ${queue.filter(x=>x.selected).length} 项`;
+ $('#queueRows').innerHTML=queue.length?queue.map(q=>`<div class="queue-row"><input class="check" aria-label="选择文件" type="checkbox" ${q.selected?'checked':''} onchange="toggleQueue('${q.id}',this.checked)"><div class="file-name"><b>${escapeHtml(q.name)}</b><span>${q.size} · ${q.format}</span></div><div class="tag-edit">${selectHtml('grade',q.grade,q.id)}${selectHtml('subject',q.subject,q.id)}${selectHtml('year',q.year,q.id)}${selectHtml('semester',q.semester,q.id)}${selectHtml('exam',q.exam,q.id)}</div><span class="status ${q.duplicate?'warn':'ok'}">${q.duplicate?'⚠ 疑似重复':'● 未发现重复'}</span><span class="pair">${q.partner?`<button class="btn secondary small" onclick="unpair('${q.id}')">解除配对</button><br>${escapeHtml(queue.find(file=>file.id===q.partner).name)}`:'可单独发布'}</span><button class="icon-btn" aria-label="从队列删除" onclick="removeQueue('${q.id}')">×</button></div>`).join(''):'<div class="queue-empty">队列为空。选择或拖入文件后，会在这里显示自动识别的标签。</div>';
+}
+function updateQueue(id,k,v){const q=queue.find(x=>x.id===id);q[k]=v;renderQueue()}function toggleQueue(id,v){queue.find(x=>x.id===id).selected=v;renderQueue()}function removeQueue(id){unpair(id);queue=queue.filter(x=>x.id!==id);renderQueue()}
+$('#clearQueueBtn').onclick=()=>{queue=[];renderQueue();showNotice('上传队列已清空')};
+function unpair(id) {
+  const item = queue.find(file => file.id === id);
+  if (!item?.partner) return;
+  const other = queue.find(file => file.id === item.partner);
+  if (other) delete other.partner;
+  delete item.partner;
+  renderQueue();
+}
+$('#pairBtn').onclick = () => {
+  const selected = queue.filter(file => file.selected);
+  if (selected.length !== 2) return showNotice('请勾选恰好两个文件');
+  const [first, second] = selected;
+  unpair(first.id);
+  unpair(second.id);
+  first.partner = second.id;
+  second.partner = first.id;
+  renderQueue();
+  showNotice('配对成功，发布后合为一条资源');
+};
+function fileStore(mode, action) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('leiqiu-files', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('files');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      try {
+        const tx = db.transaction('files', mode);
+        tx.onabort = () => { db.close(); reject(tx.error); };
+        const request = action(tx.objectStore('files'));
+        tx.oncomplete = () => { db.close(); resolve(request?.result); };
+      } catch (error) { db.close(); reject(error); }
+    };
+  });
+}
+$('#publishBtn').onclick = async () => {
+  const selected = queue.filter(file => file.selected);
+  if (!selected.length) return showNotice('请先选择要发布的文件');
+  if (selected.some(file => file.partner && !selected.some(other => other.id === file.partner))) {
+    return showNotice('请勾选配对的两个文件，或先解除配对');
+  }
+  const keys = ['grade','subject','year','semester','exam'];
+  if (selected.some(file => keys.some(key => file[key] === '待确认'))) return showNotice('请先确认文件标签');
+  const groups = [];
+  const used = new Set();
+  for (const file of selected) {
+    if (used.has(file.id)) continue;
+    const partner = selected.find(other => other.id === file.partner);
+    if (partner && keys.some(key => file[key] !== partner[key])) return showNotice('请先统一配对文件的标签');
+    const group = partner ? [file, partner] : [file];
+    group.sort((a,b) => Number(/答案|解析|教师版/.test(a.title)) - Number(/答案|解析|教师版/.test(b.title)));
+    groups.push(group);
+    group.forEach(item => used.add(item.id));
+  }
+  const entries = groups.map(group => ({
+    id:group[0].id, title:group[0].title, date:new Date().toLocaleDateString('sv-SE'),
+    ...Object.fromEntries(keys.map(key => [key, group[0][key]])),
+    format:[...new Set(group.map(item => item.format))].join(' / '), fileCount:group.length
+  }));
+  const button = $('#publishBtn');
+  button.disabled = true;
+  try {
+    await fileStore('readwrite', store => {
+      groups.forEach((group,i) => store.put(group.map(item => ({name:item.name, blob:item.file})), entries[i].id));
+    });
+    const next = [...entries, ...resources];
+    localStorage.setItem('leiqiu_resources', JSON.stringify(next));
+    resources = next;
+    queue = queue.filter(item => !used.has(item.id));
+    renderAdmin();
+    showNotice('已发布 '+entries.length+' 条资源');
+  } catch { showNotice('保存失败，请检查浏览器可用存储'); }
+  finally { button.disabled = false; }
+};
+let downloadUrls = [];
+const downloadPanel = $('#downloadPanel');
+downloadPanel.onclose = () => {
+  for (const url of downloadUrls) setTimeout(() => URL.revokeObjectURL(url), 30000);
+  downloadUrls = [];
+  $('#downloadLinks').replaceChildren();
+};
+async function downloadResource(id) {
+  const resource = resources.find(item => item.id === id);
+  if (!resource.fileCount) return downloadDemo(id);
+  try {
+    const files = resource.files;
+    if (!files?.length) return showNotice('找不到原文件，请重新导入');
+    const links = files.map((file,index) => {
+      const link = document.createElement('a');
+      link.href = '/api/papers/'+encodeURIComponent(id)+'/'+index;
+      link.download = file.name;
+      link.textContent = file.name;
+      return link;
+    });
+    downloadUrls = links.map(link => link.href);
+    $('#downloadLinks').replaceChildren(...links.map(link => {
+      const row = document.createElement('li');
+      link.style.cssText = 'display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--sage-dark)';
+      row.append(link);
+      return row;
+    }));
+    downloadPanel.showModal();
+  } catch { showNotice('读取文件失败，请检查浏览器存储权限'); }
+}
+function renderAdmin(){renderQueue();const now=new Date(new Date().setHours(0,0,0,0));$('#adminRows').innerHTML=resources.map(r=>{const age=(now-new Date(r.date+'T00:00:00'))/86400000;return `<div class="table-row"><input type="checkbox" class="check"><b>${escapeHtml(r.title)}</b><span>${r.grade}</span><span>${r.year.replace('学年','')}</span><span class="${r.semester==='待确认'?'status warn':''}">${r.semester}</span><span>${r.exam}</span><span class="tag student">${r.fileCount ? r.fileCount + " 个文件" : "演示记录"}</span><span class="format ${formatClass(r.format)}">${r.format}</span><span>${r.date}${age>=0&&age<7?' <i class="new">NEW</i>':''}</span><span class="row-actions"><span class="published">已发布</span><button class="icon-btn" aria-label="删除资源" onclick="deleteResource('${r.id}')">×</button></span></div>`}).join('')}
+async function deleteResource(id) {
+  if (!confirm('确认从本地资源库删除这条资源吗？')) return;
+  try {
+    if (resources.find(item => item.id === id)?.fileCount) await fileStore('readwrite', store => store.delete(id));
+    resources = resources.filter(item => item.id !== id);
+    save();
+    renderAdmin();
+    showNotice('资源已删除');
+  } catch { showNotice('删除失败，请重试'); }
+}
+const batchFields=[['grade','年级'],['year','学年'],['semester','学期'],['exam','考试类型']];$('#batchEditBtn').onclick=()=>{if(!queue.some(x=>x.selected))return showNotice('请先选择要批量修改的文件');$('#modalFields').innerHTML=batchFields.map(([k,l])=>`<div class="field"><label>${l}</label><select data-batch="${k}"><option value="">保留原标签</option>${options[k].map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('');$('#modal').classList.remove('hidden')};$('#cancelModal').onclick=()=>$('#modal').classList.add('hidden');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.add('hidden')};$('#applyBatch').onclick=()=>{$$('[data-batch]').forEach(s=>{if(s.value)queue.filter(x=>x.selected).forEach(q=>q[s.dataset.batch]=s.value)});$('#modal').classList.add('hidden');renderQueue();showNotice('已批量更新所选文件标签')};
+function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+$('#adminView').remove();
+resources = [];
+renderLibrary();
+async function refreshLibrary(manual = false) {
+  const button = $('#refreshLibrary');
+  if (button.disabled) return;
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/papers', {cache:'no-store'});
+    if (!response.ok) throw new Error('读取失败');
+    resources = (await response.json()).map(item => ({...item, exam:displayExam(item.exam)}));
+    renderLibrary();
+    if (manual) showNotice('已更新试卷列表');
+  } catch {
+    showNotice('暂时无法加载试卷，请稍后重试');
+  } finally {
+    button.disabled = false;
+  }
+}
+$('#refreshLibrary').onclick = () => refreshLibrary(true);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) refreshLibrary();
+});
+refreshLibrary();
+</script>
+</body>
+</html>
