@@ -1,10 +1,11 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://leiqiu-english-papers.rachelzhang.chatgpt.site" crossorigin>
 <title>蕾丘试卷 · 试卷目录</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f8f5;color:#203c34;font:15px/1.5 system-ui,"PingFang SC",sans-serif}header{background:white;border-bottom:1px solid #e2eae5}main,header div{width:min(1100px,94%);margin:auto}header div,.line,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}header div{height:68px}b{display:flex;gap:10px;align-items:center;font-size:22px}small,p{color:#61786e}main{padding:28px 0}h1,h2,p{margin:0}h1{font-size:27px}h2{font-size:19px}button,a{font:inherit;color:#156144;border:0;border-radius:9px;background:#e1f2e8;padding:8px 13px;font-weight:600;text-decoration:none;cursor:pointer}button:hover,a:hover{background:#cce7d8}button[aria-pressed=true],td button:hover{background:#186549;color:white}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav button{background:white;border:1px solid #dae6df}article,footer,aside{background:white;border:1px solid #dfe8e0;border-radius:17px;overflow:hidden;box-shadow:0 4px 16px #19392404}article .line,aside,footer{padding:18px 22px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,490px),1fr));gap:16px}table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center}th,td{padding:5px 0}thead,th[rowspan],tfoot{background:#f0f5f1}thead th,tfoot th{height:46px}tbody+tbody,tfoot{border-top:1px solid #dce7df}td{color:#afbbb4;font-variant-numeric:tabular-nums}td button{min-width:50px;font-size:16px}footer,aside{margin-top:18px}footer{justify-content:flex-start}footer p{flex:1}footer img{width:86px;height:86px;object-fit:cover;object-position:center 40%}dialog{width:min(620px,94%);max-height:82dvh;border:0;border-radius:18px;padding:0;color:inherit}dialog::backdrop{background:#102e266b}dialog .line{position:sticky;top:0;background:#fff;padding:18px;border-bottom:1px solid #def}details{padding:15px 18px;border-bottom:1px solid #edf1ed}summary{cursor:pointer;overflow-wrap:anywhere}summary:after{content:"下载";flex:none;color:#186549;background:#e1f2e8;border-radius:8px;padding:7px 12px}details[open] summary:after{content:"收起"}details p{overflow-wrap:anywhere;margin-top:10px;font-size:14px}#terms{display:none}aside button{margin:8px 6px 0 0}
 @media(max-width:760px){#terms:not(:empty){display:flex}article.off{display:none}main{padding:18px 0}header div{height:58px}b,h1{font-size:20px}body{font-size:14px}nav button{padding:9px 7px;font-size:13px;flex:1;white-space:nowrap}nav{margin:14px 0;gap:4px}article .line,footer{padding:14px}td button{min-width:40px;padding:9px 6px}th[rowspan]{font-size:13px}h2{font-size:16px}.line small{font-size:11px}footer img{width:70px;height:70px}footer p{font-size:12px}}
 details a{display:block;margin-top:9px;overflow-wrap:anywhere;font-size:14px}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#203c34;color:white;padding:10px;border-radius:8px}#refresh,footer button{font-size:13px;padding:7px 10px}#downloadPanel h2{font-size:16px}body:has(dialog[open]){overflow:hidden}
-dialog:not([open]){display:none}dialog.compat[open]{display:block;position:fixed;top:6vh;left:0;right:0;margin:auto;overflow:auto;z-index:100;background:white;box-shadow:0 0 0 100vmax #142e2577}#sync{font-size:13px;margin:8px 0;color:#886131}#notice{z-index:110}details a{word-break:break-word}button{touch-action:manipulation}</style>
+dialog:not([open]){display:none}dialog.compat[open]{display:block;position:fixed;top:6vh;left:0;right:0;margin:auto;overflow:auto;z-index:100;background:white;box-shadow:0 0 0 100vmax #142e2577}#sync{font-size:13px;margin:8px 0;color:#886131}#notice{z-index:110}details a{word-break:break-word}button{touch-action:manipulation}.transfer{display:block;font-size:12px;color:#436953;margin:4px 1px;min-height:18px}</style>
 <header><div><b><svg width="32" height="32" viewBox="0 0 32 32" fill="#21694b"><path d="M2 5Q9 3 15 8V28Q9 23 2 25ZM30 5Q23 3 17 8V28Q23 23 30 25Z"/></svg>蕾丘试卷</b><small>免费下，随时练</small></div></header>
 <main><div class="line"><h1>试卷目录</h1><div class="line"><p id="count">读取中…</p><button id="refresh">刷新</button></div></div>
 <p id="sync" role="status">正在同步最新目录…</p><nav id="years"></nav><nav id="terms"></nav><section></section><aside hidden></aside>
@@ -20,6 +21,81 @@ let year=years[0],term='上学期'
 const exam=x=>x.exam.replace(/^(10月|12月|3月|5月|期中|期末)考$/,'$1')
 function add(parent,tag,text=''){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 function btn(p,label,action,selected){let b=add(p,'button',label);b.onclick=action;if(selected!==undefined)b.setAttribute('aria-pressed',selected);return b}
+const prepared=new Map()
+function speedUp(row,link){
+ const url=link.href
+ const note=add(row,'small','')
+ note.className='transfer'
+ note.setAttribute('role','status')
+ let clicked=0
+ const native=/MicroMessenger|iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+ function display(entry){
+   if(!clicked)note.textContent=entry.label
+ }
+ async function warm(){
+   if(!row.open||!window.fetch||!window.AbortController)return
+   const connection=navigator.connection
+   if(connection&&(connection.saveData||/2g/.test(connection.effectiveType)))return
+   if(new URL(url).origin!==location.origin)return
+   const prev=prepared.get(url)
+   if(prev){await prev.done;display(prev);return}
+   while(prepared.size>=4){
+     const key=prepared.keys().next().value
+     const first=prepared.get(key)
+     first.controller.abort()
+     if(first.blob)URL.revokeObjectURL(first.blob)
+     prepared.delete(key)
+   }
+   const entry={controller:new AbortController(),label:'正在准备文件…'}
+   prepared.set(url,entry)
+   display(entry)
+   const timer=setTimeout(()=>entry.controller.abort(),20000)
+   entry.done=(async()=>{
+    try{
+     const res=await fetch(url,{signal:entry.controller.signal,cache:'force-cache'})
+     if(!res.ok||/html|json/.test(res.headers.get('Content-Type')||''))throw Error()
+     const total=Number(res.headers.get('Content-Length'))
+     if(total>8*1024*1024){entry.controller.abort();throw Error()}
+     let file
+     if(res.body&&res.body.getReader){
+       const reader=res.body.getReader(),parts=[]
+       let size=0
+       for(;;){
+         const next=await reader.read()
+         if(next.done)break
+         size+=next.value.byteLength
+         if(size>8*1024*1024){entry.controller.abort();throw Error()}
+         parts.push(next.value)
+         entry.label='正在准备 · '+(total?Math.min(99,Math.floor(100*size/total))+'%':Math.ceil(size/1024)+' KB')
+         display(entry)
+       }
+       file=new Blob(parts,{type:'application/octet-stream'})
+     }else file=await res.blob()
+     if(!file.size||entry.controller.signal.aborted)throw Error()
+     if(!native)entry.blob=URL.createObjectURL(file)
+     entry.label='已就绪 · '+Math.ceil(file.size/1024)+' KB'
+    }catch(e){
+     entry.label='可直接点击文件下载'
+     if(prepared.get(url)===entry)prepared.delete(url)
+    }finally{clearTimeout(timer);display(entry)}
+   })()
+ }
+ row.addEventListener('toggle',warm)
+ link.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   if(clicked){e.preventDefault();return}
+   clicked=setTimeout(()=>{clicked=0;note.textContent='已发起下载，可在浏览器下载列表查看'},1800)
+   note.textContent='正在下载…'
+   const entry=prepared.get(url)
+   if(entry&&entry.blob){
+     e.preventDefault()
+     const a=document.createElement('a')
+     a.href=entry.blob;a.download=link.download
+     document.body.append(a);a.click();a.remove()
+   }
+ })
+}
+
 function show(label,rows){
  const d=$('#downloadPanel'),l=$('#downloadLinks');l.textContent='';d.querySelector('h2').textContent=label;d.querySelector('small').textContent=year+' · '+rows.length+' 套'
  for(const r of rows){let t=add(l,'details');add(t,'summary',r.title);r.files.forEach((f,i)=>{
@@ -27,6 +103,7 @@ function show(label,rows){
  link.href = '/api/papers/'+encodeURIComponent(r.id)+'/'+i
  link.download=f.name
  if(mirrored.has(r.id))link.href='./papers/'+encodeURIComponent(r.id)+'/'+encodeURIComponent(f.name)
+ speedUp(t,link)
 
  
  })}
@@ -66,7 +143,7 @@ function compat(d){
 }
 document.querySelectorAll('dialog').forEach(compat)
 const mirror=null;const mirrored=new Set((mirror||[]).map(x=>x.id))
-const backup=[["q17976593929620.797780830523957","2025-2026学年","上学期","六年级","数学","期末","虹口区多校联考25-26学年第一学期六年级期末考-数学1卷",["虹口区多校联考25-26学年第一学期六年级期末考-数学1卷.docx","虹口区多校联考25-26学年第一学期六年级期末考-数学1卷答案.docx"]],
+const backup=mirror||[["q17976593929620.797780830523957","2025-2026学年","上学期","六年级","数学","期末","虹口区多校联考25-26学年第一学期六年级期末考-数学1卷",["虹口区多校联考25-26学年第一学期六年级期末考-数学1卷.docx","虹口区多校联考25-26学年第一学期六年级期末考-数学1卷答案.docx"]],
 ["q17976593929640.8502948568073239","2025-2026学年","上学期","六年级","数学","期末","黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷",["黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷.docx","黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷答案.docx"]],
 ["q17976593929640.8932652675120307","2025-2026学年","上学期","六年级","数学","期末","进才实验中学25-26学年第一学期六年级期末考-数学卷",["进才实验中学25-26学年第一学期六年级期末考-数学卷.docx","进才实验中学25-26学年第一学期六年级期末考-数学卷答案.docx"]],
 ["q17976593929640.9739171341855661","2025-2026学年","上学期","六年级","数学","期末","进华中学25-26学年第一学期六年级期末考-数学卷",["进华中学25-26学年第一学期六年级期末考-数学卷.docx","进华中学25-26学年第一学期六年级期末考-数学卷答案.docx"]],
