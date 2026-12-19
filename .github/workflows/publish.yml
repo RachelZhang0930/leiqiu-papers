@@ -3,8 +3,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '17,47 * * * *'
 permissions:
   contents: read
   pages: write
@@ -19,39 +17,18 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
-      - name: Mirror public pages and files
+      - name: Build live parent page
         run: |
           node --input-type=module <<'JS'
           import {mkdir, readFile, writeFile} from 'node:fs/promises';
           const origin = 'https://leiqiu-english-papers.rachelzhang.chatgpt.site';
-          async function get(path) {
-            const response = await fetch(origin+path, {signal:AbortSignal.timeout(30000)});
-            if (!response.ok) throw new Error(path+': HTTP '+response.status);
-            return response;
-          }
-          await mkdir('site/api/papers', {recursive:true});
-          const records = await (await get('/api/papers')).json();
-          if (!Array.isArray(records)) throw new Error('Invalid public catalog');
-          for (const paper of records) {
-            if (!/^[a-zA-Z0-9_.-]{1,80}$/.test(paper.id) || ['.','..'].includes(paper.id) || !Array.isArray(paper.files)) throw new Error('Invalid public paper entry');
-            await mkdir('site/api/papers/'+paper.id,{recursive:true});
-            for (const [i,file] of paper.files.entries()) {
-              const response = await get('/api/papers/'+encodeURIComponent(paper.id)+'/'+i);
-              const bytes = Buffer.from(await response.arrayBuffer());
-              if (!bytes.length || !response.headers.get('content-disposition')) throw new Error('Invalid Word download');
-              await writeFile('site/api/papers/'+paper.id+'/'+i+'.docx',bytes);
-            }
-          }
-          const safeCatalog = records.map(paper => ({...paper,files:paper.files.map(({name})=>({name}))}));
-          await writeFile('site/papers.json',JSON.stringify(safeCatalog));
-          let html = await readFile('parent.html','utf8');
-          if (!html.includes("fetch('/api/papers'")) throw new Error('Unexpected parent page');
-          html = html.replace("fetch('/api/papers'", "fetch('./papers.json'");
-          html = html.replace("'/api/papers/'+encodeURIComponent(id)+'/'+index", "'./api/papers/'+encodeURIComponent(id)+'/'+index+'.docx'");
-          if (!html.includes("+index+'.docx'")) throw new Error('Download route was not rewritten');
+          await mkdir('site');
+          const html = (await readFile('parent.html','utf8')).replaceAll("'/api/papers", "'"+origin+"/api/papers");
+          if (!html.includes("fetch('"+origin+"/api/papers'") || !html.includes("link.href = '"+origin+"/api/papers/")) throw Error('Check live routes');
           await writeFile('site/index.html',html);
-          await writeFile('site/wechat-qr.jpg',Buffer.from(await (await get('/wechat-qr.jpg')).arrayBuffer()));
-          console.log('Prepared '+records.length+' public papers.');
+          const qr = await fetch(origin+'/wechat-qr.jpg');
+          if (!qr.ok) throw Error('QR unavailable');
+          await writeFile('site/wechat-qr.jpg',Buffer.from(await qr.arrayBuffer()));
           JS
       - uses: actions/upload-pages-artifact@v3
         with:
