@@ -115,9 +115,9 @@ let resources=JSON.parse(localStorage.getItem('leiqiu_resources')||'null')||seed
 const legacyGrades = {'预初':'六年级','初一':'七年级','初二':'八年级','初三':'九年级'};
 resources = resources.map(resource => ({...resource, grade:legacyGrades[resource.grade] || resource.grade, exam:resource.exam === '中考模拟' ? '中考' : resource.exam}));
 let queue=[];
-const examTypes = ['期中考','期末考','一模考','二模考','三模考','开学考','自招考','分班考',...Array.from({length:12},(_,i)=>(i+1)+'月考'),'中考真题','高考真题'];
+const examTypes = ['10月考','12月考','3月考','5月考','期中考','期末考','一模考','二模考','三模考','中考真题','高考真题','开学考','自招考','分班考'];
 const legacyExamLabels = {'期中':'期中考','期末':'期末考','一模':'一模考','二模':'二模考','三模':'三模考'};
-function displayExam(value) { return legacyExamLabels[value] || value; }
+function displayExam(value) { return legacyExamLabels[value] || ({'中考':'中考真题','高考':'高考真题','开学':'开学考','自招':'自招考','分班':'分班考','10月':'10月考','12月':'12月考','3月':'3月考','5月':'5月考'})[value] || value; }
 function detectExam(title) {
   const name = title.normalize('NFKC');
   const matches = [...name.matchAll(/期中|期末|[一二三]模|开学考|自招考|自主招生|分班考|(?<!\d)(?:1[012]|0?[1-9])\s*月(?:份)?\s*(?:月)?考|中考真题|高考真题/g)]
@@ -127,7 +127,7 @@ function detectExam(title) {
 }
 resources = resources.map(item => ({...item, exam:displayExam(item.exam)}));
 const options={grade:['待确认','六年级','七年级','八年级','九年级','高一','高二','高三'],subject:['英语'],year:['待确认','2026-2027学年','2025-2026学年','2024-2025学年','2023-2024学年'],semester:['待确认','上学期','下学期'],exam:['待确认',...examTypes]};
-for (const type of examTypes) document.querySelector('#examFilter').add(new Option(type.replace(/考$/,''),type));
+for (const type of examTypes) document.querySelector('#examFilter').add(new Option(type==='分班考'?type:type.replace(/真题$|考$/,''),type));
 function save(){localStorage.setItem('leiqiu_resources',JSON.stringify(resources))}
 function showNotice(text){const n=$('#notice');n.textContent=text;n.classList.remove('hidden');setTimeout(()=>n.classList.add('hidden'),2600)}
 function go(view){const lib=view==='library';$('#libraryView').classList.toggle('hidden',!lib);$('#adminView').classList.toggle('hidden',lib);$('#libraryNav').classList.toggle('active',lib);$('#adminNav').classList.toggle('active',!lib);if(lib)renderLibrary();else renderAdmin();window.scrollTo({top:0})}
