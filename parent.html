@@ -26,6 +26,8 @@ function show(label,rows){
  const link=add(t,'a','↓ '+f.name)
  link.href = '/api/papers/'+encodeURIComponent(r.id)+'/'+i
  link.download=f.name
+ if(mirrored.has(r.id))link.href='./papers/'+encodeURIComponent(r.id)+'/'+encodeURIComponent(f.name)
+
  
  })}
  d.showModal();d.scrollTop=0
@@ -63,6 +65,7 @@ function compat(d){
  d.addEventListener('submit',e=>{if(e.target.getAttribute('method')==='dialog'){e.preventDefault();d.close()}})
 }
 document.querySelectorAll('dialog').forEach(compat)
+const mirror=null;const mirrored=new Set((mirror||[]).map(x=>x.id))
 const backup=[["q17976593929620.797780830523957","2025-2026学年","上学期","六年级","数学","期末","虹口区多校联考25-26学年第一学期六年级期末考-数学1卷",["虹口区多校联考25-26学年第一学期六年级期末考-数学1卷.docx","虹口区多校联考25-26学年第一学期六年级期末考-数学1卷答案.docx"]],
 ["q17976593929640.8502948568073239","2025-2026学年","上学期","六年级","数学","期末","黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷",["黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷.docx","黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷答案.docx"]],
 ["q17976593929640.8932652675120307","2025-2026学年","上学期","六年级","数学","期末","进才实验中学25-26学年第一学期六年级期末考-数学卷",["进才实验中学25-26学年第一学期六年级期末考-数学卷.docx","进才实验中学25-26学年第一学期六年级期末考-数学卷答案.docx"]],
@@ -235,7 +238,7 @@ function applyCatalog(records){
  if(!years.includes(year))year=years[0]
  draw()
 }
-try{applyCatalog(JSON.parse(localStorage.getItem('lq-catalog-v1')))}catch(e){applyCatalog(backup)}
+applyCatalog(mirror||backup)
 async function refresh(){
  const button=$('#refresh')
  if(button.disabled)return
@@ -246,118 +249,11 @@ async function refresh(){
  const res=await Promise.race([fetch('/api/papers',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}),new Promise((_,fail)=>setTimeout(fail,10000))])
  applyCatalog(res.sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))))
  sync.textContent=''
- try{localStorage.setItem('lq-catalog-v1',JSON.stringify(data))}catch(e){}
- }catch(e){sync.textContent='当前显示备用目录，下载需要连接试卷服务。请切换网络后刷新。'}
+
+ }catch(e){sync.textContent='当前显示最近同步的试卷，点击文件名即可免费下载。'}
  finally{button.disabled=false}
 }
 $('#refresh').onclick=refresh
 window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
 refresh()
-</script><script>
-(()=>{
- const base='https://leiqiu-english-papers.rachelzhang.chatgpt.site'
- const panel=document.createElement('dialog')
- panel.style.cssText='max-width:min(390px,94vw);max-height:94dvh;border:none;border-radius:22px;padding:24px;text-align:center;color:#253d35;box-shadow:0 20px 90px #1234'
- panel.setAttribute('aria-label','领取试卷授权码')
- panel.innerHTML=`<form style="display:grid;gap:10px">
- <strong style="font-size:20px">🎉 你已免费领取 10 套试卷</strong>
- <span style="font-size:14px;line-height:1.7">感谢你对蕾丘试卷的支持！<br>添加老师微信，免费获取专属授权码，<br>一次激活，长期免费下载。</span>
- <img src="${base}/wechat-qr.jpg" alt="蕾丘老师微信二维码" style="margin:auto;width:min(210px,55vw,30dvh);aspect-ratio:1;object-fit:cover;object-position:center 40%;max-width:none">
- <small>扫码或长按识别，备注「试卷」</small>
- <input required autocomplete="off" maxlength="48" aria-label="授权码" placeholder="请输入你的专属授权码" style="padding:12px;border:1px solid #b9cfc5;border-radius:10px;text-align:center;font-size:16px;width:100%">
- <span role="status" style="color:#b24927;font-size:13px"></span>
- <button class="btn primary">立即解锁更多试卷</button>
- <button type="button" style="border:none;background:none;color:#61776c;padding:8px">暂时不用，继续浏览</button></form>`
- compat(panel);document.body.append(panel)
- const status=panel.querySelector('[role=status]'),input=panel.querySelector('input')
- panel.querySelector('[type=button]').onclick=()=>panel.close()
- let retry,busy=false
- function identity(){
-   let token=localStorage.getItem('lq-browser-v1')
-   if(!token){token=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=> (crypto.getRandomValues(new Uint8Array(1))[0]%16).toString(16)));localStorage.setItem('lq-browser-v1',token)}
-   return token
- }
- function send(url,body){
-   const params=new URLSearchParams({browser:identity()})
-   if(body)params.set('code',JSON.parse(body).code)
-   return fetch(url,{method:'POST',body:params,redirect:'error',credentials:'omit'})
- }
- function direct(url,box){
-   const form=document.createElement('form')
-   form.method='post';form.action=url
-   const field=document.createElement('input')
-   field.type='hidden';field.name='browser';field.value=identity()
-   form.append(field)
-   const submit=add(form,'button','浏览器直接下载')
-   submit.type='submit'
-   box.append(form)
-
- }
- async function save(url,name){
-   if(busy)return
-   busy=true
-   const original=Array.from(document.querySelectorAll('#downloadLinks a')).find(x=>x.href===url)
-   const box=document.createElement('div')
-   box.style.cssText='padding:12px 0;display:flex;gap:8px;flex-wrap:wrap;font-size:14px'
-   box.className='saveHint'
-   document.querySelectorAll('.saveHint').forEach(el=>el.remove())
-   original.after(box)
-   const message=add(box,'p','正在获取文件…')
-   message.style.cssText='width:100%;margin:0'
-   let stage='storage'
-   try{
-     identity()
-     stage='network'
-     const res=await Promise.race([send(url),new Promise((_,fail)=>setTimeout(fail,20000))])
-     if(res.status===403){
-       box.remove()
-       retry=()=>{const d=document.querySelector('#downloadPanel');if(!d.open)d.showModal();return save(url,name)}
-       document.querySelector('#downloadPanel').close()
-       status.textContent=''
-       panel.showModal()
-       return
-     }
-     if(!res.ok){message.textContent=res.status===404?'该文件已下架，请刷新目录。':'下载服务返回 '+res.status+'，请稍后重试。';return}
-     const blob=await res.blob()
-     if(!blob.size||/html|json/.test(blob.type))throw Error()
-     stage='save'
-     const a=add(box,'a','保存到手机')
-     a.style.margin='0'
-     a.download=name;a.href=URL.createObjectURL(blob)
-     message.textContent='文件已就绪，可保存或分享。'
-     if(navigator.share&&navigator.canShare&&window.File){
-       try{
-         const file=new File([blob],name,{type:/[.]docx$/i.test(name)?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/msword'})
-         if(navigator.canShare({files:[file]}))btn(box,'分享 / 存储到文件',async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')message.textContent='请使用浏览器直接下载'}})
-       }catch(e){}
-     }
-     if(!/MicroMessenger|iPhone|iPad|Android/i.test(navigator.userAgent)){a.textContent='再次保存';a.click()}
-     else direct(url,box)
-     setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},300000)
-   }catch(e){
-     if(stage==='storage'){message.textContent='无法保存浏览器授权信息，请允许此网站保存数据。';return}
-     message.textContent=stage==='network'?'未能连接试卷服务，可尝试直接下载。若仍无法连接，请联系蕾丘老师。':'请使用浏览器直接下载。'
-     direct(url,box)
-   }
-   finally{busy=false}
- }
- panel.querySelector('form').onsubmit=async e=>{
-   e.preventDefault()
-   const btn=panel.querySelector('.primary')
-   btn.disabled=true
-   try{
-     const res=await send(base+'/api/activate',JSON.stringify({code:input.value}))
-     const result=await res.json()
-     if(!result.ok){status.textContent=result.error;return}
-     input.value='';panel.close();showNotice('已永久解锁，正在下载');await retry()
-   }catch{status.textContent='暂时无法激活，请稍后重试'}
-   finally{btn.disabled=false}
- }
- document.querySelector('#downloadLinks').addEventListener('click',e=>{
-   const a=e.target.closest('a')
-   if(!a||a.protocol==='blob:'||new URL(a.href).origin!==base)return
-   e.preventDefault()
-   save(a.href,a.download)
- })
-})()
 </script></html>
