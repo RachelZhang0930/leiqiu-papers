@@ -1,8 +1,10 @@
-name: Publish trial paper library
+name: Publish free paper library
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
 permissions:
   contents: read
   pages: write
@@ -17,18 +19,58 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
-      - name: Build live parent page
+      - name: Read the public catalog
+        run: |
+          curl -fsS --retry 3 'https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/papers' -o catalog.json
+      - uses: actions/cache@v4
+        with:
+          path: library-cache
+          key: library-v1-${{ hashFiles('catalog.json') }}
+          restore-keys: library-v1-
+      - name: Build and check public downloads
         run: |
           node --input-type=module <<'JS'
-          import {mkdir, readFile, writeFile} from 'node:fs/promises';
-          const origin = 'https://leiqiu-english-papers.rachelzhang.chatgpt.site';
-          await mkdir('site');
-          const html = (await readFile('parent.html','utf8')).replaceAll("'/api/papers", "'"+origin+"/api/papers");
-          if (!html.includes("fetch('"+origin+"/api/papers'") || !html.includes("link.href = '"+origin+"/api/papers/")) throw Error('Check live routes');
-          await writeFile('site/index.html',html);
-          const qr = await fetch(origin+'/wechat-qr.jpg');
-          if (!qr.ok) throw Error('QR unavailable');
-          await writeFile('site/wechat-qr.jpg',Buffer.from(await qr.arrayBuffer()));
+          import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises'
+          import {createHash} from 'node:crypto'
+          const origin='https://leiqiu-english-papers.rachelzhang.chatgpt.site'
+          const rows=JSON.parse(await readFile('catalog.json','utf8'))
+          if(!Array.isArray(rows))throw Error('Invalid catalog')
+          rows.sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)))
+          await mkdir('site/papers',{recursive:true})
+          await mkdir('library-cache',{recursive:true})
+          async function get(path){
+            for(let n=1;n<=4;n++){
+              try{
+                const r=await fetch(origin+path,{signal:AbortSignal.timeout(45000)})
+                if(!r.ok)throw Error(String(r.status))
+                return Buffer.from(await r.arrayBuffer())
+              }catch(e){if(n===4)throw e;await new Promise(resolve=>setTimeout(resolve,1000*n))}
+            }
+          }
+          const tasks=[]
+          for(const r of rows){
+            if(!/^[a-zA-Z0-9_.-]{1,80}$/.test(r.id)||r.id.startsWith('.'))throw Error('Invalid ID')
+            const dir='site/papers/'+r.id
+            await mkdir(dir,{recursive:true})
+            r.files.forEach(({name},i)=>tasks.push(async()=>{
+              if(!/^[^/\\]+\.docx?$/i.test(name)||name.startsWith('.')||Buffer.byteLength(name)>255)throw Error('Invalid filename: '+name)
+              const key='library-cache/'+createHash('sha256').update(JSON.stringify([r.id,r.publishedAt,i,name])).digest('hex')
+              let b=await readFile(key).catch(()=>null)
+              if(!b){
+                b=await get('/api/papers/'+r.id+'/'+i)
+                if(!['504b0304','d0cf11e0'].includes(b.subarray(0,4).toString('hex')))throw Error('Invalid document: '+name)
+                await writeFile(key,b)
+              }
+              await copyFile(key,dir+'/'+name)
+            }))
+          }
+          console.log(rows.length+' sets, '+tasks.length+' files')
+          await Promise.all(Array.from({length:6},async()=>{while(tasks.length)await tasks.shift()()}))
+          let html=(await readFile('parent.html','utf8')).replaceAll("'/api/papers","'"+origin+"/api/papers")
+          if(!html.includes('const mirror=null;'))throw Error('Expected free catalog template')
+          html=html.replace('const mirror=null;',()=> 'const mirror='+JSON.stringify(rows).replaceAll('<','\\u003c')+';')
+          await writeFile('site/index.html',html)
+          await writeFile('site/wechat-qr.jpg',await get('/wechat-qr.jpg'))
           JS
       - uses: actions/upload-pages-artifact@v3
         with:
