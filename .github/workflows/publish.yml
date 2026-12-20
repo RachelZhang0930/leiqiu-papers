@@ -70,6 +70,7 @@ jobs:
           if(!html.includes('const mirror=null;'))throw Error('Expected free catalog template')
           html=html.replace('const mirror=null;',()=> 'const mirror='+JSON.stringify(rows).replaceAll('<','\\u003c')+';')
           await writeFile('site/index.html',html)
+          await writeFile('site/catalog.json',JSON.stringify(rows))
           await writeFile('site/wechat-qr.jpg',await get('/wechat-qr.jpg'))
           JS
       - uses: actions/upload-pages-artifact@v3
