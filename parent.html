@@ -13,7 +13,7 @@ dialog:not([open]){display:none}dialog.compat[open]{display:block;position:fixed
 <p style="margin-top:16px;font-size:12px">本站试卷供学习参考，免费下载，无需报名课程。来自学习交流群或其他第三方渠道的资料，仅在取得公开分享授权或依法可以公开传播时提供下载。相关著作权归各权利人所有。</p>
 <dialog id="qr"><img alt="蕾丘老师微信二维码" src="wechat-qr.jpg" style="width:min(380px,92vw,60vh);aspect-ratio:1;object-fit:cover;object-position:center 40%;display:block"><form method="dialog" style="padding:12px;text-align:center"><button>关闭</button></form></dialog>
 <div id="notice" role="status" hidden></div></main>
-<dialog id="downloadPanel"><div class="line"><div><h2></h2><small></small></div><button onclick="this.closest('dialog').close()">关闭</button></div><div id="downloadLinks"></div></dialog>
+<dialog id="downloadPanel"><div class="line"><div><h2></h2><small></small></div><button onclick="this.closest('dialog').close()">关闭</button></div><div id="wechatDownloadHelp" hidden style="padding:10px 14px;margin:10px 14px;background:#edf5ef;color:#254b38;border-radius:8px;font-size:13px;line-height:1.55"><strong>微信里下载试卷</strong><br>点右上角「···」→「在浏览器打开」，再点原卷或答案下载。</div><div id="downloadLinks"></div></dialog>
 <script>
 const $=s=>document.querySelector(s);let data=[],years=[]
 const cols={上学期:['10月','期中','12月','期末'],下学期:['3月','期中','5月','期末']}
@@ -65,6 +65,7 @@ function compat(d){
  d.addEventListener('submit',e=>{if(e.target.getAttribute('method')==='dialog'){e.preventDefault();d.close()}})
 }
 document.querySelectorAll('dialog').forEach(compat)
+$('#wechatDownloadHelp').hidden = !/MicroMessenger/i.test(navigator.userAgent)
 const mirror=null;const mirrored=new Set((mirror||[]).map(x=>x.id))
 const backup=mirror||[["q17976593929620.797780830523957","2025-2026学年","上学期","六年级","数学","期末","虹口区多校联考25-26学年第一学期六年级期末考-数学1卷",["虹口区多校联考25-26学年第一学期六年级期末考-数学1卷.docx","虹口区多校联考25-26学年第一学期六年级期末考-数学1卷答案.docx"]],
 ["q17976593929640.8502948568073239","2025-2026学年","上学期","六年级","数学","期末","黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷",["黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷.docx","黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷答案.docx"]],
