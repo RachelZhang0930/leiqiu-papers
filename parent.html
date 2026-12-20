@@ -37,7 +37,7 @@ function draw(){
  $('#count').textContent='共 '+data.length+' 套'
  for(const y of years)btn($('#years'),y.replace('-','–')+' · '+data.filter(x=>x.year===y).length+' 套',()=>{year=y;draw()},year===y)
  const rows=data.filter(x=>x.year===year),normal=rows.filter(x=>(cols[x.semester]||[]).includes(exam(x))),special=rows.filter(x=>!normal.includes(x))
- const terms=Object.keys(cols).filter(t=>normal.some(x=>x.semester===t))
+ const terms=Object.keys(cols)
  if(!terms.includes(term))term=terms[0]
  for(const t of terms){
  if(terms.length>1)btn($('#terms'),t,()=>{term=t;draw()},term===t)
@@ -46,8 +46,9 @@ function draw(){
  const table=add(a,'table'),tr=add(add(table,'thead'),'tr')
  for(const h of ['年级','学科',...cols[t]])add(tr,'th',h)
  function cells(row,items,label){for(const c of cols[t]){let cell=add(row,'td'),group=items.filter(x=>exam(x)===c);if(group.length){let name=label+' · '+t+c;btn(cell,group.length,()=>show(name,group)).setAttribute('aria-label',name+' '+group.length+'套')}else cell.textContent='—'}}
- for(const grade of [...new Set(r.map(x=>x.grade))].sort((a,b)=>'六七八九'.indexOf(a[0])-'六七八九'.indexOf(b[0]))){
- const group=r.filter(x=>x.grade===grade),body=add(table,'tbody'),subjects=[...new Set(group.map(x=>x.subject))].sort((a,b)=>'语数英物化'.indexOf(a[0])-'语数英物化'.indexOf(b[0]))
+ const standardGrades=['六年级','七年级','八年级','九年级']
+ for(const grade of [...new Set([...standardGrades,...r.map(x=>x.grade)])]){
+ const group=r.filter(x=>x.grade===grade),body=add(table,'tbody'),subjects=[...new Set([...(standardGrades.includes(grade)?['语文','数学','英语']:[]),...(['八年级','九年级'].includes(grade)?['物理','化学']:[]),...group.map(x=>x.subject)])]
  subjects.forEach((s,i)=>{let line=add(body,'tr');if(!i)add(line,'th',grade).rowSpan=subjects.length;add(line,'th',s);cells(line,group.filter(x=>x.subject===s),grade+' · '+s)})}
  const foot=add(add(table,'tfoot'),'tr');add(foot,'th','合计').colSpan=2;cells(foot,r,'全部年级')
  }
