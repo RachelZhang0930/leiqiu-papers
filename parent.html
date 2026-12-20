@@ -21,91 +21,12 @@ let year=years[0],term='上学期'
 const exam=x=>x.exam.replace(/^(10月|12月|3月|5月|期中|期末)考$/,'$1')
 function add(parent,tag,text=''){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 function btn(p,label,action,selected){let b=add(p,'button',label);b.onclick=action;if(selected!==undefined)b.setAttribute('aria-pressed',selected);return b}
-const prepared=new Map()
-function speedUp(row,link){
- const url=link.href
- const note=add(row,'small','')
- note.className='transfer'
- note.setAttribute('role','status')
- let clicked=0
- const native=/MicroMessenger|iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
- function display(entry){
-   if(!clicked)note.textContent=entry.label
- }
- async function warm(){
-   if(!row.open||!window.fetch||!window.AbortController)return
-   const connection=navigator.connection
-   if(connection&&(connection.saveData||/2g/.test(connection.effectiveType)))return
-   if(new URL(url).origin!==location.origin)return
-   const prev=prepared.get(url)
-   if(prev){await prev.done;display(prev);return}
-   while(prepared.size>=4){
-     const key=prepared.keys().next().value
-     const first=prepared.get(key)
-     first.controller.abort()
-     if(first.blob)URL.revokeObjectURL(first.blob)
-     prepared.delete(key)
-   }
-   const entry={controller:new AbortController(),label:'正在准备文件…'}
-   prepared.set(url,entry)
-   display(entry)
-   const timer=setTimeout(()=>entry.controller.abort(),20000)
-   entry.done=(async()=>{
-    try{
-     const res=await fetch(url,{signal:entry.controller.signal,cache:'force-cache'})
-     if(!res.ok||/html|json/.test(res.headers.get('Content-Type')||''))throw Error()
-     const total=Number(res.headers.get('Content-Length'))
-     if(total>8*1024*1024){entry.controller.abort();throw Error()}
-     let file
-     if(res.body&&res.body.getReader){
-       const reader=res.body.getReader(),parts=[]
-       let size=0
-       for(;;){
-         const next=await reader.read()
-         if(next.done)break
-         size+=next.value.byteLength
-         if(size>8*1024*1024){entry.controller.abort();throw Error()}
-         parts.push(next.value)
-         entry.label='正在准备 · '+(total?Math.min(99,Math.floor(100*size/total))+'%':Math.ceil(size/1024)+' KB')
-         display(entry)
-       }
-       file=new Blob(parts,{type:'application/octet-stream'})
-     }else file=await res.blob()
-     if(!file.size||entry.controller.signal.aborted)throw Error()
-     if(!native)entry.blob=URL.createObjectURL(file)
-     entry.label='已就绪 · '+Math.ceil(file.size/1024)+' KB'
-    }catch(e){
-     entry.label='可直接点击文件下载'
-     if(prepared.get(url)===entry)prepared.delete(url)
-    }finally{clearTimeout(timer);display(entry)}
-   })()
- }
- row.addEventListener('toggle',warm)
- link.addEventListener('click',e=>{
-   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
-   if(clicked){e.preventDefault();return}
-   clicked=setTimeout(()=>{clicked=0;note.textContent='已发起下载，可在浏览器下载列表查看'},1800)
-   note.textContent='正在下载…'
-   const entry=prepared.get(url)
-   if(entry&&entry.blob){
-     e.preventDefault()
-     const a=document.createElement('a')
-     a.href=entry.blob;a.download=link.download
-     document.body.append(a);a.click();a.remove()
-   }
- })
-}
-
 function show(label,rows){
  const d=$('#downloadPanel'),l=$('#downloadLinks');l.textContent='';d.querySelector('h2').textContent=label;d.querySelector('small').textContent=year+' · '+rows.length+' 套'
  for(const r of rows){let t=add(l,'details');add(t,'summary',r.title);r.files.forEach((f,i)=>{
  const cloud=add(t,'a','↓ '+f.name)
- cloud.href='/api/papers/'+encodeURIComponent(r.id)+'/'+i+'?cos=1'
- const link=add(t,'a','备用下载 · '+f.name)
- link.href = '/api/papers/'+encodeURIComponent(r.id)+'/'+i
- link.download=f.name
- if(mirrored.has(r.id))link.href='./papers/'+encodeURIComponent(r.id)+'/'+encodeURIComponent(f.name)
- speedUp(t,link)
+ cloud.href='https://leiqiu-papers-1303089696.cos.ap-shanghai.myqcloud.com/papers/'+encodeURIComponent(r.id)+'/'+encodeURIComponent(f.name)
+ cloud.download=f.name
 
  
  })}
