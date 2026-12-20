@@ -27,6 +27,13 @@ function show(label,rows){
  const cloud=add(t,'a','↓ '+f.name)
  cloud.href='https://leiqiu-papers-1303089696.cos.ap-shanghai.myqcloud.com/papers/'+encodeURIComponent(r.id)+'/'+encodeURIComponent(f.name)
  cloud.download=f.name
+ cloud.addEventListener('click',()=>{
+  if(!crypto.randomUUID)return
+  const url='https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/download-click'
+  const body=JSON.stringify({id:r.id,index:i,event:crypto.randomUUID()})
+  try{if(navigator.sendBeacon?.(url,body))return}catch{}
+  fetch(url,{method:'POST',body,keepalive:true,mode:'no-cors'}).catch(()=>{})
+ })
 
  
  })}
