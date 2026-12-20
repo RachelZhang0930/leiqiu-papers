@@ -99,7 +99,9 @@ function speedUp(row,link){
 function show(label,rows){
  const d=$('#downloadPanel'),l=$('#downloadLinks');l.textContent='';d.querySelector('h2').textContent=label;d.querySelector('small').textContent=year+' · '+rows.length+' 套'
  for(const r of rows){let t=add(l,'details');add(t,'summary',r.title);r.files.forEach((f,i)=>{
- const link=add(t,'a','↓ '+f.name)
+ const cloud=add(t,'a','↓ '+f.name)
+ cloud.href='/api/papers/'+encodeURIComponent(r.id)+'/'+i+'?cos=1'
+ const link=add(t,'a','备用下载 · '+f.name)
  link.href = '/api/papers/'+encodeURIComponent(r.id)+'/'+i
  link.download=f.name
  if(mirrored.has(r.id))link.href='./papers/'+encodeURIComponent(r.id)+'/'+encodeURIComponent(f.name)
