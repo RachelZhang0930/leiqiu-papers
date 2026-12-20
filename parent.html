@@ -247,11 +247,11 @@ async function refresh(){
  const sync=$('#sync')
  sync.textContent='正在同步最新目录…'
  try{
- const res=await Promise.race([fetch('/api/papers',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}),new Promise((_,fail)=>setTimeout(fail,10000))])
+ const res=await Promise.race([fetch('./catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}),new Promise((_,fail)=>setTimeout(fail,10000))])
  applyCatalog(res.sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))))
  sync.textContent=''
 
- }catch(e){sync.textContent='当前显示最近同步的试卷，点击文件名即可免费下载。'}
+ }catch(e){sync.textContent='目录刷新失败，当前显示上次发布的试卷。'}
  finally{button.disabled=false}
 }
 $('#refresh').onclick=refresh
