@@ -5,10 +5,79 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f8f5;color:#203c34;font:15px/1.5 system-ui,"PingFang SC",sans-serif}header{background:white;border-bottom:1px solid #e2eae5}main,header div{width:min(1100px,94%);margin:auto}header div,.line,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}header div{height:68px}b{display:flex;gap:10px;align-items:center;font-size:22px}small,p{color:#61786e}main{padding:28px 0}h1,h2,p{margin:0}h1{font-size:27px}h2{font-size:19px}button,a{font:inherit;color:#156144;border:0;border-radius:9px;background:#e1f2e8;padding:8px 13px;font-weight:600;text-decoration:none;cursor:pointer}button:hover,a:hover{background:#cce7d8}button[aria-pressed=true],td button:hover{background:#186549;color:white}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav button{background:white;border:1px solid #dae6df}article,footer,aside{background:white;border:1px solid #dfe8e0;border-radius:17px;overflow:hidden;box-shadow:0 4px 16px #19392404}article .line,aside,footer{padding:18px 22px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,490px),1fr));gap:16px}table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center}th,td{padding:5px 0}thead,th[rowspan],tfoot{background:#f0f5f1}thead th,tfoot th{height:46px}tbody+tbody,tfoot{border-top:1px solid #dce7df}td{color:#afbbb4;font-variant-numeric:tabular-nums}td button{min-width:50px;font-size:16px}footer,aside{margin-top:18px}footer{justify-content:flex-start}footer p{flex:1}.qr-crop{width:120px;height:120px;flex:0 0 120px;position:relative;overflow:hidden;background:#fff}.qr-crop img{position:absolute;width:128.15%;height:auto;max-width:none;left:-14.02%;top:-76.21%;display:block}.contact-copy strong{font-size:20px;line-height:1.4;color:#203c34}.contact-copy span{display:block;font-size:14px;line-height:1.65;color:#61786e}dialog{width:min(620px,94%);max-height:82dvh;border:0;border-radius:18px;padding:0;color:inherit}dialog::backdrop{background:#102e266b}dialog .line{position:sticky;top:0;background:#fff;padding:18px;border-bottom:1px solid #def}details{padding:15px 18px;border-bottom:1px solid #edf1ed}summary{cursor:pointer;overflow-wrap:anywhere}summary:after{content:"下载";flex:none;color:#186549;background:#e1f2e8;border-radius:8px;padding:7px 12px}details[open] summary:after{content:"收起"}details p{overflow-wrap:anywhere;margin-top:10px;font-size:14px}#terms{display:flex}aside button{margin:8px 6px 0 0}
 @media(max-width:760px){#terms:not(:empty){display:flex}article.off{display:none}main{padding:18px 0}header div{height:58px}b,h1{font-size:20px}body{font-size:14px}nav button{padding:9px 7px;font-size:13px;flex:1;white-space:nowrap}nav{margin:14px 0;gap:4px}article .line,footer{padding:14px}td button{min-width:0;max-width:100%;padding:9px 3px;font-size:14px}th[rowspan]{font-size:13px}h2{font-size:16px}.line small{font-size:11px}.qr-crop{width:106px;height:106px;flex-basis:106px}.contact-copy strong{font-size:18px}.contact-copy span{font-size:13px}}
 details a{display:block;margin-top:9px;overflow-wrap:anywhere;font-size:14px}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#203c34;color:white;padding:10px;border-radius:8px}#refresh,footer button{font-size:13px;padding:7px 10px}#downloadPanel h2{font-size:16px}body:has(dialog[open]){overflow:hidden}
-dialog:not([open]){display:none}dialog.compat[open]{display:block;position:fixed;top:6vh;left:0;right:0;margin:auto;overflow:auto;z-index:100;background:white;box-shadow:0 0 0 100vmax #142e2577}#sync{font-size:13px;margin:8px 0;color:#886131}#notice{z-index:110}details a{word-break:break-word}button{touch-action:manipulation}.transfer{display:block;font-size:12px;color:#436953;margin:4px 1px;min-height:18px}</style>
+dialog:not([open]){display:none}dialog.compat[open]{display:block;position:fixed;top:6vh;left:0;right:0;margin:auto;overflow:auto;z-index:100;background:white;box-shadow:0 0 0 100vmax #142e2577}#sync{font-size:13px;margin:8px 0;color:#886131}#notice{z-index:110}details a{word-break:break-word}button{touch-action:manipulation}.transfer{display:block;font-size:12px;color:#436953;margin:4px 1px;min-height:18px}#examArea nav{display:flex;gap:10px;margin-bottom:14px}
+#examArea nav button{flex:1;padding:13px 10px;text-align:left;border:1px solid #dce8df;background:#fff;color:#203c34;border-radius:11px;font:inherit;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:650}
+#examArea nav button span{font-weight:500;font-size:13px;color:#61786e}
+#examArea nav button[aria-pressed=true]{color:#fff;border-color:#176449;background:#176449}
+#examArea nav button[aria-pressed=true] span{color:#d8eee0}
+#examArea .filters{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;background:#fff;border:1px solid #dfe8e0;border-radius:12px;margin-bottom:18px;align-items:center}
+#examArea .filters label{display:flex;flex:1;min-width:135px;align-items:center;gap:8px;color:#61786e;font-size:14px;white-space:nowrap}
+#examArea .filters select{flex:1;width:auto;min-width:0;font:inherit;color:#203c34;background:#f7faf7;border:1px solid #d5e3d9;border-radius:7px;padding:8px 6px}
+#examArea .filters button,#examArea .retry{border:0;background:#e1f2e8;border-radius:8px;color:#176449;font:inherit;font-size:14px;padding:8px 12px;cursor:pointer}
+#examArea .result{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+#examArea .result p{font-size:14px}
+#examArea details.year{background:#fff;border:1px solid #dfe8e0;border-radius:12px;margin:9px 0;overflow:hidden}
+#examArea .year>summary,#examArea .subject>summary{display:flex;gap:12px;align-items:center;list-style:none;cursor:pointer;min-height:54px;padding:14px 16px}
+#examArea .year>summary::-webkit-details-marker,#examArea .subject>summary::-webkit-details-marker{display:none}
+#examArea .year>summary:after,#examArea .subject>summary:after{content:"";margin-left:2px;width:9px;height:9px;border-right:2px solid #61937c;border-bottom:2px solid #61937c;transform:rotate(45deg);transition:transform .16s}
+#examArea .year[open]>summary:after,#examArea .subject[open]>summary:after{transform:rotate(225deg)}
+#examArea .year h2{font-size:19px;flex:1}
+#examArea .count{font-variant-numeric:tabular-nums;color:#61786e;font-size:13px;white-space:nowrap}
+#examArea .year[open]>summary{border-bottom:1px solid #e4ece6}
+#examArea .subjects{padding:7px 14px 10px}
+#examArea .subject{border:1px solid #e5eee7;border-radius:8px;margin:5px 0;overflow:hidden}
+#examArea .subject>summary{background:#f1f6f2;min-height:44px;padding:10px 12px}
+#examArea .subject h3{flex:1}
+#examArea .papers{padding:0 12px}
+#examArea .paper{border-bottom:1px solid #e7eee8;padding:11px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+#examArea .paper:last-child{border:0}
+#examArea .paper strong{display:block;font-weight:650;font-size:15px}
+#examArea .paper small{color:#61786e;font-size:13px}
+#examArea .actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#examArea .actions a,#examArea .actions button{border:none;font:inherit;font-size:13px;font-weight:650;white-space:nowrap;padding:7px 10px;background:#e1f2e8;color:#176449;border-radius:7px;cursor:pointer}
+#examArea .actions a.secondary,#examArea .actions button.secondary{background:#f0f5f1}
+#examArea .paper audio{grid-column:1/-1;width:min(100%,450px);height:38px;justify-self:end}
+#examArea .empty{border:1px solid #dfe8e0;background:#fff;border-radius:12px;padding:26px 18px;text-align:center}
+#examArea .preview{margin:0 0 14px;background:#fff5dc;color:#795914;padding:9px 12px;border-radius:8px;font-size:13px}
+
+.main-switch{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.main-switch button{flex:1;font-size:22px;min-height:54px;text-align:center;padding:12px 16px;border-radius:11px;background:#fff;border:1px solid #d5e3d9;color:#186549}
+.main-switch button[aria-pressed=true]{background:#186549;color:white;border-color:#186549}
+#schoolArea[hidden],#examArea[hidden]{display:none!important}
+#schoolTools{justify-content:flex-end;min-height:34px}
+#examArea{font-size:15px;line-height:1.55}
+#examArea h2,#examArea h3{margin:0}
+#examArea details{margin:0;padding:0;border-bottom:0}
+#examArea details.year{margin:9px 0;border:1px solid #dfe8e0;border-radius:12px}
+#examArea details.subject{margin:5px 0;border:1px solid #e5eee7;border-radius:8px}
+#examArea summary:after{background:none;padding:0;border-radius:0;flex:none}
+#examArea summary{justify-content:initial}
+#examArea button span{white-space:nowrap}
+#examArea .actions a{display:inline-flex;margin:0;overflow-wrap:normal;word-break:normal}
+#examArea .paper{overflow:visible}
+#examArea .papers{padding:0 12px}
+#examArea .paper small{display:block}
+#examArea .result h2{font-size:17px}
+#examArea .subject h3{font-size:16px}
+#examArea nav{margin-top:0}
+#examArea .filters label{white-space:nowrap}
+#examArea .filters select{flex:1;width:auto;min-width:0}
+#examArea .preview{background:#fff5dc;color:#795914;padding:9px 12px;border-radius:8px;font-size:13px;margin-bottom:12px}
+@media(max-width:560px){
+.main-switch{gap:7px;margin-bottom:12px}.main-switch button{font-size:18px;min-height:46px;padding:9px}
+#schoolTools{min-height:26px}#examArea nav{gap:6px}#examArea nav button{padding:10px 8px;font-size:15px;flex-direction:column;align-items:flex-start;gap:2px}
+#examArea nav button span{font-size:12px}#examArea .filters{padding:10px;gap:8px}#examArea .filters label{min-width:125px}
+#examArea .year>summary{padding:12px}#examArea .subjects{padding:6px 8px}#examArea .paper{grid-template-columns:1fr;gap:7px}
+#examArea .actions{justify-content:flex-start}#examArea .paper audio{justify-self:start}#examArea .result p{font-size:13px}}
+</style>
 <header><div><b><svg width="32" height="32" viewBox="0 0 32 32" fill="#21694b"><path d="M2 5Q9 3 15 8V28Q9 23 2 25ZM30 5Q23 3 17 8V28Q23 23 30 25Z"/></svg>蕾丘试卷</b><small>免费下，随时练</small></div></header>
-<main><div class="line"><h1>试卷目录</h1><div class="line"><p id="count">读取中…</p><button id="refresh">刷新</button></div></div>
-<p id="sync" role="status">正在同步最新目录…</p><nav id="years"></nav><nav id="terms"></nav><section></section><aside hidden></aside>
+<main><div class="main-switch" role="group" aria-label="试卷分类"><button id="schoolTab" type="button" aria-pressed="true">校内试卷</button><button id="examTab" type="button" aria-pressed="false">中考专区</button></div><div id="schoolArea"><div class="line" id="schoolTools"><p id="count">读取中…</p><button id="refresh">刷新</button></div>
+<p id="sync" role="status">正在同步最新目录…</p><nav id="years"></nav><nav id="terms"></nav><section></section><aside hidden></aside></div><div id="examArea" hidden><div class="preview" id="preview" hidden>布局预览 · 当前示例仅用于查看设计，尚未正式上线。</div>
+<nav aria-label="考试类别" id="types"></nav>
+<div class="filters"><label>年份<select id="year" aria-label="筛选年份"></select></label><label>区<select id="district" aria-label="筛选区"></select></label><label>科目<select id="subject" aria-label="筛选科目"></select></label><button id="reset" type="button">重置筛选</button></div>
+<div class="result"><h2 id="resultTitle">中考真题</h2><p id="examCount" aria-live="polite">加载试卷目录…</p></div>
+<div id="rows"></div>
+</div>
 <footer><div class="qr-crop"><img src="wechat-qr.jpg" alt="蕾丘英语微信二维码"></div><p class="contact-copy"><strong>蕾丘英语</strong><span>上海初高中英语独立老师</span><span>6-8人小班线上课在组中</span></p></footer>
 <p style="margin-top:16px;font-size:12px">本站试卷供学习参考，免费下载，无需报名课程。来自学习交流群或其他第三方渠道的资料，仅在取得公开分享授权或依法可以公开传播时提供下载。相关著作权归各权利人所有。</p>
 
@@ -265,4 +334,30 @@ async function refresh(){
 $('#refresh').onclick=refresh
 window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
 refresh()
-</script></html>
+</script><script>(()=>{
+const previewData=null;
+const $=s=>document.querySelector('#examArea '+s),el=(t,v,p)=>{const e=document.createElement(t);if(v!==undefined)e.textContent=v;if(p)p.append(e);return e};
+const types=['真题','一模','二模'],labels={'真题':'中考真题','一模':'一模','二模':'二模'},roles={original:'原卷',answer:'答案 / 解析',combined:'原卷及答案 / 解析',audio:'听力',transcript:'听力文本'};
+let data=[],type='真题';const selects=['year','district','subject'];
+const selectValues={year:r=>String(r.examYear),district:r=>r.district,subject:r=>r.subject};
+const unique=xs=>[...new Set(xs)];
+function options(id,values,old){const n=$('#'+id);n.replaceChildren();n.add(new Option(id==='year'?'全部年份':id==='district'?'全部区':'全部科目',''));for(const v of values)n.add(new Option(v,v));n.value=values.includes(old)?old:''}
+function filters(reset=false){const rows=data.filter(r=>r.type===type);for(const id of selects){const s=$('#'+id),values=unique(rows.map(selectValues[id])).sort(id==='year'?(a,b)=>Number(b)-Number(a):(a,b)=>a.localeCompare(b,'zh'));options(id,values,reset?'':s.value)}}
+function renderTabs(){const nav=$('#types');nav.replaceChildren();for(const t of types){const b=el('button',undefined,nav);b.type='button';b.setAttribute('aria-pressed',t===type);el('strong',labels[t],b);el('span',data.filter(r=>r.type===t).length+' 套',b);b.onclick=()=>{type=t;filters(true);draw()}}}
+function downloadLink(row,file,download=false){return 'https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/exam-library/'+encodeURIComponent(row.id)+'/'+encodeURIComponent(file.role)+(download?'?download=1':'')}
+function link(row,file,label,parent,download=false){const a=el('a',label,parent);if(previewData){a.href='#';a.onclick=e=>{e.preventDefault();alert('这是布局预览，正式上线后可下载。')}}else{a.href=downloadLink(row,file,download);a.setAttribute('download',file.name)}return a}
+function makePaper(row,parent){const p=el('div',undefined,parent);p.className='paper';const name=el('div',undefined,p);el('strong',row.district==='上海市'?'上海市中考':row.district,name);el('small',row.title,name);const a=el('div',undefined,p);a.className='actions';for(const role of ['original','answer','combined','transcript']){const f=row.attachments.find(x=>x.role===role);if(f)link(row,f,roles[role],a)}
+ const audio=row.attachments.find(x=>x.role==='audio');if(audio){const b=el('button','听力播放',a);b.type='button';b.className='secondary';b.onclick=()=>{if(previewData){alert('这是布局预览，正式上线后可播放。');return}const ex=p.querySelector('audio');if(ex){ex.remove();b.textContent='听力播放';return}document.querySelectorAll('#examArea audio').forEach(x=>{const old=x.closest('.paper')?.querySelector('button');x.pause();x.remove();if(old)old.textContent='听力播放'});const player=el('audio',undefined,p);player.controls=true;player.preload='metadata';player.src=downloadLink(row,audio);b.textContent='收起听力';player.play().catch(()=>{})};link(row,audio,'下载听力',a,true).className='secondary'}
+}
+function draw(){renderTabs();const rows=data.filter(r=>r.type===type&&selects.every(id=>!$('#'+id).value||selectValues[id](r)===$('#'+id).value));$('#resultTitle').textContent=labels[type]+' · 年份目录';$('#examCount').textContent=rows.length+' 套'+(rows.length?' · 点击年份展开':'');const box=$('#rows');box.replaceChildren();const list=unique(rows.map(r=>r.examYear)).sort((a,b)=>b-a);if(!list.length){const p=el('div','暂无符合条件的试卷',box);p.className='empty';return}
+ for(const [i,yr] of list.entries()){const rs=rows.filter(r=>r.examYear===yr),d=el('details',undefined,box);d.className='year';d.open=i===0;const sum=el('summary',undefined,d);el('h2',yr+' 年',sum);el('span',rs.length+' 套',sum).className='count';const ss=el('div',undefined,d);ss.className='subjects';for(const s of unique(rs.map(r=>r.subject)).sort((a,b)=>a.localeCompare(b,'zh'))){const group=rs.filter(p=>p.subject===s).sort((a,b)=>a.district.localeCompare(b.district,'zh'));const subj=el('details',undefined,ss);subj.className='subject';subj.open=Boolean($('#district').value||$('#subject').value);const head=el('summary',undefined,subj);el('h3',s,head);el('span',group.length+' 套',head).className='count';const papers=el('div',undefined,subj);papers.className='papers';for(const row of group)makePaper(row,papers)}}}
+for(const id of selects)$('#'+id).onchange=draw;$('#reset').onclick=()=>{filters(true);draw()};
+async function init(){try{if(previewData){data=previewData;$('#preview').hidden=false}else{const r=await fetch('https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/exam-library',{cache:'no-store'});if(!r.ok)throw Error();data=await r.json();if(!Array.isArray(data))throw Error()}
+ data=data.filter(r=>types.includes(r.type));filters(true);draw()}catch{$('#examCount').textContent='目录暂时无法读取';const b=el('button','重新加载',$('#rows'));b.className='retry';b.onclick=()=>{b.remove();init()}}}
+
+let initialized=false;
+const school=document.querySelector('#schoolArea'),examArea=document.querySelector('#examArea'),schoolTab=document.querySelector('#schoolTab'),examTab=document.querySelector('#examTab');
+function showArea(exams){school.hidden=exams;examArea.hidden=!exams;schoolTab.setAttribute('aria-pressed',!exams);examTab.setAttribute('aria-pressed',exams);
+ if(exams&&!initialized){initialized=true;init()}else if(!exams){examArea.querySelectorAll('audio').forEach(x=>x.pause())}}
+schoolTab.onclick=()=>showArea(false);examTab.onclick=()=>showArea(true);
+})();</script></html>
