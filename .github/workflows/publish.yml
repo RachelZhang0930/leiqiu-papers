@@ -71,6 +71,16 @@ jobs:
           html=html.replace('const mirror=null;',()=> 'const mirror='+JSON.stringify(rows).replaceAll('<','\\u003c')+';')
           await writeFile('site/index.html',html)
           await writeFile('site/catalog.json',JSON.stringify(rows))
+          // Mirror only the public catalog metadata, never exam attachments or private storage keys.
+          try {
+            const response=await fetch(origin+'/api/exam-library',{signal:AbortSignal.timeout(35000)})
+            if(!response.ok)throw Error('Exam catalog unavailable')
+            const catalog=await response.json()
+            if(!Array.isArray(catalog)||!catalog.length||catalog.some(r=>!/^e-[a-f0-9]{64}$/.test(r.id)||!['真题','一模','二模'].includes(r.type)||!Array.isArray(r.attachments)))throw Error('Invalid public exam catalog')
+            const examRows=catalog.map(({id,title,examYear,district,type,subject,attachments})=>({id,title,examYear,district,type,subject,attachments:attachments.filter(f=>['original','answer','combined','audio','transcript'].includes(f.role)).map(({role,name,size})=>({role,name,size}))}))
+            await writeFile('site/exam-catalog.json',JSON.stringify({generatedAt:new Date().toISOString(),rows:examRows}))
+            console.log('Exam catalog snapshot: '+examRows.length+' sets')
+          } catch (error) { console.warn('Exam catalog snapshot unavailable; frontend will use live API') }
           await writeFile('site/wechat-qr.jpg',await get('/wechat-qr.jpg'))
           JS
       - uses: actions/upload-pages-artifact@v3
