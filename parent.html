@@ -352,7 +352,17 @@ function makePaper(row,parent){const p=el('div',undefined,parent);p.className='p
 function draw(){renderTabs();const rows=data.filter(r=>r.type===type&&selects.every(id=>!$('#'+id).value||selectValues[id](r)===$('#'+id).value));$('#resultTitle').textContent=labels[type]+' · 年份目录';$('#examCount').textContent=rows.length+' 套'+(rows.length?' · 点击年份展开':'');const box=$('#rows');box.replaceChildren();const list=unique(rows.map(r=>r.examYear)).sort((a,b)=>b-a);if(!list.length){const p=el('div','暂无符合条件的试卷',box);p.className='empty';return}
  for(const [i,yr] of list.entries()){const rs=rows.filter(r=>r.examYear===yr),d=el('details',undefined,box);d.className='year';d.open=i===0;const sum=el('summary',undefined,d);el('h2',yr+' 年',sum);el('span',rs.length+' 套',sum).className='count';const ss=el('div',undefined,d);ss.className='subjects';if(type==='真题'){const papers=el('div',undefined,ss);papers.className='papers';const order=['语文','数学','英语','物理','化学','道法','历史','跨学科','科学','地理','生物'];const rank=s=>order.includes(s)?order.indexOf(s):order.length;for(const row of rs.slice().sort((a,b)=>rank(a.subject)-rank(b.subject)||a.subject.localeCompare(b.subject,'zh')||a.district.localeCompare(b.district,'zh')))makePaper(row,papers);continue}for(const s of unique(rs.map(r=>r.subject)).sort((a,b)=>a.localeCompare(b,'zh'))){const group=rs.filter(p=>p.subject===s).sort((a,b)=>a.district.localeCompare(b.district,'zh'));const subj=el('details',undefined,ss);subj.className='subject';subj.open=Boolean($('#district').value||$('#subject').value);const head=el('summary',undefined,subj);el('h3',s,head);el('span',group.length+' 套',head).className='count';const papers=el('div',undefined,subj);papers.className='papers';for(const row of group)makePaper(row,papers)}}}
 for(const id of selects)$('#'+id).onchange=draw;$('#reset').onclick=()=>{filters(true);draw()};
-async function init(){try{if(previewData){data=previewData;$('#preview').hidden=false}else{const r=await fetch('https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/exam-library',{cache:'no-store'});if(!r.ok)throw Error();data=await r.json();if(!Array.isArray(data))throw Error()}
+let examCatalogPromise=null;
+async function fetchExamCatalog(){
+ const key='leiqiu-exam-catalog-v1';
+ try{const packed=JSON.parse(sessionStorage.getItem(key)||'null');if(packed&&Date.now()-packed.loadedAt<300000&&Array.isArray(packed.rows)&&packed.rows.length)return packed.rows}catch{}
+ let rows;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
+ try{const res=await fetch('./exam-catalog.json',{signal:controller.signal});if(res.ok){const snapshot=await res.json();const age=Date.now()-Date.parse(snapshot.generatedAt);if(age>=0&&age<7200000&&Array.isArray(snapshot.rows)&&snapshot.rows.length)rows=snapshot.rows}}catch{}finally{clearTimeout(timer)}
+ if(!rows){const res=await fetch('https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/exam-library',{cache:'no-store'});if(!res.ok)throw Error();rows=await res.json();if(!Array.isArray(rows))throw Error()}
+ try{sessionStorage.setItem(key,JSON.stringify({loadedAt:Date.now(),rows}))}catch{}return rows
+}
+function examCatalog(){if(!examCatalogPromise)examCatalogPromise=fetchExamCatalog().catch(e=>{examCatalogPromise=null;throw e});return examCatalogPromise}
+async function init(){try{if(previewData){data=previewData;$('#preview').hidden=false}else{data=await examCatalog()}
  data=data.filter(r=>types.includes(r.type));filters(true);draw()}catch{$('#examCount').textContent='目录暂时无法读取';const b=el('button','重新加载',$('#rows'));b.className='retry';b.onclick=()=>{b.remove();init()}}}
 
 let initialized=false;
