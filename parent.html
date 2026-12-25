@@ -360,6 +360,21 @@ tfoot,tfoot td,tfoot td:nth-last-child(-n+2){background:#edf1f3}
  .school-paper-actions{display:grid;grid-template-columns:minmax(0,88px) minmax(0,108px);justify-content:start}
 }
 @media(max-width:350px){#downloadPanel h2{font-size:14px}.school-paper-actions{grid-template-columns:minmax(0,80px) minmax(0,112px)}.school-paper-actions .paper-action{padding:7px 8px;white-space:nowrap}.school-paper-actions .paper-action span{white-space:nowrap}}
+
+/* Palette: muted sage for available actions, butter yellow for selected or used actions. */
+:root{--sage:#dfeadd;--sage-border:#bfceb9;--sage-hover:#d3e2cf;--sage-ink:#345140;--selected:#f5e7b9;--selected-border:#daca90;--selected-ink:#604b20}
+.brand-mark,.main-switch .tab-symbol,.main-switch button[aria-pressed=true] .tab-symbol{background:var(--sage);color:var(--sage-ink)}
+.brand-mark svg{fill:var(--sage-ink)}
+.main-switch,.main-switch button,#examArea nav,#terms{background:#e8efe6;border-color:#dbe5d8}
+.main-switch button:hover,#examArea nav button:hover,#terms button:hover{background:var(--sage-hover)}
+.main-switch button[aria-pressed=true],#years button[aria-pressed=true],#terms button[aria-pressed=true],#examArea nav button[aria-pressed=true],#examArea .listening-choices button[aria-pressed=true]{background:var(--selected);color:var(--selected-ink);border-color:var(--selected-border);box-shadow:none}
+.main-switch button[aria-pressed=true] .tab-symbol{background:#e8d79c;color:var(--selected-ink)}
+.main-switch button[aria-pressed=true] .tab-description,#examArea nav button[aria-pressed=true] span,#years button[aria-pressed=true] .year-count{color:var(--selected-ink)}
+#years button:not([aria-pressed=true]),td button,td:nth-last-child(-n+2) button,tfoot td button,tfoot td:nth-last-child(-n+2) button,#examArea .actions a.primary-action,.paper-action.primary-action{background:var(--sage);border-color:var(--sage-border);color:var(--sage-ink)}
+#years button:hover:not([aria-pressed=true]),td button:hover,td:nth-last-child(-n+2) button:hover,#examArea .actions a.primary-action:hover,.paper-action.primary-action:hover{background:var(--sage-hover);border-color:var(--sage-border);color:var(--sage-ink)}
+td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:active,td:nth-last-child(-n+2) button:active,#examArea .actions button[aria-expanded=true],#examArea .actions a.last-picked,#examArea .actions a:active,#examArea .actions button:active,.paper-action.last-picked,.paper-action:active{background:var(--selected);border-color:var(--selected-border);color:var(--selected-ink)}
+#examArea .listening-choices button:not([aria-pressed=true]){background:var(--sage);border-color:var(--sage-border);color:var(--sage-ink)}
+#notice{background:var(--sage);color:var(--sage-ink);border:1px solid var(--sage-border)}
 </style>
 <header><div class="brandbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5Q9 3 15 8V28Q9 23 2 25ZM30 5Q23 3 17 8V28Q23 23 30 25Z"/></svg></span><div><strong>蕾丘试卷</strong><small>上海初中试卷资源</small></div></div><span class="brand-note">免费下，随时练</span></div></header>
 <main><div class="main-switch" role="group" aria-label="试卷分类"><button id="schoolTab" type="button" aria-label="校内试卷" aria-pressed="true"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11H3zM8 20v-6h8v6M9 10h6"/></svg></span><span><span class="tab-title">校内试卷</span><span class="tab-description">六至九年级 · 月考 / 期中 / 期末</span></span><span class="tab-arrow" aria-hidden="true">›</span></button><button id="examTab" type="button" aria-label="中考专区" aria-pressed="false"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12l2 2 4-4M9 17h6"/></svg></span><span><span class="tab-title">中考专区</span><span class="tab-description">历年真题 · 各区一模 / 二模</span></span><span class="tab-arrow" aria-hidden="true">›</span></button></div><div id="schoolArea"><div class="school-controls"><div class="school-head"><div class="school-filter"><span class="school-filter-label">学年</span><nav id="years" aria-label="学年"></nav></div><div class="school-filter"><span class="school-filter-label">学期</span><nav id="terms" aria-label="学期"></nav></div></div><div class="line" id="schoolTools"><p id="count">读取中…</p><button id="refresh">刷新</button></div></div>
@@ -699,4 +714,4 @@ const school=document.querySelector('#schoolArea'),examArea=document.querySelect
 function showArea(exams){school.hidden=exams;examArea.hidden=!exams;schoolTab.setAttribute('aria-pressed',!exams);examTab.setAttribute('aria-pressed',exams);
  if(exams&&!initialized){initialized=true;init()}else if(!exams){examArea.querySelectorAll('audio').forEach(x=>x.pause())}}
 schoolTab.onclick=()=>showArea(false);examTab.onclick=()=>showArea(true);
-})();</script></html>
+})();</script><script>document.addEventListener('click',function(e){const control=e.target.closest('td button, .paper-action, #examArea .actions a');if(!control)return;const scope=control.closest('table, #downloadPanel, #examArea');if(!scope)return;scope.querySelectorAll('.last-picked').forEach(el=>el.classList.remove('last-picked'));control.classList.add('last-picked')});</script></html>
