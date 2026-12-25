@@ -2,117 +2,93 @@
 <link rel="preconnect" href="https://leiqiu-english-papers.rachelzhang.chatgpt.site" crossorigin>
 <title>蕾丘试卷 · 试卷目录</title>
 <style>
-:root {
-  color-scheme: light;
-  --canvas:#f5f5f0; --paper:#fff; --ink:#243830; --muted:#607169;
-  --green:#245f47; --green-dark:#194b38; --mint:#e7f2eb; --border:#dce4dc;
-  --sand:#f5edda; --ochre:#856023; --blue:#355e84; --blue-soft:#eaf1f7;
-  --teal:#276e70; --teal-soft:#e6f3f1; --shadow:0 3px 14px #253d2b08;
-}
+:root{color-scheme: light;--sand:#f5edda;--blue:#355e84;--blue-soft:#eaf1f7;--teal:#276e70;--teal-soft:#e6f3f1}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
-header{background:#fff;border-top:4px solid var(--green);border-bottom:1px solid var(--border)}
+header{background:#fff}
 header .brandbar,main{width:min(1140px,calc(100% - 48px));margin-inline:auto}
-header .brandbar{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+header .brandbar{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-mark{height:38px;width:38px;background:var(--mint);border-radius:11px;display:grid;place-items:center;flex:none}
-.brand-mark svg{width:24px;height:24px;fill:var(--green)}
+.brand-mark{height:38px;width:38px;display:grid;place-items:center;flex:none}
+.brand-mark svg{width:24px;height:24px}
 .brand strong{display:block;font-size:21px;line-height:1.2;font-weight:780;letter-spacing:.02em}
 .brand small{display:block;font-size:11px;margin-top:3px;color:var(--muted)}
-.brand-note{font-size:13px;font-weight:600;color:var(--green);white-space:nowrap;display:flex;align-items:center;gap:6px}
-.brand-note::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9a15b}
-main{padding:22px 0 24px} h1,h2,h3,p{margin:0} h2{font-size:19px;line-height:1.4}small,p{color:var(--muted)}
+.brand-note{font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.brand-note::before{content:"";width:7px;height:7px;border-radius:50%}
+main{padding:22px 0 24px}
+h1,h2,h3,p{margin:0}
+h2{font-size:19px;line-height:1.4}
+small,p{color:var(--muted)}
 button,a{font:inherit;line-height:1.4;text-decoration:none;color:var(--green);border:1px solid transparent;border-radius:8px;background:var(--mint);padding:8px 12px;font-weight:650;cursor:pointer;transition:background .12s,border-color .12s,color .12s;touch-action:manipulation}
 button:hover,a:hover{background:#d7e9dd;color:var(--green-dark)}
 button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #337487;outline-offset:3px}
-button:disabled{opacity:.55;cursor:wait} button[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+button:disabled{opacity:.55;cursor:wait}
+button[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
 .line{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.main-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.main-switch button{position:relative;display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:13px;min-height:74px;padding:13px 17px;box-shadow:var(--shadow)}
-.main-switch button:hover{border-color:#a9c5b2;background:#f8fbf8}
-.main-switch button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white;box-shadow:0 3px 10px #194b3817}
-.main-switch .tab-symbol{width:40px;height:40px;border-radius:10px;background:var(--mint);color:var(--green);display:grid;place-items:center;flex:none}
+.main-switch button{position:relative;display:flex;gap:12px;align-items:center;text-align:left}
+.main-switch button:hover{border-color:#a9c5b2}
+.main-switch .tab-symbol{border-radius:10px;display:grid;place-items:center;flex:none}
 .main-switch .tab-symbol svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.main-switch button[aria-pressed=true] .tab-symbol{background:#ffffff20;color:#fff}
-.main-switch .tab-title{display:block;font-size:20px;line-height:1.25;font-weight:750}
-.main-switch .tab-description{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:4px;font-weight:500}
-.main-switch button[aria-pressed=true] .tab-description{color:#e1eee5}
-.main-switch .tab-arrow{margin-left:auto;font-size:20px;opacity:.65}
-.school-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
-.school-head #years{flex:1 1 auto;min-width:0}
+.main-switch .tab-title{display:block;line-height:1.25;font-weight:750}
+.main-switch .tab-description{display:block;line-height:1.4;margin-top:4px;font-weight:500}
+.main-switch .tab-arrow{margin-left:auto;opacity:.65}
+.school-head{align-items:center}
+.school-head #years{min-width:0}
 nav{display:flex;gap:7px;flex-wrap:wrap;margin:0}
 nav button{background:#fff;border:1px solid var(--border);color:var(--ink)}
-#years button{padding:9px 13px;font-size:14px}
-#years button[aria-pressed=true]{background:var(--mint);border-color:#9bbba5;color:var(--green-dark);box-shadow:inset 0 -2px 0 #40805b}
-#schoolTools{justify-content:flex-end;white-space:nowrap;gap:8px;font-size:13px;color:var(--muted);margin-left:auto}
+#schoolTools{justify-content:flex-end;white-space:nowrap;gap:8px;font-size:13px;color:var(--muted)}
 #refresh{font-size:13px;background:#fff;border-color:var(--border);padding:6px 10px}
 #refresh:hover{background:var(--mint)}
-#sync{font-size:12px;color:var(--ochre);margin:7px 0}
+#sync{font-size:12px}
 #sync:empty{display:none}
-#terms{padding:3px;margin:12px 0;background:#e8ebe4;border:1px solid #dfe4db;border-radius:10px;width:max-content;max-width:100%;gap:3px}
-#terms button{background:transparent;border-color:transparent;border-radius:7px;color:var(--muted);padding:7px 18px;font-size:14px}
-#terms button[aria-pressed=true]{background:#fff;color:var(--green-dark);box-shadow:0 1px 5px #273c2920}
+#terms{width:max-content;max-width:100%;gap:3px}
+#terms button{background:transparent;border-color:transparent;color:var(--muted)}
 section{display:grid;grid-template-columns:minmax(0,1fr)}
 article,aside,footer{background:var(--paper);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-article .line{padding:15px 20px;border-bottom:1px solid var(--border)}
+article .line{border-bottom:1px solid var(--border)}
 article .line small{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
-article .line small::before{content:"";width:7px;height:7px;flex:none;background:#79a98a;border-radius:3px}
+article .line small::before{content:"";width:7px;height:7px;flex:none;border-radius:3px}
 article.off{display:none}
 table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;line-height:1.4}
-col.grade-col{width:13%} col.subject-col{width:11%}
-thead{background:#f0f3ef;color:#53645a}
-thead th,tfoot th{height:40px;font-size:13px;font-weight:650}
+col.grade-col{width:13%}
+col.subject-col{width:11%}
+thead th,tfoot th{font-size:13px;font-weight:650}
 thead th:nth-last-child(-n+2){background:#f7f0e2;color:#76541f}
-tbody tr>th:not([rowspan]){font-weight:550;color:#35473d;padding:4px 2px}
+tbody tr>th:not([rowspan]){font-weight:550;padding:4px 2px}
 tbody th[rowspan]{background:#edf3ee;color:var(--green-dark);font-weight:750;letter-spacing:.015em}
 tbody:nth-of-type(even) th[rowspan]{background:#e5eee7}
-tbody+tbody,tfoot{border-top:1px solid #d9e3da}
-tbody tr:not(:last-child)>td,tbody tr:not(:last-child)>th:not([rowspan]){border-bottom:1px solid #f1f3ef}
-td{color:#aab2aa;padding:3px 4px;height:43px}
+td{padding:3px 4px}
 td:nth-last-child(-n+2){background:#fcfaf5}
 td button{min-width:48px;min-height:34px;padding:6px 9px;border-radius:7px;font-size:15px;line-height:1.2;background:#e6f1e8;border-color:#dce9df;color:var(--green-dark)}
 td:nth-last-child(-n+2) button{background:var(--sand);border-color:#efe3ca;color:#77551f}
-td button:hover,td:nth-last-child(-n+2) button:hover{background:var(--green);border-color:var(--green);color:#fff}
-tfoot{background:#edf2ed;color:var(--green-dark)}
+tfoot{color:var(--green-dark)}
 tfoot td:nth-last-child(-n+2){background:#f4ebd8}
-aside{padding:15px 20px;margin-top:14px}aside button{margin:8px 5px 0 0}
-footer{display:flex;align-items:center;gap:16px;margin-top:18px;padding:17px 20px;background:#fff;border-left:3px solid #bba06d}
+aside{padding:15px 20px;margin-top:14px}
+aside button{margin:8px 5px 0 0}
+footer{display:flex;align-items:center;gap:16px;margin-top:18px;padding:17px 20px}
 .qr-crop{width:116px;height:116px;flex:0 0 116px;position:relative;overflow:hidden;background:#fff}
 .qr-crop img{position:absolute;width:128.15%;height:auto;max-width:none;left:-14.02%;top:-76.21%;display:block}
-.contact-copy{flex:1}.contact-copy strong{font-size:19px;line-height:1.4;color:var(--green-dark);display:block;margin-bottom:3px}
+.contact-copy{flex:1}
+.contact-copy strong{font-size:19px;line-height:1.4;color:var(--green-dark);display:block;margin-bottom:3px}
 .contact-copy span{display:block;font-size:14px;line-height:1.6;color:var(--muted)}
-.contact-hint{font-size:12px;color:var(--muted);white-space:nowrap;background:#f5f6f1;padding:7px 10px;border-radius:7px}
+.contact-hint{font-size:12px;color:var(--muted);white-space:nowrap;padding:7px 10px;border-radius:7px}
 .legal{margin-top:13px;font-size:12px;line-height:1.65;color:#657369}
 dialog{width:min(700px,calc(100% - 24px));max-height:85dvh;border:1px solid var(--border);border-radius:15px;padding:0;color:inherit;background:#fff;box-shadow:0 14px 60px #102e2540;overflow:auto}
 dialog::backdrop{background:#152b23a0}
-dialog .line{position:sticky;top:0;background:#fff;padding:17px 20px;border-bottom:1px solid var(--border);z-index:2}
-dialog .line h2{font-size:17px}dialog .line small{font-size:12px}
-dialog .line button{background:#f1f3ef;border-color:var(--border);color:var(--ink)}
-dialog details{padding:12px 20px;border-bottom:1px solid #eef0eb}dialog details:last-child{border:0}
-dialog summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;overflow-wrap:anywhere;line-height:1.5;font-size:14px;font-weight:550;min-height:40px;list-style:none}
-dialog summary::-webkit-details-marker{display:none}
-dialog summary::after{content:"下载";flex:none;color:var(--green);background:var(--mint);border-radius:7px;padding:7px 11px;font-size:13px;font-weight:650}
-dialog details[open]{background:#f8faf7}
-dialog details[open] summary::after{content:"收起";background:#e7eae4;color:#516258}
-dialog details a{display:block;margin-top:7px;font-size:13px;overflow-wrap:anywhere;word-break:break-word;background:#e9f2eb;border-color:#dce7dc}
-dialog details a.answer-file{background:var(--blue-soft);color:var(--blue);border-color:#dce7f1}
-dialog details p{overflow-wrap:anywhere;margin-top:10px;font-size:14px}
 dialog:not([open]){display:none}
 dialog.compat[open]{display:block;position:fixed;top:6vh;left:0;right:0;margin:auto;overflow:auto;z-index:100;background:white;box-shadow:0 0 0 100vmax #142e2577}
 body:has(dialog[open]){overflow:hidden}
-#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green-dark);color:#fff;padding:10px 15px;border-radius:8px;z-index:110;max-width:90vw}
-.transfer{display:block;font-size:12px;color:var(--green);margin:4px 1px;min-height:18px}
 #examArea{line-height:1.55}
-#examArea nav{gap:9px;margin-bottom:12px}
-#examArea nav button{flex:1;display:flex;justify-content:space-between;align-items:center;min-height:48px;text-align:left;padding:10px 13px;background:#fff;border:1px solid var(--border);color:var(--ink);font-size:15px;border-radius:10px;gap:8px}
+#examArea nav{margin-bottom:12px}
+#examArea nav button{flex:1;display:flex;justify-content:space-between;align-items:center;text-align:left;color:var(--ink);font-size:15px;border-radius:10px;gap:8px}
 #examArea nav button span{font-size:12px;color:var(--muted);white-space:nowrap}
-#examArea nav button[aria-pressed=true]{background:#e3efe7;border-color:#a2bea9;color:var(--green-dark);box-shadow:inset 0 -2px 0 #40805b}
+#examArea nav button[aria-pressed=true]{border-color:#a2bea9}
 #examArea nav button[aria-pressed=true] span{color:var(--green-dark)}
 #examArea .filters{display:flex;gap:10px;flex-wrap:wrap;padding:11px 13px;background:#fff;border:1px solid var(--border);border-radius:11px;margin-bottom:16px;align-items:center}
 #examArea .filters label{display:flex;flex:1;min-width:145px;align-items:center;gap:8px;color:var(--muted);font-size:13px;white-space:nowrap;font-weight:600}
 #examArea .filters select{flex:1;width:auto;min-width:0;background:#f7f8f5;border:1px solid #dce3da;color:var(--ink);border-radius:7px;padding:9px 8px;font:inherit;font-weight:500}
-#examArea .filters button,#examArea .retry{background:#f1f2ed;border-color:#e1e4dc;color:#546358;font-size:13px}
+#examArea .filters button,#examArea .retry{font-size:13px}
 #examArea .result{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 9px}
 #examArea .result h2{font-size:17px}
 #examArea .result p{font-size:12px;text-align:right}
@@ -124,10 +100,10 @@ body:has(dialog[open]){overflow:hidden}
 #examArea .year[open]>summary:after,#examArea .subject[open]>summary:after{transform:rotate(225deg);margin-bottom:0}
 #examArea .year h2{font-size:19px;flex:1;letter-spacing:.01em}
 #examArea .count{color:var(--muted);font-size:12px;white-space:nowrap;background:#f1f3ef;padding:3px 8px;border-radius:20px}
-#examArea .year[open]>summary{border-bottom:1px solid var(--border);background:#fafbf8}
+#examArea .year[open]>summary{border-bottom:1px solid var(--border)}
 #examArea .subjects{padding:8px 12px 12px}
 #examArea details.subject{border:1px solid #e1e7de;border-radius:9px;margin:5px 0;overflow:hidden}
-#examArea .subject>summary{background:#f4f6f1;min-height:42px;padding:9px 12px}
+#examArea .subject>summary{min-height:42px;padding:9px 12px}
 #examArea .subject h3{font-size:15px;flex:1}
 #examArea .subject .papers{padding:0 12px}
 #examArea .paper{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #edf0ea;min-width:0}
@@ -147,14 +123,15 @@ body:has(dialog[open]){overflow:hidden}
 #examArea .catalog-loading small{font-size:13px;font-weight:400}
 .loading-mark{width:24px;height:24px;border:3px solid #e3ebe3;border-top-color:var(--green);border-radius:50%;animation:catalogSpin .8s linear infinite}
 @keyframes catalogSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.loading-mark{animation:none}}
+@media(prefers-reduced-motion:reduce){
+ .loading-mark{animation:none}
+}
 #examArea select:disabled{opacity:.6}
 #examArea .empty{color:var(--muted);background:#fff;border:1px dashed var(--border);border-radius:12px;text-align:center;padding:30px 18px}
 #examArea .preview{margin-bottom:12px;background:#fff5dc;color:#795914;padding:9px 12px;border-radius:8px;font-size:13px}
-#examArea .listening-panel{grid-column:1/-1;background:#f1f7f6;border:1px solid #dcebe7;border-radius:9px;padding:12px;min-width:0}
+#examArea .listening-panel{grid-column:1/-1;padding:12px;min-width:0}
 #examArea .listening-choices{display:flex;flex-wrap:wrap;gap:6px}
-#examArea .listening-choices button{font-size:12px;border:1px solid #d8e6e2;padding:8px 10px;background:#fff;color:var(--teal)}
-#examArea .listening-choices button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+#examArea .listening-choices button{font-size:12px;padding:8px 10px}
 #examArea .listening-note{font-size:12px;margin:7px 0;color:var(--muted)}
 #examArea .listening-panel audio{display:block;max-width:100%;width:100%;height:38px;margin-top:5px}
 @media(min-width:1050px){
@@ -167,10 +144,13 @@ body:has(dialog[open]){overflow:hidden}
  #examArea .subject .papers:has(>.paper:nth-child(3))>.paper:has(.listening-panel){grid-column:1/-1}
 }
 @media(max-width:760px){
- header .brandbar,main{width:calc(100% - 28px)} header .brandbar{height:61px}
- main{padding-top:15px} .main-switch button{min-height:64px;padding:10px 12px;gap:9px}
- .main-switch .tab-symbol{width:32px;height:32px}.main-switch .tab-symbol svg{width:19px;height:19px}
- .main-switch .tab-title{font-size:17px}.main-switch .tab-description{font-size:11px}
+ header .brandbar,main{width:calc(100% - 28px)}
+ main{padding-top:15px}
+ .main-switch button{min-height:64px;padding:10px 12px;gap:9px}
+ .main-switch .tab-symbol{width:32px;height:32px}
+ .main-switch .tab-symbol svg{width:19px;height:19px}
+ .main-switch .tab-title{font-size:17px}
+ .main-switch .tab-description{font-size:11px}
  .main-switch .tab-arrow{display:none}
  #years button{font-size:13px;padding:8px 9px}
  #examArea .paper{grid-template-columns:1fr;gap:7px}
@@ -178,51 +158,78 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:560px){
  header .brandbar,main{width:calc(100% - 22px)}
- header .brandbar{height:56px}.brand-mark{width:32px;height:32px;border-radius:9px}.brand-mark svg{width:21px;height:21px}
- .brand strong{font-size:18px}.brand small{font-size:10px}.brand-note{font-size:11px}
- main{padding-top:12px}.main-switch{gap:7px;margin-bottom:12px}.main-switch button{min-height:62px;padding:10px 9px;gap:7px}
- .main-switch .tab-symbol{width:29px;height:29px;border-radius:7px}.main-switch .tab-title{font-size:16px}.main-switch .tab-description{font-size:10px;line-height:1.3}
- .school-head{gap:5px}.school-head #years{flex:1 1 100%;gap:6px}.school-head #years button{flex:1;white-space:normal;line-height:1.4;padding:8px 5px}
- #schoolTools{font-size:12px;gap:7px}#refresh{font-size:12px;padding:5px 9px}
- #terms{margin:6px 0 10px;width:100%}#terms button{flex:1;padding:7px 5px}
- article .line{padding:12px 11px;gap:6px}article .line h2{font-size:16px}article .line small{font-size:10px;gap:4px}
- col.grade-col{width:14%}col.subject-col{width:12%}
- thead th,tfoot th{font-size:12px;height:34px}tbody th[rowspan]{font-size:12px;letter-spacing:0}tbody tr>th:not([rowspan]){font-size:12px}
+ .brand-mark{width:32px;height:32px;border-radius:9px}
+ .brand-mark svg{width:21px;height:21px}
+ .brand strong{font-size:18px}
+ .brand small{font-size:10px}
+ .brand-note{font-size:11px}
+ main{padding-top:12px}
+ .main-switch{gap:7px;margin-bottom:12px}
+ .main-switch .tab-symbol{border-radius:7px}
+ .main-switch .tab-description{line-height:1.3}
+ #terms{width:100%}
+ #terms button{flex:1}
+ article .line{gap:6px}
+ article .line small{font-size:10px;gap:4px}
+ col.grade-col{width:14%}
+ col.subject-col{width:12%}
+ thead th,tfoot th{font-size:12px;height:34px}
+ tbody th[rowspan]{font-size:12px;letter-spacing:0}
+ tbody tr>th:not([rowspan]){font-size:12px}
  td{padding:3px 2px;height:41px;font-size:12px}
  td button{width:100%;min-width:0;min-height:38px;font-size:14px;padding:3px 0;border-radius:6px}
- #examArea nav{gap:6px;margin-bottom:10px}#examArea nav button{flex-direction:column;align-items:flex-start;gap:2px;padding:9px;min-height:56px;font-size:14px}
+ #examArea nav{gap:6px;margin-bottom:10px}
+ #examArea nav button{flex-direction:column;align-items:flex-start;gap:2px;padding:9px;min-height:56px;font-size:14px}
  #examArea nav button span{font-size:11px}
- #examArea .filters{padding:9px;gap:7px;margin-bottom:12px}#examArea .filters label{min-width:120px;font-size:12px;gap:5px}
- #examArea .filters select{padding:8px 5px}#examArea .filters button{padding:9px 8px;font-size:12px}
- #examArea .result h2{font-size:15px}#examArea .result p{font-size:11px}
- #examArea .year>summary{padding:11px 12px;min-height:44px}#examArea .year h2{font-size:17px}
+ #examArea .filters{padding:9px;gap:7px;margin-bottom:12px}
+ #examArea .filters label{min-width:120px;font-size:12px;gap:5px}
+ #examArea .filters select{padding:8px 5px}
+ #examArea .filters button{padding:9px 8px;font-size:12px}
+ #examArea .result h2{font-size:15px}
+ #examArea .result p{font-size:11px}
+ #examArea .year>summary{padding:11px 12px;min-height:44px}
+ #examArea .year h2{font-size:17px}
  #examArea .subjects{padding:7px 8px 9px}
  #examArea .truth-papers{grid-template-columns:1fr;gap:6px}
  #examArea .truth-papers .paper{grid-template-columns:minmax(0,1fr) auto;padding:10px;gap:6px;align-items:center}
  #examArea .truth-papers .paper:has(button.secondary){grid-template-columns:1fr}
  #examArea .truth-papers .paper strong{font-size:15px}
- #examArea .actions a,#examArea .actions button{min-height:36px;font-size:12px;padding:7px 9px}
+ #examArea .actions a,#examArea .actions button{min-height:36px}
  #examArea .listening-panel{padding:10px}
- footer{margin-top:14px;padding:12px 13px;gap:10px}.qr-crop{width:103px;height:103px;flex-basis:103px}
- .contact-copy strong{font-size:17px}.contact-copy span{font-size:12px}
- .contact-hint{display:none}.legal{font-size:11px}
- dialog .line{padding:13px 12px}dialog .line h2{font-size:15px}dialog details{padding:10px 12px}dialog summary{font-size:13px;min-height:40px}
+ footer{margin-top:14px;padding:12px 13px;gap:10px}
+ .qr-crop{width:103px;height:103px;flex-basis:103px}
+ .contact-copy strong{font-size:17px}
+ .contact-copy span{font-size:12px}
+ .contact-hint{display:none}
+ .legal{font-size:11px}
 }
-@media(max-width:350px){#years .year-name,#years .year-count{display:block;white-space:nowrap}#years .year-count{font-size:11px;color:var(--muted);margin-top:2px}#examArea .truth-papers .paper:has(button.secondary) .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#examArea .truth-papers .paper:has(button.secondary) .actions>*{width:100%}.main-switch .tab-symbol{display:none}.main-switch button{padding:10px} .main-switch .tab-description{font-size:10px}header .brand-note{font-size:10px} article .line small{font-size:9px} #year{min-width:0} }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media(max-width:350px){
+ #years .year-name,#years .year-count{display:block;white-space:nowrap}
+ #years .year-count{font-size:11px;color:var(--muted);margin-top:2px}
+ #examArea .truth-papers .paper:has(button.secondary) .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #examArea .truth-papers .paper:has(button.secondary) .actions>*{width:100%}
+ .main-switch button{padding:10px}
+ .main-switch .tab-description{font-size:10px}
+ header .brand-note{font-size:10px}
+ article .line small{font-size:9px}
+ #year{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important}
+}
 /* A single design language: forest = selected/primary action; neutral = information and secondary controls. */
-:root{--canvas:#f3f5f4;--paper:#fff;--ink:#172e29;--muted:#60706e;--green:#235b45;--green-dark:#163e30;--mint:#e8f1ec;--border:#dce4e1;--shadow:0 2px 9px #1e35270a}
+:root{--paper:#fff;--mint:#e8f1ec;--shadow:0 2px 9px #1e35270a}
 header{border-top:0;border-bottom:1px solid #dfe6e3}
 header .brandbar{height:64px}
-.brand-mark{background:var(--green);border-radius:8px}.brand-mark svg{fill:#fff}
-.brand-note{font-weight:500;color:#526762}.brand-note::before{background:#83a89a}
+.brand-mark{background:var(--green);border-radius:8px}
+.brand-note{font-weight:500;color:#526762}
+.brand-note::before{background:#83a89a}
 main{padding-top:18px}
-.main-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:#e6ebe8;border-radius:12px;border:1px solid #dce4df;margin-bottom:14px}
-.main-switch button{min-height:64px;border:1px solid transparent;box-shadow:none;background:transparent;color:#4f625c;border-radius:8px;padding:10px 15px}
+.main-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;border:1px solid #dce4df;margin-bottom:14px}
+.main-switch button{min-height:64px;border:1px solid transparent;box-shadow:none;background:transparent;border-radius:8px;padding:10px 15px}
 .main-switch button:hover{background:#f2f5f2}
 .main-switch .tab-symbol{width:36px;height:36px;background:transparent;color:#647970}
 .main-switch button[aria-pressed=true]{color:var(--green-dark);background:#fff;border-color:#d5e0d9;box-shadow:0 1px 5px #25473112}
-.main-switch button[aria-pressed=true] .tab-symbol{background:var(--green);color:white}
 .main-switch button[aria-pressed=true] .tab-description{color:var(--muted)}
 .main-switch .tab-title{font-size:19px}
 .main-switch .tab-description{font-size:12px;color:#66766f}
@@ -239,24 +246,24 @@ main{padding-top:18px}
 #terms button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #162b2021;color:var(--green-dark)}
 #schoolTools{margin-left:auto}
 #sync{margin:-3px 4px 8px;color:#5a7169}
-article{border-radius:11px}article .line{padding:13px 18px;background:#fff}
+article{border-radius:11px}
+article .line{padding:13px 18px;background:#fff}
 article .line h2{font-size:20px}
 article .line small::before{background:var(--green)}
-thead{color:#4b6158;background:#edf2ef}
 thead th,tfoot th{height:39px}
 thead th:nth-last-child(-n+2), td:nth-last-child(-n+2), tfoot td:nth-last-child(-n+2){background:inherit;color:inherit}
-tbody th[rowspan],tbody:nth-of-type(even) th[rowspan]{background:#f0f4f2;color:#23483a}
 tbody tr>th:not([rowspan]){color:#263d33}
 tbody+tbody,tfoot{border-top:2px solid #e2e8e4}
 tbody tr:not(:last-child)>td,tbody tr:not(:last-child)>th:not([rowspan]){border-bottom:1px solid #f0f3f1}
 td{height:43px;color:#a8b3af;background:#fff}
-td button,td:nth-last-child(-n+2) button{width:68%;min-width:42px;max-width:84px;min-height:33px;padding:6px 8px;background:#f7faf8;color:#25583f;border:1px solid #d4e4d9;border-radius:6px;font-size:15px}
+td button,td:nth-last-child(-n+2) button{width:68%;min-width:42px;max-width:84px;min-height:33px;padding:6px 8px;border:1px solid #d4e4d9;border-radius:6px;font-size:15px}
 td button:hover,td:nth-last-child(-n+2) button:hover{background:var(--green);border-color:var(--green);color:white}
-tfoot{background:#edf2ef}tfoot td{background:#edf2ef}
+tfoot{background:#edf2ef}
+tfoot td{background:#edf2ef}
 tfoot td button,tfoot td:nth-last-child(-n+2) button{background:#fff;border-color:#bdcfc4}
 footer{border-left:1px solid var(--border);border-radius:11px;background:white}
 .contact-hint{background:#f1f5f2}
-#examArea nav{padding:3px;background:#e7ece9;border-radius:10px;border:1px solid #dce4df;gap:3px}
+#examArea nav{padding:3px;border-radius:10px;border:1px solid #dce4df;gap:3px}
 #examArea nav button{border:1px solid transparent;background:transparent;min-height:44px;padding:9px 13px;box-shadow:none}
 #examArea nav button[aria-pressed=true]{background:#fff;border:1px solid #d5e0d9;box-shadow:0 1px 4px #25473112;color:var(--green-dark)}
 #examArea .year[open]>summary{background:#f4f7f5}
@@ -264,7 +271,6 @@ footer{border-left:1px solid var(--border);border-radius:11px;background:white}
 #examArea .filters button,#examArea .retry{background:white;border-color:#d8e1db;color:#4f6258}
 #examArea .actions a,#examArea .actions button,.paper-action{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:7px 11px;font-size:13px;font-weight:650;line-height:1.3;border-radius:6px;white-space:nowrap;background:#fff;color:#364f45;border:1px solid #cedbd3}
 #examArea .actions a.primary-action,.paper-action.primary-action{background:var(--green);color:#fff;border-color:var(--green)}
-#examArea .actions a.answer-action,#examArea .actions button.secondary,#examArea .actions a.secondary,#examArea .actions a.transcript-action,.paper-action.answer-file{background:#fff;color:#364f45;border-color:#cedbd3}
 #examArea .actions a:hover,#examArea .actions button:hover,.paper-action:hover{background:var(--mint);color:var(--green-dark);border-color:#9fc4ac;filter:none}
 #examArea .actions a.primary-action:hover,.paper-action.primary-action:hover{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
 #examArea .listening-panel{background:#f1f5f3;border:1px solid #dbe5de;border-radius:8px}
@@ -280,52 +286,76 @@ footer{border-left:1px solid var(--border);border-radius:11px;background:white}
 #downloadPanel .download-close{display:flex;align-items:center;gap:5px;justify-content:center;font-size:13px;font-weight:550;min-height:34px;padding:5px 9px;background:#f4f6f4;color:#51645b;border:1px solid #e3e8e3;border-radius:7px;flex:none}
 #downloadPanel .download-close svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
 #downloadPanel .download-close:hover{background:#e8eee9;color:#203c34}
-#downloadPanel .download-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 20px;background:#f0f4f1;color:#52685d;font-size:12px}
-#downloadPanel .download-summary strong{font-weight:650;color:#2f4d3e}
+#downloadPanel .download-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 20px;font-size:12px}
+#downloadPanel .download-summary strong{font-weight:650}
 #downloadLinks{padding:0 20px}
 .school-paper{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid #e8ede8;padding:12px 0;min-width:0}
 .school-paper:last-child{border-bottom:0}
-.school-file-icon{width:31px;height:36px;display:grid;place-items:center;background:#f0f4f1;border:1px solid #e0e8e1;border-radius:7px;color:#5e806b}
+.school-file-icon{width:31px;height:36px;display:grid;place-items:center;border:1px solid #e0e8e1;border-radius:7px}
 .school-file-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .school-paper-name{min-width:0}
 .school-paper-name strong{display:block;color:var(--ink);font-size:15px;font-weight:670;overflow-wrap:anywhere;line-height:1.4}
-.school-paper-name small{display:block;font-size:12px;margin-top:3px;color:#63756c;line-height:1.3;overflow-wrap:anywhere}
-.school-paper-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.school-paper-name small{display:block;font-size:12px;margin-top:3px;line-height:1.3;overflow-wrap:anywhere}
+.school-paper-actions{flex-wrap:wrap}
 .school-paper-actions .paper-action{min-width:82px;height:35px}
 .paper-action svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .school-paper .file-missing{font-size:12px;color:#7a8780;text-align:center;min-width:82px;padding:7px 4px;border:1px dashed #dfe5df;border-radius:6px;white-space:nowrap}
-#downloadPanel .download-footer{padding:10px 20px;border-top:1px solid #e6ebe6;background:#f8faf8;color:#60736a;font-size:12px}
-@media(max-width:760px){header .brandbar{height:58px}.school-controls{padding:9px 10px;gap:7px}.school-filter{gap:7px}.school-head{gap:8px}.school-paper{grid-template-columns:27px minmax(0,1fr) auto;gap:8px}.school-file-icon{width:27px;height:33px}.school-paper-actions .paper-action{min-width:70px}}
+#downloadPanel .download-footer{padding:10px 20px;border-top:1px solid #e6ebe6;font-size:12px}
+@media(max-width:760px){
+ header .brandbar{height:58px}
+ .school-controls{padding:9px 10px;gap:7px}
+ .school-filter{gap:7px}
+ .school-head{gap:8px}
+ .school-paper{grid-template-columns:27px minmax(0,1fr) auto;gap:8px}
+ .school-file-icon{width:27px;height:33px}
+ .school-paper-actions .paper-action{min-width:70px}
+}
 @media(max-width:560px){
- header .brandbar{height:55px}.main-switch button{min-height:58px;padding:9px 7px;gap:6px}
- .main-switch .tab-symbol{width:28px;height:28px}.main-switch .tab-title{font-size:16px}.main-switch .tab-description{font-size:10px}
- .school-controls{padding:9px;display:block;margin-bottom:10px}
- .school-head{display:grid;gap:9px}
- .school-filter{gap:6px;min-width:0}.school-filter-label{font-size:11px;min-width:24px}
- .school-head #years{flex:1;gap:4px}.school-head #years button{padding:6px 4px;font-size:12px;flex:1;min-width:0;line-height:1.4;white-space:normal}
- #years .year-name{display:block;white-space:nowrap}#years .year-count{display:block;font-size:11px;color:inherit}
- #terms{flex:1;margin:0}#schoolTools{margin-top:7px;font-size:12px}#sync{margin:0 3px 7px}
- article .line{padding:11px}article .line h2{font-size:16px}
+ header .brandbar{height:55px}
+ .main-switch button{min-height:58px;padding:9px 7px;gap:6px}
+ .main-switch .tab-symbol{width:28px;height:28px}
+ .main-switch .tab-title{font-size:16px}
+ .main-switch .tab-description{font-size:10px}
+ .school-controls{padding:9px;margin-bottom:10px}
+ .school-head{gap:9px}
+ .school-filter{gap:6px;min-width:0}
+ .school-filter-label{font-size:11px}
+ .school-head #years{gap:4px}
+ .school-head #years button{padding:6px 4px;font-size:12px;line-height:1.4}
+ #years .year-name{display:block;white-space:nowrap}
+ #years .year-count{display:block;font-size:11px;color:inherit}
+ #terms{flex:1;margin:0}
+ #schoolTools{margin-top:7px}
+ #sync{margin:0 3px 7px}
+ article .line{padding:11px}
+ article .line h2{font-size:16px}
  td button,td:nth-last-child(-n+2) button{width:100%;min-width:0;max-width:none;min-height:38px;padding:3px 0;font-size:14px}
  #downloadPanel{max-height:90dvh;width:calc(100% - 16px);border-radius:12px}
  #downloadPanel .download-header{padding:13px 12px 11px}
- #downloadPanel h2{font-size:16px}#downloadPanel .download-eyebrow{font-size:10px}#downloadPanel .download-heading small{font-size:11px}
+ #downloadPanel h2{font-size:16px}
+ #downloadPanel .download-eyebrow{font-size:10px}
+ #downloadPanel .download-heading small{font-size:11px}
  #downloadPanel .download-close{min-height:31px;font-size:12px;padding:5px 7px}
  #downloadPanel .download-summary{padding:8px 12px;font-size:11px;gap:4px}
  #downloadLinks{padding:0 12px}
  .school-paper{grid-template-columns:26px minmax(0,1fr);gap:7px 9px;padding:11px 0}
- .school-paper-name strong{font-size:14px}.school-paper-name small{font-size:11px}
- .school-paper-actions{grid-column:2;justify-content:flex-start;gap:6px}
+ .school-paper-name strong{font-size:14px}
+ .school-paper-name small{font-size:11px}
+ .school-paper-actions{grid-column:2;gap:6px}
  .school-paper-actions .paper-action,.school-paper .file-missing{height:36px;min-width:80px;font-size:12px}
  #downloadPanel .download-footer{padding:9px 12px;font-size:11px}
  #examArea .actions a,#examArea .actions button{font-size:12px;padding:7px 8px}
 }
-@media(max-width:350px){.main-switch .tab-symbol{display:none}.school-filter-label{display:none}.school-paper-actions .paper-action,.school-paper .file-missing{min-width:72px}}
-
+@media(max-width:350px){
+ .main-switch .tab-symbol{display:none}
+ .school-filter-label{display:none}
+ .school-paper-actions .paper-action,.school-paper .file-missing{min-width:72px}
+}
 /* Final review: keep the interface neutral rather than tinting every surface green. */
 :root{--canvas:#f3f5f6;--ink:#203038;--muted:#617078;--border:#dce4e5;--green:#235b45;--green-dark:#163e30}
 header{border-bottom-color:#dbe4e5}
-.main-switch{background:#e8edee;border-color:#dce4e5}.main-switch button{color:#485b62}
+.main-switch{background:#e8edee;border-color:#dce4e5}
+.main-switch button{color:#485b62}
 .school-controls{border-color:#dce4e5}
 thead{background:#edf1f3;color:#4b606a}
 tbody th[rowspan],tbody:nth-of-type(even) th[rowspan]{background:#f0f3f4;color:#344b53}
@@ -359,8 +389,12 @@ tfoot,tfoot td,tfoot td:nth-last-child(-n+2){background:#edf1f3}
  #refresh{padding:5px 6px;font-size:11px}
  .school-paper-actions{display:grid;grid-template-columns:minmax(0,88px) minmax(0,108px);justify-content:start}
 }
-@media(max-width:350px){#downloadPanel h2{font-size:14px}.school-paper-actions{grid-template-columns:minmax(0,80px) minmax(0,112px)}.school-paper-actions .paper-action{padding:7px 8px;white-space:nowrap}.school-paper-actions .paper-action span{white-space:nowrap}}
-
+@media(max-width:350px){
+ #downloadPanel h2{font-size:14px}
+ .school-paper-actions{grid-template-columns:minmax(0,80px) minmax(0,112px)}
+ .school-paper-actions .paper-action{padding:7px 8px;white-space:nowrap}
+ .school-paper-actions .paper-action span{white-space:nowrap}
+}
 /* Palette: muted sage for available actions, butter yellow for selected or used actions. */
 :root{--sage:#dfeadd;--sage-border:#bfceb9;--sage-hover:#d3e2cf;--sage-ink:#345140;--selected:#f5e7b9;--selected-border:#daca90;--selected-ink:#604b20}
 .brand-mark,.main-switch .tab-symbol,.main-switch button[aria-pressed=true] .tab-symbol{background:var(--sage);color:var(--sage-ink)}
@@ -372,9 +406,8 @@ tfoot,tfoot td,tfoot td:nth-last-child(-n+2){background:#edf1f3}
 .main-switch button[aria-pressed=true] .tab-description,#examArea nav button[aria-pressed=true] span,#years button[aria-pressed=true] .year-count{color:var(--selected-ink)}
 #years button:not([aria-pressed=true]),td button,td:nth-last-child(-n+2) button,tfoot td button,tfoot td:nth-last-child(-n+2) button,#examArea .actions a.primary-action,.paper-action.primary-action{background:var(--sage);border-color:var(--sage-border);color:var(--sage-ink)}
 #years button:hover:not([aria-pressed=true]),td button:hover,td:nth-last-child(-n+2) button:hover,#examArea .actions a.primary-action:hover,.paper-action.primary-action:hover{background:var(--sage-hover);border-color:var(--sage-border);color:var(--sage-ink)}
-td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:active,td:nth-last-child(-n+2) button:active,#examArea .actions button[aria-expanded=true],#examArea .actions a.last-picked,#examArea .actions a:active,#examArea .actions button:active,.paper-action.last-picked,.paper-action:active{background:var(--selected);border-color:var(--selected-border);color:var(--selected-ink)}
+td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:active,td:nth-last-child(-n+2) button:active,#examArea .actions button[aria-expanded=true],#examArea .actions a.last-picked,#examArea .actions a.primary-action.last-picked,#examArea .actions a:active,#examArea .actions a.primary-action:active,#examArea .actions button:active,.paper-action.last-picked,.paper-action.primary-action.last-picked,.paper-action:active,.paper-action.primary-action:active{background:var(--selected);border-color:var(--selected-border);color:var(--selected-ink)}
 #examArea .listening-choices button:not([aria-pressed=true]){background:var(--sage);border-color:var(--sage-border);color:var(--sage-ink)}
-#notice{background:var(--sage);color:var(--sage-ink);border:1px solid var(--sage-border)}
 </style>
 <header><div class="brandbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5Q9 3 15 8V28Q9 23 2 25ZM30 5Q23 3 17 8V28Q23 23 30 25Z"/></svg></span><div><strong>蕾丘试卷</strong><small>上海初中试卷资源</small></div></div><span class="brand-note">免费下，随时练</span></div></header>
 <main><div class="main-switch" role="group" aria-label="试卷分类"><button id="schoolTab" type="button" aria-label="校内试卷" aria-pressed="true"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11H3zM8 20v-6h8v6M9 10h6"/></svg></span><span><span class="tab-title">校内试卷</span><span class="tab-description">六至九年级 · 月考 / 期中 / 期末</span></span><span class="tab-arrow" aria-hidden="true">›</span></button><button id="examTab" type="button" aria-label="中考专区" aria-pressed="false"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12l2 2 4-4M9 17h6"/></svg></span><span><span class="tab-title">中考专区</span><span class="tab-description">历年真题 · 各区一模 / 二模</span></span><span class="tab-arrow" aria-hidden="true">›</span></button></div><div id="schoolArea"><div class="school-controls"><div class="school-head"><div class="school-filter"><span class="school-filter-label">学年</span><nav id="years" aria-label="学年"></nav></div><div class="school-filter"><span class="school-filter-label">学期</span><nav id="terms" aria-label="学期"></nav></div></div><div class="line" id="schoolTools"><p id="count">读取中…</p><button id="refresh">刷新</button></div></div>
@@ -387,7 +420,7 @@ td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:activ
 <footer><div class="qr-crop"><img src="wechat-qr.jpg" alt="蕾丘英语微信二维码"></div><p class="contact-copy"><strong>蕾丘英语</strong><span>上海初高中英语独立老师</span><span>6-8人小班线上课在组中</span></p><span class="contact-hint">扫码或长按识别微信二维码</span></footer>
 <p class="legal">本站试卷供学习参考，免费下载，无需报名课程。来自学习交流群或其他第三方渠道的资料，仅在取得公开分享授权或依法可以公开传播时提供下载。相关著作权归各权利人所有。</p>
 
-<div id="notice" role="status" hidden></div></main>
+</main>
 <dialog id="downloadPanel" aria-labelledby="downloadTitle"><div class="download-header"><div class="download-heading"><span class="download-eyebrow">校内试卷 · 文件下载</span><h2 id="downloadTitle"></h2><small></small></div><button class="download-close" aria-label="关闭" onclick="this.closest('dialog').close()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>关闭</button></div><div class="download-summary"><strong>试卷列表</strong><span>原卷、答案可分别下载</span></div><div id="wechatDownloadHelp" hidden style="padding:10px 14px;margin:10px 14px;background:#edf5ef;color:#254b38;border-radius:8px;font-size:13px;line-height:1.55"><strong>微信里下载试卷</strong><br>点右上角「···」→「在浏览器打开」，再点原卷或答案下载。</div><div id="downloadLinks"></div><div class="download-footer">点击所需文件即可下载；未提供的附件会明确标记。</div></dialog>
 <script>
 const $=s=>document.querySelector(s);let data=[],years=[]
@@ -458,7 +491,8 @@ function draw(){
  if(special.length){add(box,'h2','专项试卷');for(const type of new Set(special.map(exam))){const g=special.filter(x=>exam(x)===type);btn(box,type+' · '+g.length+' 套',()=>show(type,g))}}
 }
 
-function showNotice(message){$('#notice').textContent=message;$('#notice').hidden=false;setTimeout(()=>$('#notice').hidden=true,3200)}
+// Visual feedback only; download accounting remains in the per-file handlers.
+document.addEventListener('click',function(e){const control=e.target.closest('td button, .paper-action, #examArea .actions a');if(!control)return;const scope=control.closest('table, #downloadPanel, #examArea');if(!scope)return;scope.querySelectorAll('.last-picked').forEach(el=>el.classList.remove('last-picked'));control.classList.add('last-picked')});
 
 function compat(d){
  if(typeof d.showModal==='function')return
@@ -469,7 +503,7 @@ function compat(d){
 }
 document.querySelectorAll('dialog').forEach(compat)
 $('#wechatDownloadHelp').hidden = !/MicroMessenger/i.test(navigator.userAgent)
-const mirror=null;const mirrored=new Set((mirror||[]).map(x=>x.id))
+const mirror=null;
 const backup=mirror||[["q17976593929620.797780830523957","2025-2026学年","上学期","六年级","数学","期末","虹口区多校联考25-26学年第一学期六年级期末考-数学1卷",["虹口区多校联考25-26学年第一学期六年级期末考-数学1卷.docx","虹口区多校联考25-26学年第一学期六年级期末考-数学1卷答案.docx"]],
 ["q17976593929640.8502948568073239","2025-2026学年","上学期","六年级","数学","期末","黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷",["黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷.docx","黄浦区多校联考25-26学年第一学期六年级期末考-数学1卷答案.docx"]],
 ["q17976593929640.8932652675120307","2025-2026学年","上学期","六年级","数学","期末","进才实验中学25-26学年第一学期六年级期末考-数学卷",["进才实验中学25-26学年第一学期六年级期末考-数学卷.docx","进才实验中学25-26学年第一学期六年级期末考-数学卷答案.docx"]],
@@ -714,4 +748,4 @@ const school=document.querySelector('#schoolArea'),examArea=document.querySelect
 function showArea(exams){school.hidden=exams;examArea.hidden=!exams;schoolTab.setAttribute('aria-pressed',!exams);examTab.setAttribute('aria-pressed',exams);
  if(exams&&!initialized){initialized=true;init()}else if(!exams){examArea.querySelectorAll('audio').forEach(x=>x.pause())}}
 schoolTab.onclick=()=>showArea(false);examTab.onclick=()=>showArea(true);
-})();</script><script>document.addEventListener('click',function(e){const control=e.target.closest('td button, .paper-action, #examArea .actions a');if(!control)return;const scope=control.closest('table, #downloadPanel, #examArea');if(!scope)return;scope.querySelectorAll('.last-picked').forEach(el=>el.classList.remove('last-picked'));control.classList.add('last-picked')});</script></html>
+})();</script></html>
