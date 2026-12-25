@@ -395,16 +395,18 @@ tfoot,tfoot td,tfoot td:nth-last-child(-n+2){background:#edf1f3}
  .school-paper-actions .paper-action{padding:7px 8px;white-space:nowrap}
  .school-paper-actions .paper-action span{white-space:nowrap}
 }
-/* Palette: muted sage for available actions, butter yellow for selected or used actions. */
+/* Palette: muted sage for available actions, butter yellow only after an explicit user click. */
 :root{--sage:#dfeadd;--sage-border:#bfceb9;--sage-hover:#d3e2cf;--sage-ink:#345140;--selected:#f5e7b9;--selected-border:#daca90;--selected-ink:#604b20}
 .brand-mark,.main-switch .tab-symbol,.main-switch button[aria-pressed=true] .tab-symbol{background:var(--sage);color:var(--sage-ink)}
 .brand-mark svg{fill:var(--sage-ink)}
 .main-switch,.main-switch button,#examArea nav,#terms{background:#e8efe6;border-color:#dbe5d8}
 .main-switch button:hover,#examArea nav button:hover,#terms button:hover{background:var(--sage-hover)}
-.main-switch button[aria-pressed=true],#years button[aria-pressed=true],#terms button[aria-pressed=true],#examArea nav button[aria-pressed=true],#examArea .listening-choices button[aria-pressed=true]{background:var(--selected);color:var(--selected-ink);border-color:var(--selected-border);box-shadow:none}
-.main-switch button[aria-pressed=true] .tab-symbol{background:#e8d79c;color:var(--selected-ink)}
-.main-switch button[aria-pressed=true] .tab-description,#examArea nav button[aria-pressed=true] span,#years button[aria-pressed=true] .year-count{color:var(--selected-ink)}
-#years button:not([aria-pressed=true]),td button,td:nth-last-child(-n+2) button,tfoot td button,tfoot td:nth-last-child(-n+2) button,#examArea .actions a.primary-action,.paper-action.primary-action{background:var(--sage);border-color:var(--sage-border);color:var(--sage-ink)}
+.main-switch button[aria-pressed=true],#years button[aria-pressed=true],#terms button[aria-pressed=true],#examArea nav button[aria-pressed=true],#examArea .listening-choices button[aria-pressed=true]{background:var(--sage);color:var(--sage-ink);border-color:#9bb39b;box-shadow:none}
+.main-switch.has-picked button[aria-pressed=true],#years.has-picked button[aria-pressed=true],#terms.has-picked button[aria-pressed=true],#examArea nav.has-picked button[aria-pressed=true],#examArea .listening-choices.has-picked button[aria-pressed=true]{background:var(--selected);color:var(--selected-ink);border-color:var(--selected-border)}
+.main-switch.has-picked button[aria-pressed=true] .tab-symbol{background:#e8d79c;color:var(--selected-ink)}
+.main-switch button[aria-pressed=true] .tab-description,#examArea nav button[aria-pressed=true] span,#years button[aria-pressed=true] .year-count{color:var(--sage-ink)}
+.main-switch.has-picked button[aria-pressed=true] .tab-description,#examArea nav.has-picked button[aria-pressed=true] span,#years.has-picked button[aria-pressed=true] .year-count{color:var(--selected-ink)}
+.main-switch button:not([aria-pressed=true]),#years button:not([aria-pressed=true]),#terms button:not([aria-pressed=true]),#examArea nav button:not([aria-pressed=true]),td button,td:nth-last-child(-n+2) button,tfoot td button,tfoot td:nth-last-child(-n+2) button,#examArea .actions a.primary-action,.paper-action.primary-action{background:var(--sage);border-color:var(--sage-border);color:var(--sage-ink)}
 #years button:hover:not([aria-pressed=true]),td button:hover,td:nth-last-child(-n+2) button:hover,#examArea .actions a.primary-action:hover,.paper-action.primary-action:hover{background:var(--sage-hover);border-color:var(--sage-border);color:var(--sage-ink)}
 td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:active,td:nth-last-child(-n+2) button:active,#examArea .actions button[aria-expanded=true],#examArea .actions a.last-picked,#examArea .actions a.primary-action.last-picked,#examArea .actions a:active,#examArea .actions a.primary-action:active,#examArea .actions button:active,.paper-action.last-picked,.paper-action.primary-action.last-picked,.paper-action:active,.paper-action.primary-action:active{background:var(--selected);border-color:var(--selected-border);color:var(--selected-ink)}
 #examArea .listening-choices button:not([aria-pressed=true]){background:var(--sage);border-color:var(--sage-border);color:var(--sage-ink)}
@@ -492,7 +494,17 @@ function draw(){
 }
 
 // Visual feedback only; download accounting remains in the per-file handlers.
-document.addEventListener('click',function(e){const control=e.target.closest('td button, .paper-action, #examArea .actions a');if(!control)return;const scope=control.closest('table, #downloadPanel, #examArea');if(!scope)return;scope.querySelectorAll('.last-picked').forEach(el=>el.classList.remove('last-picked'));control.classList.add('last-picked')});
+document.addEventListener('click',function(e){
+ const button=e.target.closest('button[aria-pressed]');
+ const group=button?.closest('.main-switch, #years, #terms, #types, .listening-choices');
+ if(group)group.classList.add('has-picked');
+ const control=e.target.closest('td button, .paper-action, #examArea .actions a');
+ if(!control)return;
+ const scope=control.closest('table, #downloadPanel, #examArea');
+ if(!scope)return;
+ scope.querySelectorAll('.last-picked').forEach(el=>el.classList.remove('last-picked'));
+ control.classList.add('last-picked');
+},true);
 
 function compat(d){
  if(typeof d.showModal==='function')return
