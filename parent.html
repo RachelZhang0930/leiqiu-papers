@@ -382,10 +382,10 @@ const exam=x=>{const text=String(x.exam||'').normalize('NFKC').replace(/\s/g,'')
 function add(parent,tag,text=''){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 function btn(p,label,action,selected){let b=add(p,'button',label);b.onclick=action;if(selected!==undefined)b.setAttribute('aria-pressed',selected);return b}
 function schoolTitle(r){
- const t=String(r.title||'').trim(),m=t.match(/^(.+?)(?:20)?\d{2}[-–—](?:20)?\d{2}学年(.+)$/);
+ const t=String(r.title||'').trim(),pref=t.match(/^([^｜|]+)[｜|](.+)$/),body=pref?pref[2]:t,m=body.match(/^(.+?)(?:20)?\d{2}[-–—](?:20)?\d{2}学年(.+)$/);
  if(!m)return {name:t,detail:String(r.exam||'')};
  const tail=m[2],parts=tail.split(/[-—–]/),suffix=parts[parts.length-1];
- return {name:m[1].trim(),detail:parts.length>1?suffix.trim():tail.trim()};
+ return {name:m[1].trim(),detail:pref?pref[1].trim():(parts.length>1?suffix.trim():tail.trim())};
 }
 function schoolFileRole(f){const n=f.name.replace(/\.[^.]+$/,'');if(/原卷.*(?:含|及|和|与|\+).*(?:答案|解析)/.test(n))return 'combined';if(/答案|解析|详解/.test(n))return 'answer';return 'original'}
 function inlineIcon(parent,kind){
@@ -399,7 +399,7 @@ function show(label,rows){
  const ico=add(t,'span');ico.className='school-file-icon';inlineIcon(ico,'file');
  const title=add(t,'div');title.className='school-paper-name';const info=schoolTitle(r);
  const name=add(title,'strong',info.name);name.title=r.title;
- add(title,'small',[info.detail,r.files.map(f=>f.name.split('.').pop().toUpperCase()).filter((x,i,a)=>a.indexOf(x)===i).join(' / ')].filter(Boolean).join(' · ')).title=r.title;
+ add(title,'small',[!label.includes(r.grade)?r.grade:'',!label.includes(r.semester)?r.semester:'',info.detail,r.files.map(f=>f.name.split('.').pop().toUpperCase()).filter((x,i,a)=>a.indexOf(x)===i).join(' / ')].filter(Boolean).join(' · ')).title=r.title;
  const actions=add(t,'div');actions.className='school-paper-actions';
  const roles=r.files.map(schoolFileRole),uniqueFileRoles=roles.every(role=>roles.filter(x=>x===role).length===1);
  r.files.forEach((f,i)=>{
