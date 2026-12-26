@@ -1,6 +1,8 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://leiqiu-english-papers.rachelzhang.chatgpt.site" crossorigin>
 <title>蕾丘试卷 · 试卷目录</title>
+<link rel="preconnect" href="https://leiqiu-papers-1303089696.cos.ap-shanghai.myqcloud.com" crossorigin>
+<link rel="preconnect" href="https://leiqiu-english-papers.rachelzhang.chatgpt.site" crossorigin>
 <style>
 :root{color-scheme: light;--sand:#f5edda;--blue:#355e84;--blue-soft:#eaf1f7;--teal:#276e70;--teal-soft:#e6f3f1}
 *{box-sizing:border-box}
@@ -425,7 +427,7 @@ td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:activ
 </main>
 <dialog id="downloadPanel" aria-labelledby="downloadTitle"><div class="download-header"><div class="download-heading"><span class="download-eyebrow">校内试卷 · 文件下载</span><h2 id="downloadTitle"></h2><small></small></div><button class="download-close" aria-label="关闭" onclick="this.closest('dialog').close()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>关闭</button></div><div class="download-summary"><strong>试卷列表</strong><span>原卷、答案可分别下载</span></div><div id="wechatDownloadHelp" hidden style="padding:10px 14px;margin:10px 14px;background:#edf5ef;color:#254b38;border-radius:8px;font-size:13px;line-height:1.55"><strong>微信里下载试卷</strong><br>点右上角「···」→「在浏览器打开」，再点原卷或答案下载。</div><div id="downloadLinks"></div><div class="download-footer">点击所需文件即可下载；未提供的附件会明确标记。</div></dialog>
 <script>
-const $=s=>document.querySelector(s);let data=[],years=[]
+const $=s=>document.querySelector(s);let data=[],years=[],schoolIndex=new Map(),catalogStamp=''
 const cols={上学期:['9月','10月','11月','12月','期中','期末'],下学期:['3月','4月','5月','6月','期中','期末']}
 let year=years[0],term='上学期'
 const exam=x=>{const text=String(x.exam||'').normalize('NFKC').replace(/\s/g,'');const month=text.match(/^(1[012]|0?[1-9])月(?:份)?(?:月考|考|练|月练|测|阶段测试)?$/);return month?Number(month[1])+'月':text.replace(/^(期中|期末)考$/,'$1')}
@@ -437,7 +439,7 @@ function schoolTitle(r){
  const tail=m[2],parts=tail.split(/[-—–]/),suffix=parts[parts.length-1];
  return {name:m[1].trim(),detail:pref?pref[1].trim():(parts.length>1?suffix.trim():tail.trim())};
 }
-function schoolFileRole(f){const n=f.name.replace(/\.[^.]+$/,'');if(/原卷.*(?:含|及|和|与|\+).*(?:答案|解析)/.test(n))return 'combined';if(/答案|解析|详解/.test(n))return 'answer';return 'original'}
+function schoolFileRole(f){if(['original','answer','combined'].includes(f.role))return f.role;const n=f.name.replace(/\.[^.]+$/,'');if(/原卷.*(?:含|及|和|与|\+).*(?:答案|解析)/.test(n))return 'combined';if(/答案|解析|详解/.test(n))return 'answer';return 'original'}
 function inlineIcon(parent,kind){
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
  path.setAttribute('d',kind==='file'?'M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 15h6': 'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4');svg.append(path);parent.append(svg);
@@ -472,8 +474,8 @@ function show(label,rows){
 function draw(){
  for(const s of ['#years','#terms','section','aside'])$(s).textContent='' 
  $('#count').textContent='共 '+data.length+' 套'
- for(const y of years){const title=y.replace('-','–'),count=data.filter(x=>x.year===y).length+' 套',b=btn($('#years'),' ',()=>{year=y;draw()},year===y);b.textContent='';b.setAttribute('aria-label',title+' · '+count);add(b,'span',title).className='year-name';add(b,'span',' · '+count).className='year-count';}
- const rows=data.filter(x=>x.year===year),normal=rows.filter(x=>(cols[x.semester]||[]).includes(exam(x))),special=rows.filter(x=>!normal.includes(x))
+ for(const y of years){const title=y.replace('-','–'),count=(schoolIndex.get(y)?.rows.length||0)+' 套',b=btn($('#years'),' ',()=>{year=y;draw()},year===y);b.textContent='';b.setAttribute('aria-label',title+' · '+count);add(b,'span',title).className='year-name';add(b,'span',' · '+count).className='year-count';}
+ const entry=schoolIndex.get(year)||{rows:[],normal:[],special:[],cells:new Map()};const {rows,normal,special,cells:cellIndex}=entry
  const terms=Object.keys(cols)
  if(!terms.includes(term))term=terms[0]
  for(const option of terms)btn($('#terms'),option,()=>{term=option;draw()},term===option)
@@ -482,11 +484,11 @@ function draw(){
  a.classList.toggle('off',term!==t);head.className='line';add(head,'h2',t+' · '+r.length+' 套');add(head,'small','点击有数字的格子查看试卷')
  const table=add(a,'table'),cg=add(table,'colgroup');add(cg,'col').className='grade-col';add(cg,'col').className='subject-col';for(const _ of cols[t])add(cg,'col');const tr=add(add(table,'thead'),'tr')
  for(const h of ['年级','学科',...cols[t]])add(tr,'th',h)
- function cells(row,items,label){for(const c of cols[t]){let cell=add(row,'td'),group=items.filter(x=>exam(x)===c);if(group.length){let name=label+' · '+t+c;btn(cell,group.length,()=>show(name,group)).setAttribute('aria-label',name+' '+group.length+'套')}else cell.textContent='—'}}
+ function cells(row,items,label,grade='',subject=''){for(const c of cols[t]){let cell=add(row,'td'),group=grade?cellIndex.get([t,grade,subject,c].join('|'))||[]:cellIndex.get([t,'','',c].join('|'))||[];if(group.length){let name=label+' · '+t+c;btn(cell,group.length,()=>show(name,group)).setAttribute('aria-label',name+' '+group.length+'套')}else cell.textContent='—'}}
  const standardGrades=['六年级','七年级','八年级','九年级']
  for(const grade of [...new Set([...standardGrades,...r.map(x=>x.grade)])]){
  const group=r.filter(x=>x.grade===grade),body=add(table,'tbody'),subjects=[...new Set([...(standardGrades.includes(grade)?['语文','数学','英语']:[]),...(['八年级','九年级'].includes(grade)?['物理','化学']:[]),...group.map(x=>x.subject)])]
- subjects.forEach((s,i)=>{let line=add(body,'tr');if(!i)add(line,'th',grade).rowSpan=subjects.length;add(line,'th',s);cells(line,group.filter(x=>x.subject===s),grade+' · '+s)})}
+ subjects.forEach((s,i)=>{let line=add(body,'tr');if(!i)add(line,'th',grade).rowSpan=subjects.length;add(line,'th',s);cells(line,group,grade+' · '+s,grade,s)})}
  const foot=add(add(table,'tfoot'),'tr');add(foot,'th','合计').colSpan=2;cells(foot,r,'全部年级')
  }
  const box=$('aside');box.hidden=!special.length
@@ -682,40 +684,37 @@ const backup=mirror||[["q17976593929620.797780830523957","2025-2026学年","上�
 ["q17976935915880.9659192981169428","2025-2026学年","上学期","八年级","英语","期末考","松江区多校联考25-26学年第一学期八年级期末考-英语1卷",["松江区多校联考25-26学年第一学期八年级期末考-英语1卷.docx","松江区多校联考25-26学年第一学期八年级期末考-英语1卷答案.docx"]],
 ["q17976935915890.061701919511458536","2025-2026学年","上学期","八年级","英语","期末考","杨浦区多校联考25-26学年第一学期八年级期末考-英语1卷",["杨浦区多校联考25-26学年第一学期八年级期末考-英语1卷.docx","杨浦区多校联考25-26学年第一学期八年级期末考-英语1卷答案.docx"]]].map(([id,year,semester,grade,subject,exam,title,names])=>({id,year,semester,grade,subject,exam,title,files:names.map(name=>({name}))}))
 function applyCatalog(records){
- if(!Array.isArray(records))throw Error()
- data=records
- years=[...new Set(data.map(x=>x.year))].sort().reverse()
- if(!years.includes(year))year=years[0]
- draw()
+ if(!Array.isArray(records)||records.some(r=>!r?.id||!Array.isArray(r.files)||!r.year))throw Error('无效目录');
+ const stamp=JSON.stringify(records.map(r=>[r.id,r.publishedAt,r.updatedAt,r.title,r.grade,r.subject,r.year,r.semester,r.exam,r.paperIdentity?.key,r.files.map(f=>[f.name,f.role])]));
+ if(stamp===catalogStamp)return false;catalogStamp=stamp;
+ data=records;schoolIndex=new Map();
+ for(const row of data){let group=schoolIndex.get(row.year);if(!group){group={rows:[],normal:[],special:[],cells:new Map()};schoolIndex.set(row.year,group)}group.rows.push(row);const ex=exam(row);if((cols[row.semester]||[]).includes(ex)){group.normal.push(row);for(const key of [[row.semester,row.grade,row.subject,ex],[row.semester,'','',ex]]){const k=key.join('|');if(!group.cells.has(k))group.cells.set(k,[]);group.cells.get(k).push(row)}}else group.special.push(row)}
+ years=[...schoolIndex.keys()].sort().reverse();if(!years.includes(year))year=years[0];draw();return true;
 }
 applyCatalog(mirror||backup)
-async function refresh(){
- const button=$('#refresh')
- if(button.disabled)return
- button.disabled=true
- const sync=$('#sync')
- sync.textContent='正在同步最新目录…'
- try{
- const res=await Promise.race([fetch('./catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}),new Promise((_,fail)=>setTimeout(fail,10000))])
- applyCatalog(res.sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))))
- sync.textContent=''
-
- }catch(e){sync.textContent='目录刷新失败，当前显示上次发布的试卷。'}
- finally{button.disabled=false}
+const SCHOOL_API='https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/papers';
+let schoolRefreshFlight=null;
+async function refresh(force=false){
+ if(schoolRefreshFlight)return schoolRefreshFlight;
+ const button=$('#refresh'),sync=$('#sync');button.disabled=true;sync.textContent='显示已加载目录 · 正在同步线上最新数据…';
+ schoolRefreshFlight=(async()=>{try{
+ const res=await fetch(SCHOOL_API+(force?'?fresh=1':''),{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error();const records=await res.json();applyCatalog(records.sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))));sync.textContent='';
+ }catch(e){try{if(!mirror){const res=await fetch('./catalog.json',{cache:'no-store',signal:AbortSignal.timeout(5000)});if(res.ok)applyCatalog(await res.json())}}catch{}sync.textContent='暂时无法刷新实时目录，保留上次有效试卷。';}
+ finally{button.disabled=false;schoolRefreshFlight=null;}})();return schoolRefreshFlight;
 }
-$('#refresh').onclick=refresh
+$('#refresh').onclick=()=>refresh(true)
 window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
 refresh()
 </script><script>(()=>{
 const previewData=null;
 const $=s=>document.querySelector('#examArea '+s),el=(t,v,p)=>{const e=document.createElement(t);if(v!==undefined)e.textContent=v;if(p)p.append(e);return e};
 const types=['真题','一模','二模'],labels={'真题':'中考真题','一模':'一模','二模':'二模'},roles={original:'原卷',answer:'答案 / 解析',combined:'原卷及答案 / 解析',audio:'听力',transcript:'听力文本'};
-let data=[],type='真题';const selects=['year','district','subject'];
+let data=[],type='真题',examByType=new Map();const selects=['year','district','subject'];
 const selectValues={year:r=>String(r.examYear),district:r=>r.district,subject:r=>r.subject};
 const unique=xs=>[...new Set(xs)];
 function options(id,values,old){const n=$('#'+id);n.replaceChildren();n.add(new Option(id==='year'?'全部年份':id==='district'?'全部区':'全部科目',''));for(const v of values)n.add(new Option(v,v));n.value=values.includes(old)?old:''}
-function filters(reset=false){const rows=data.filter(r=>r.type===type);for(const id of selects){const s=$('#'+id),values=unique(rows.map(selectValues[id])).sort(id==='year'?(a,b)=>Number(b)-Number(a):(a,b)=>a.localeCompare(b,'zh'));options(id,values,reset?'':s.value)}}
-function renderTabs(){const nav=$('#types');nav.replaceChildren();for(const t of types){const b=el('button',undefined,nav);b.type='button';b.setAttribute('aria-pressed',t===type);el('strong',labels[t],b);el('span',data.filter(r=>r.type===t).length+' 套',b);b.onclick=()=>{type=t;filters(true);draw()}}}
+function filters(reset=false){const rows=examByType.get(type)||[];for(const id of selects){const s=$('#'+id),values=unique(rows.map(selectValues[id])).sort(id==='year'?(a,b)=>Number(b)-Number(a):(a,b)=>a.localeCompare(b,'zh'));options(id,values,reset?'':s.value)}}
+function renderTabs(){const nav=$('#types');nav.replaceChildren();for(const t of types){const b=el('button',undefined,nav);b.type='button';b.setAttribute('aria-pressed',t===type);el('strong',labels[t],b);el('span',(examByType.get(t)?.length||0)+' 套',b);b.onclick=()=>{type=t;filters(true);draw()}}}
 function downloadLink(row,file,download=false){return 'https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/exam-library/'+encodeURIComponent(row.id)+'/'+encodeURIComponent(file.role)+(download?'?download=1':'')}
 function link(row,file,label,parent,download=false){const a=el('a',label,parent);if(previewData){a.href='#';a.onclick=e=>{e.preventDefault();alert('这是布局预览，正式上线后可下载。')}}else{a.href=downloadLink(row,file,download);a.setAttribute('download',file.name)}return a}
 function openListening(row,p,toggle,audio){
@@ -739,8 +738,15 @@ function openListening(row,p,toggle,audio){
 function makePaper(row,parent){const p=el('div',undefined,parent);p.className='paper';const name=el('div',undefined,p);el('strong',row.type==='真题'?row.subject:(row.district==='上海市'?'上海市中考':row.district),name);if(row.type!=='真题'||row.district!=='上海市')el('small',row.title,name);const a=el('div',undefined,p);a.className='actions';for(const role of ['original','answer','combined','transcript']){const f=row.attachments.find(x=>x.role===role);if(f){const item=link(row,f,roles[role],a);if(role==='original'||role==='combined')item.classList.add('primary-action');if(role==='answer')item.classList.add('answer-action');if(role==='transcript')item.classList.add('transcript-action')}}
  const audio=row.attachments.find(x=>x.role==='audio');if(audio){const b=el('button','听力播放',a);b.type='button';b.className='secondary';b.setAttribute('aria-expanded','false');b.onclick=()=>openListening(row,p,b,audio);link(row,audio,'下载听力',a,true).className='secondary'}
 }
-function draw(){renderTabs();const rows=data.filter(r=>r.type===type&&selects.every(id=>!$('#'+id).value||selectValues[id](r)===$('#'+id).value));$('#resultTitle').textContent=labels[type]+' · 年份目录';$('#examCount').textContent=rows.length+' 套'+(rows.length?' · 点击年份展开':'');const box=$('#rows');box.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());box.replaceChildren();const list=unique(rows.map(r=>r.examYear)).sort((a,b)=>b-a);if(!list.length){const p=el('div','暂无符合条件的试卷',box);p.className='empty';return}
- for(const [i,yr] of list.entries()){const rs=rows.filter(r=>r.examYear===yr),d=el('details',undefined,box);d.className='year';d.open=i===0;const sum=el('summary',undefined,d);el('h2',yr+' 年',sum);el('span',rs.length+' 套',sum).className='count';const ss=el('div',undefined,d);ss.className='subjects';if(type==='真题'){const papers=el('div',undefined,ss);papers.className='papers truth-papers';const order=['语文','数学','英语','物理','化学','道法','历史','跨学科','科学','地理','生物'];const rank=s=>order.includes(s)?order.indexOf(s):order.length;for(const row of rs.slice().sort((a,b)=>rank(a.subject)-rank(b.subject)||a.subject.localeCompare(b.subject,'zh')||a.district.localeCompare(b.district,'zh')))makePaper(row,papers);continue}for(const s of unique(rs.map(r=>r.subject)).sort((a,b)=>a.localeCompare(b,'zh'))){const group=rs.filter(p=>p.subject===s).sort((a,b)=>a.district.localeCompare(b.district,'zh'));const subj=el('details',undefined,ss);subj.className='subject';subj.open=Boolean($('#district').value||$('#subject').value);const head=el('summary',undefined,subj);el('h3',s,head);el('span',group.length+' 套',head).className='count';const papers=el('div',undefined,subj);papers.className='papers';for(const row of group)makePaper(row,papers)}}}
+function draw(){renderTabs();const rows=(examByType.get(type)||[]).filter(r=>selects.every(id=>!$('#'+id).value||selectValues[id](r)===$('#'+id).value));$('#resultTitle').textContent=labels[type]+' · 年份目录';$('#examCount').textContent=rows.length+' 套'+(rows.length?' · 点击年份展开':'');const box=$('#rows');box.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());box.replaceChildren();const years=new Map();for(const r of rows){if(!years.has(r.examYear))years.set(r.examYear,[]);years.get(r.examYear).push(r)}const list=[...years.keys()].sort((a,b)=>b-a);if(!list.length){const p=el('div','暂无符合条件的试卷',box);p.className='empty';return}
+ for(const [i,yr] of list.entries()){const rs=years.get(yr),d=el('details',undefined,box);d.className='year';d.open=i===0;const sum=el('summary',undefined,d);el('h2',yr+' 年',sum);el('span',rs.length+' 套',sum).className='count';const ss=el('div',undefined,d);ss.className='subjects';let built=false;
+   function populate(){if(built||!d.open)return;built=true;
+    if(type==='真题'){const papers=el('div',undefined,ss);papers.className='papers truth-papers';const order=['语文','数学','英语','物理','化学','道法','历史','跨学科','科学','地理','生物'];const rank=s=>order.includes(s)?order.indexOf(s):order.length;for(const row of rs.slice().sort((a,b)=>rank(a.subject)-rank(b.subject)||a.subject.localeCompare(b.subject,'zh')||a.district.localeCompare(b.district,'zh')))makePaper(row,papers);return}
+    const subjects=new Map();for(const r of rs){if(!subjects.has(r.subject))subjects.set(r.subject,[]);subjects.get(r.subject).push(r)}
+    for(const s of [...subjects.keys()].sort((a,b)=>a.localeCompare(b,'zh'))){const group=subjects.get(s).sort((a,b)=>a.district.localeCompare(b.district,'zh')),subj=el('details',undefined,ss);subj.className='subject';subj.open=Boolean($('#district').value||$('#subject').value);const head=el('summary',undefined,subj);el('h3',s,head);el('span',group.length+' 套',head).className='count';const papers=el('div',undefined,subj);papers.className='papers';let rendered=false;function reveal(){if(!rendered&&subj.open){rendered=true;for(const row of group)makePaper(row,papers)}}subj.addEventListener('toggle',reveal);reveal();}
+   }
+   d.addEventListener('toggle',populate);populate();
+ }}
 for(const id of selects)$('#'+id).onchange=draw;$('#reset').onclick=()=>{filters(true);draw()};
 let examCatalogPromise=null;
 async function fetchExamCatalog(){
@@ -753,7 +759,7 @@ async function fetchExamCatalog(){
 }
 function examCatalog(){if(!examCatalogPromise)examCatalogPromise=fetchExamCatalog().catch(e=>{examCatalogPromise=null;throw e});return examCatalogPromise}
 async function init(){try{if(previewData){data=previewData;$('#preview').hidden=false}else{data=await examCatalog()}
- data=data.filter(r=>types.includes(r.type));for(const id of [...selects,'reset'])$('#'+id).disabled=false;filters(true);draw()}catch{$('#examCount').textContent='目录暂时无法读取';$('#rows').replaceChildren();const box=el('div',undefined,$('#rows'));box.className='empty';el('p','暂时无法读取目录，请稍后重试。',box);const b=el('button','重新加载',box);b.className='retry';b.onclick=()=>{b.disabled=true;b.textContent='重新加载中…';init()}}}
+ data=data.filter(r=>types.includes(r.type));examByType=new Map(types.map(t=>[t,[]]));for(const row of data)examByType.get(row.type).push(row);for(const id of [...selects,'reset'])$('#'+id).disabled=false;filters(true);draw()}catch{$('#examCount').textContent='目录暂时无法读取';$('#rows').replaceChildren();const box=el('div',undefined,$('#rows'));box.className='empty';el('p','暂时无法读取目录，请稍后重试。',box);const b=el('button','重新加载',box);b.className='retry';b.onclick=()=>{b.disabled=true;b.textContent='重新加载中…';init()}}}
 
 let initialized=false;
 const school=document.querySelector('#schoolArea'),examArea=document.querySelector('#examArea'),schoolTab=document.querySelector('#schoolTab'),examTab=document.querySelector('#examTab');
