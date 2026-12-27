@@ -430,7 +430,7 @@ td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:activ
 const $=s=>document.querySelector(s);let data=[],years=[],schoolIndex=new Map(),catalogStamp=''
 const cols={上学期:['9月','10月','11月','12月','期中','期末'],下学期:['3月','4月','5月','6月','期中','期末']}
 let year=years[0],term='上学期'
-const exam=x=>{const text=String(x.exam||'').normalize('NFKC').replace(/\s/g,'');const month=text.match(/^(1[012]|0?[1-9])月(?:份)?(?:月考|考|练|月练|测|阶段测试)?$/);return month?Number(month[1])+'月':text.replace(/^(期中|期末)考$/,'$1')}
+const exam=x=>{const verified=x.identityStatus==='confirmed'&&x.paperIdentity?.version==='leiqiu-paper-v1';const text=String((verified?x.paperIdentity.fields?.['考试']:null)||x.exam||'').normalize('NFKC').replace(/\s/g,'');const month=text.match(/^(1[012]|0?[1-9])月(?:份)?(?:月考|考|练|月练|测|阶段测试)?$/);return month?Number(month[1])+'月':text.replace(/^(期中|期末)考$/,'$1')}
 function add(parent,tag,text=''){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 function btn(p,label,action,selected){let b=add(p,'button',label);b.onclick=action;if(selected!==undefined)b.setAttribute('aria-pressed',selected);return b}
 function schoolTitle(r){
@@ -439,7 +439,7 @@ function schoolTitle(r){
  const tail=m[2],parts=tail.split(/[-—–]/),suffix=parts[parts.length-1];
  return {name:m[1].trim(),detail:pref?pref[1].trim():(parts.length>1?suffix.trim():tail.trim())};
 }
-function schoolFileRole(f){if(['original','answer','combined'].includes(f.role))return f.role;const n=f.name.replace(/\.[^.]+$/,'');if(/原卷.*(?:含|及|和|与|\+).*(?:答案|解析)/.test(n))return 'combined';if(/答案|解析|详解/.test(n))return 'answer';return 'original'}
+function schoolFileRole(f){if(Object.hasOwn(f,'role'))return ['original','answer','combined'].includes(f.role)?f.role:'unknown';const n=f.name.replace(/\.[^.]+$/,'');if(/原卷.*(?:含|及|和|与|\+).*(?:答案|解析)/.test(n))return 'combined';if(/答案|解析|详解/.test(n))return 'answer';return 'original'}
 function inlineIcon(parent,kind){
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
  path.setAttribute('d',kind==='file'?'M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 15h6': 'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4');svg.append(path);parent.append(svg);
@@ -455,7 +455,7 @@ function show(label,rows){
  const actions=add(t,'div');actions.className='school-paper-actions';
  const roles=r.files.map(schoolFileRole),uniqueFileRoles=roles.every(role=>roles.filter(x=>x===role).length===1);
  r.files.forEach((f,i)=>{
- const role=roles[i],text=uniqueFileRoles?({original:'原卷',answer:'答案 / 解析',combined:'原卷及答案'}[role]):f.name;
+ const role=roles[i],text=uniqueFileRoles&&role!=='unknown'?({original:'原卷',answer:'答案 / 解析',combined:'原卷及答案'}[role]):f.name;
  const cloud=add(actions,'a');cloud.className='paper-action '+(role==='original'||role==='combined'?'primary-action':'answer-file');inlineIcon(cloud,'download');add(cloud,'span',text);cloud.title=f.name;cloud.setAttribute('aria-label','下载 '+f.name);
  cloud.href='https://leiqiu-papers-1303089696.cos.ap-shanghai.myqcloud.com/papers/'+encodeURIComponent(r.id)+'/'+encodeURIComponent(f.name);
  cloud.download=f.name;
@@ -467,7 +467,7 @@ function show(label,rows){
   fetch(url,{method:'POST',body,keepalive:true,mode:'no-cors'}).catch(()=>{})
  });
  });
- if(!roles.includes('answer')&&!roles.includes('combined')&&uniqueFileRoles)add(actions,'span','暂无答案').className='file-missing';
+ if(!roles.includes('answer')&&!roles.includes('combined')&&!roles.includes('unknown')&&uniqueFileRoles)add(actions,'span','暂无答案').className='file-missing';
  }
  d.showModal();d.scrollTop=0;
 }
@@ -685,7 +685,7 @@ const backup=mirror||[["q17976593929620.797780830523957","2025-2026学年","上�
 ["q17976935915890.061701919511458536","2025-2026学年","上学期","八年级","英语","期末考","杨浦区多校联考25-26学年第一学期八年级期末考-英语1卷",["杨浦区多校联考25-26学年第一学期八年级期末考-英语1卷.docx","杨浦区多校联考25-26学年第一学期八年级期末考-英语1卷答案.docx"]]].map(([id,year,semester,grade,subject,exam,title,names])=>({id,year,semester,grade,subject,exam,title,files:names.map(name=>({name}))}))
 function applyCatalog(records){
  if(!Array.isArray(records)||records.some(r=>!r?.id||!Array.isArray(r.files)||!r.year))throw Error('无效目录');
- const stamp=JSON.stringify(records.map(r=>[r.id,r.publishedAt,r.updatedAt,r.title,r.grade,r.subject,r.year,r.semester,r.exam,r.paperIdentity?.key,r.files.map(f=>[f.name,f.role])]));
+ const stamp=JSON.stringify(records.map(r=>[r.id,r.publishedAt,r.updatedAt,r.title,r.grade,r.subject,r.year,r.semester,r.exam,r.paperIdentity?.key,r.identityStatus,r.files.map(f=>[f.name,f.role])]));
  if(stamp===catalogStamp)return false;catalogStamp=stamp;
  data=records;schoolIndex=new Map();
  for(const row of data){let group=schoolIndex.get(row.year);if(!group){group={rows:[],normal:[],special:[],cells:new Map()};schoolIndex.set(row.year,group)}group.rows.push(row);const ex=exam(row);if((cols[row.semester]||[]).includes(ex)){group.normal.push(row);for(const key of [[row.semester,row.grade,row.subject,ex],[row.semester,'','',ex]]){const k=key.join('|');if(!group.cells.has(k))group.cells.set(k,[]);group.cells.get(k).push(row)}}else group.special.push(row)}
