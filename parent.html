@@ -412,6 +412,7 @@ tfoot,tfoot td,tfoot td:nth-last-child(-n+2){background:#edf1f3}
 #years button:hover:not([aria-pressed=true]),td button:hover,td:nth-last-child(-n+2) button:hover,#examArea .actions a.primary-action:hover,.paper-action.primary-action:hover{background:var(--sage-hover);border-color:var(--sage-border);color:var(--sage-ink)}
 td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:active,td:nth-last-child(-n+2) button:active,#examArea .actions button[aria-expanded=true],#examArea .actions a.last-picked,#examArea .actions a.primary-action.last-picked,#examArea .actions a:active,#examArea .actions a.primary-action:active,#examArea .actions button:active,.paper-action.last-picked,.paper-action.primary-action.last-picked,.paper-action:active,.paper-action.primary-action:active{background:var(--selected);border-color:var(--selected-border);color:var(--selected-ink)}
 #examArea .listening-choices button:not([aria-pressed=true]){background:var(--sage);border-color:var(--sage-border);color:var(--sage-ink)}
+.other-exam-link{font:inherit;font-size:12px;padding:2px 6px;white-space:nowrap;border:0;text-decoration:underline;background:transparent;color:var(--sage-ink);cursor:pointer}
 </style>
 <header><div class="brandbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5Q9 3 15 8V28Q9 23 2 25ZM30 5Q23 3 17 8V28Q23 23 30 25Z"/></svg></span><div><strong>蕾丘试卷</strong><small>上海初中试卷资源</small></div></div><span class="brand-note">免费下，随时练</span></div></header>
 <main><div class="main-switch" role="group" aria-label="试卷分类"><button id="schoolTab" type="button" aria-label="校内试卷" aria-pressed="true"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11H3zM8 20v-6h8v6M9 10h6"/></svg></span><span><span class="tab-title">校内试卷</span><span class="tab-description">六至九年级 · 月考 / 期中 / 期末</span></span><span class="tab-arrow" aria-hidden="true">›</span></button><button id="examTab" type="button" aria-label="中考专区" aria-pressed="false"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12l2 2 4-4M9 17h6"/></svg></span><span><span class="tab-title">中考专区</span><span class="tab-description">历年真题 · 各区一模 / 二模</span></span><span class="tab-arrow" aria-hidden="true">›</span></button></div><div id="schoolArea"><div class="school-controls"><div class="school-head"><div class="school-filter"><span class="school-filter-label">学年</span><nav id="years" aria-label="学年"></nav></div><div class="school-filter"><span class="school-filter-label">学期</span><nav id="terms" aria-label="学期"></nav></div></div><div class="line" id="schoolTools"><p id="count">读取中…</p><button id="refresh">刷新</button></div></div>
@@ -444,14 +445,14 @@ function inlineIcon(parent,kind){
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
  path.setAttribute('d',kind==='file'?'M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 15h6': 'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4');svg.append(path);parent.append(svg);
 }
-function show(label,rows){
+function show(label,rows,showExam=false){
  const d=$('#downloadPanel'),l=$('#downloadLinks');l.textContent='';d.querySelector('h2').textContent=label;d.querySelector('small').textContent=year+' · '+rows.length+' 套 · '+rows.reduce((n,r)=>n+r.files.length,0)+' 个文件';
  for(const r of rows){
  const t=add(l,'div');t.className='school-paper';
  const ico=add(t,'span');ico.className='school-file-icon';inlineIcon(ico,'file');
  const title=add(t,'div');title.className='school-paper-name';const info=schoolTitle(r);
  const name=add(title,'strong',info.name);name.title=r.title;
- add(title,'small',[!label.includes(r.grade)?r.grade:'',!label.includes(r.semester)?r.semester:'',info.detail,r.files.map(f=>f.name.split('.').pop().toUpperCase()).filter((x,i,a)=>a.indexOf(x)===i).join(' / ')].filter(Boolean).join(' · ')).title=r.title;
+ add(title,'small',[!label.includes(r.grade)?r.grade:'',!label.includes(r.semester)?r.semester:'',showExam?(exam(r)==='1月'?'1月考':exam(r)):'',info.detail,r.files.map(f=>f.name.split('.').pop().toUpperCase()).filter((x,i,a)=>a.indexOf(x)===i).join(' / ')].filter(Boolean).join(' · ')).title=r.title;
  const actions=add(t,'div');actions.className='school-paper-actions';
  const roles=r.files.map(schoolFileRole),uniqueFileRoles=roles.every(role=>roles.filter(x=>x===role).length===1);
  r.files.forEach((f,i)=>{
@@ -480,8 +481,11 @@ function draw(){
  if(!terms.includes(term))term=terms[0]
  for(const option of terms)btn($('#terms'),option,()=>{term=option;draw()},term===option)
  for(const t of [term]){
- const a=add($('section'),'article'),head=add(a,'div'),r=normal.filter(x=>x.semester===t)
- a.classList.toggle('off',term!==t);head.className='line';add(head,'h2',year+' · '+t+' · '+r.length+' 套');add(head,'small','点击有数字的格子查看试卷')
+ const a=add($('section'),'article'),head=add(a,'div'),termRows=normal.filter(x=>x.semester===t)
+ const hidden=termRows.filter(x=>['开学考','1月'].includes(exam(x))),r=termRows.filter(x=>!['开学考','1月'].includes(exam(x)))
+ a.classList.toggle('off',term!==t);head.className='line';add(head,'h2',year+' · '+t+' · 可见 '+r.length+' 套')
+ if(hidden.length){const b=btn(head,'其他 '+hidden.length+' 套',()=>show(t+' · 其他考试',hidden,true));b.className='other-exam-link';b.setAttribute('aria-label','查看当前学年学期另外 '+hidden.length+' 套开学考或1月考试卷')}
+ else add(head,'small','点击有数字的格子查看试卷')
  const columns=[...new Set([...cols[t],...r.map(exam)])]
  const wrap=add(a,'div');wrap.style.overflowX='auto'
  const table=add(wrap,'table');table.style.setProperty('--exam-cols',columns.length)
