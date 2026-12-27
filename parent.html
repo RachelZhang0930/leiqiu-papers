@@ -485,16 +485,13 @@ function draw(){
  const columns=[...new Set([...cols[t],...r.map(exam)])]
  const wrap=add(a,'div');wrap.style.overflowX='auto'
  const table=add(wrap,'table');table.style.setProperty('--exam-cols',columns.length)
- const cg=add(table,'colgroup');add(cg,'col').className='grade-col';add(cg,'col').className='subject-col';for(const _ of columns)add(cg,'col');add(cg,'col');const tr=add(add(table,'thead'),'tr')
- for(const h of ['年级','学科',...columns,'合计'])add(tr,'th',/^\d+月$/.test(h)&&!cols[t].includes(h)?h+'考':h)
- function cells(row,items,label,grade='',subject=''){for(const c of columns){let cell=add(row,'td'),group=grade?cellIndex.get([t,grade,subject,c].join('|'))||[]:cellIndex.get([t,'','',c].join('|'))||[];if(group.length){let name=label+' · '+t+c;btn(cell,group.length,()=>show(name,group)).setAttribute('aria-label',name+' '+group.length+'套')}else cell.textContent='—'}
- const all=grade?items.filter(x=>x.subject===subject):items,td=add(row,'td')
- if(all.length)btn(td,all.length,()=>show(label+' · '+t+'合计',all)).setAttribute('aria-label',label+' 合计 '+all.length+'套');else td.textContent='0'}
+ const cg=add(table,'colgroup');add(cg,'col').className='grade-col';add(cg,'col').className='subject-col';for(const _ of columns)add(cg,'col');const tr=add(add(table,'thead'),'tr')
+ for(const h of ['年级','学科',...columns])add(tr,'th',/^\d+月$/.test(h)&&!cols[t].includes(h)?h+'考':h)
+ function cells(row,items,label,grade='',subject=''){for(const c of columns){let cell=add(row,'td'),group=grade?cellIndex.get([t,grade,subject,c].join('|'))||[]:cellIndex.get([t,'','',c].join('|'))||[];if(group.length){let name=label+' · '+t+c;btn(cell,group.length,()=>show(name,group)).setAttribute('aria-label',name+' '+group.length+'套')}else cell.textContent='—'}}
  const standardGrades=['六年级','七年级','八年级','九年级']
  for(const grade of [...new Set([...standardGrades,...r.map(x=>x.grade)])]){
  const group=r.filter(x=>x.grade===grade),body=add(table,'tbody'),subjects=[...new Set([...(standardGrades.includes(grade)?['语文','数学','英语']:[]),...(['八年级','九年级'].includes(grade)?['物理','化学']:[]),...group.map(x=>x.subject)])]
  subjects.forEach((s,i)=>{let line=add(body,'tr');if(!i)add(line,'th',grade).rowSpan=subjects.length;add(line,'th',s);cells(line,group,grade+' · '+s,grade,s)})}
- const foot=add(add(table,'tfoot'),'tr');add(foot,'th','列小计').colSpan=2;cells(foot,r,'全部年级')
  }
  const box=$('aside');box.hidden=!special.length
  if(special.length){add(box,'h2','专项试卷');for(const type of new Set(special.map(exam))){const g=special.filter(x=>exam(x)===type);btn(box,type+' · '+g.length+' 套',()=>show(type,g))}}
