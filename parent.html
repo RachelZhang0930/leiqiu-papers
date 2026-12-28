@@ -445,6 +445,53 @@ td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:activ
  #schoolArea #schoolTools{gap:3px;font-size:10px}
  #schoolArea #refresh{font-size:10px;padding:5px}
 }
+
+/* Listening: one player, spacious target selection, clear playback states. */
+#examArea .listening-panel{padding:14px;min-width:0;display:grid;gap:10px;overflow:hidden}
+#examArea .paper.listening-open{grid-column:1/-1}
+#examArea .listening-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#284b38;font-weight:700;font-size:15px}
+#examArea .listening-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#examArea .listening-choices button{min-width:0;min-height:48px;padding:10px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:4px;font-size:14px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+#examArea .listening-choices button:first-child{grid-column:1/-1}
+#examArea .listening-choices button small{font-size:12px;line-height:1.25;color:inherit;opacity:.85}
+#examArea .listening-choices button[aria-pressed=true]{outline:2px solid #6e976e;outline-offset:-2px;background:#e4efdf;color:#244c35}
+#examArea .listening-note{font-size:13px;line-height:1.5;margin:0;min-height:20px;overflow-wrap:anywhere}
+#examArea .listening-transport{display:flex;align-items:center;gap:10px;min-width:0}
+#examArea .listening-play{min-height:44px;min-width:108px;border-radius:8px;background:#37634b;color:white;font-size:14px;padding:9px 12px}
+#examArea .listening-position{font-size:12px;white-space:nowrap;color:#466456;font-variant-numeric:tabular-nums}
+#examArea .listening-panel audio{display:block;width:100%;max-width:100%;height:auto;min-height:48px;margin:0}
+@media(max-width:760px){
+ #examArea .paper.listening-open{grid-template-columns:minmax(0,1fr)}
+ #examArea .listening-panel{padding:10px;gap:9px}
+ #examArea .listening-choices{grid-template-columns:1fr}
+ #examArea .listening-choices button{min-height:52px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:11px 10px}
+ #examArea .listening-choices button small{flex:none;font-size:11px}
+ #examArea .listening-heading{font-size:14px}
+}
+
+/* Mobile-only listening presentation; surrounding filters and links unchanged. */
+@media(max-width:760px){
+#examArea .listening-panel{padding:9px;gap:6px;background:#f3f7f2;border-color:#cfdccf;border-radius:10px}
+#examArea .listening-heading{font-size:13px;line-height:1.3;min-height:0}
+#examArea .listening-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#examArea .listening-choices button{min-height:44px;padding:6px 8px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:3px;font-size:13px;line-height:1.3;border:1px solid var(--sage-border);border-radius:7px;text-align:left;overflow-wrap:normal;white-space:nowrap}
+#examArea .listening-choices button:first-child{grid-column:1/-1}
+#examArea .listening-choices button small{font-size:11px;opacity:1;color:inherit;font-weight:550}
+#examArea .listening-choices button[aria-pressed=true],#examArea .listening-choices.has-picked button[aria-pressed=true]{outline:0;background:var(--selected);border-color:var(--selected-border);color:var(--selected-ink)}
+#examArea .listening-note{min-height:0;margin:0;font-size:12px;line-height:1.35;color:#445b4e}
+#examArea .listening-transport{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#examArea .listening-play{min-height:44px;min-width:76px;padding:6px 12px;font-size:14px;background:#315b43;color:#fff;border-radius:8px;flex:none}
+#examArea .listening-position{font-size:13px;font-weight:650;color:#315b43;margin-left:auto}
+#examArea .listening-panel .listening-position::before{content:'整卷 ';font-size:11px;font-weight:500;color:#53675b}
+#examArea .listening-panel:has(.listening-choices button:not(:first-child)[aria-pressed=true]) .listening-position::before{content:'本段 '}
+#examArea .listening-panel audio{height:40px;min-height:40px;margin:0;width:100%;display:block}
+}
+
+@media (max-width:460px){
+#examArea .listening-choices button:not(:first-child){flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;white-space:normal;overflow-wrap:anywhere;padding:5px 6px;font-size:12px;min-height:44px;height:auto}
+#examArea .listening-choices button:not(:first-child) span{max-width:100%;line-height:1.2}
+#examArea .listening-choices button:not(:first-child) small{white-space:nowrap;line-height:1.15}
+}
 </style>
 <header><div class="brandbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5Q9 3 15 8V28Q9 23 2 25ZM30 5Q23 3 17 8V28Q23 23 30 25Z"/></svg></span><div><strong>蕾丘试卷</strong><small>上海初中试卷资源</small></div></div><span class="brand-note">免费下，随时练</span></div></header>
 <main><div class="main-switch" role="group" aria-label="试卷分类"><button id="schoolTab" type="button" aria-label="校内试卷" aria-pressed="true"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11H3zM8 20v-6h8v6M9 10h6"/></svg></span><span><span class="tab-title">校内试卷</span><span class="tab-description">六至九年级 · 月考 / 期中 / 期末</span></span><span class="tab-arrow" aria-hidden="true">›</span></button><button id="examTab" type="button" aria-label="中考专区" aria-pressed="false"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12l2 2 4-4M9 17h6"/></svg></span><span><span class="tab-title">中考专区</span><span class="tab-description">历年真题 · 各区一模 / 二模</span></span><span class="tab-arrow" aria-hidden="true">›</span></button></div><div id="schoolArea"><div class="school-controls"><div class="school-head"><div class="school-filter"><span class="school-filter-label">学年</span><nav id="years" aria-label="学年"></nav></div><div class="school-filter"><span class="school-filter-label">学期</span><nav id="terms" aria-label="学期"></nav></div></div><div class="line" id="schoolTools"><p id="count">读取中…</p><button id="refresh">刷新</button></div></div>
@@ -769,19 +816,182 @@ function openListening(row,p,toggle,audio){
  if(previewData){alert('这是布局预览，正式上线后可播放。');return}
  const old=p.querySelector('.listening-panel');if(old){old.cleanup();return}
  document.querySelectorAll('#examArea .listening-panel').forEach(x=>x.cleanup());
- const panel=el('div',undefined,p);panel.className='listening-panel';toggle.textContent='收起听力';toggle.setAttribute('aria-expanded','true');
- const choices=el('div',undefined,panel);choices.className='listening-choices';const note=el('p','正在查找分题型标记…',panel);note.className='listening-note';note.setAttribute('aria-live','polite');
- const player=el('audio',undefined,panel);player.controls=true;player.preload='metadata';player.src=downloadLink(row,audio);
- let part=null,pending=null,timer=null;const clear=()=>{clearTimeout(timer);timer=null};
- function guard(){clear();if(!part||player.paused||!panel.isConnected||player.seeking)return;if(player.currentTime>=part.end-0.05){player.pause();try{player.currentTime=Math.min(part.end,player.duration||part.end)}catch{}return}timer=setTimeout(guard,Math.min(250,Math.max(20,(part.end-player.currentTime)*1000/(player.playbackRate||1))))}
- function seek(t){pending=t;try{player.currentTime=t;if(player.readyState>0)pending=null}catch{}}
- function select(seg,btn){clear();player.pause();part=seg;choices.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));seek(seg?seg.start:0);player.play().catch(()=>{})}
- function option(label,seg){const btn=el('button',label,choices);btn.type='button';btn.setAttribute('aria-pressed',String(!seg));btn.onclick=()=>select(seg,btn);return btn}
+ const panel=el('div',undefined,p);panel.className='listening-panel';p.classList.add('listening-open');toggle.textContent='收起听力';toggle.setAttribute('aria-expanded','true');
+ const heading=el('div','分题型听力',panel);heading.className='listening-heading';
+ const choices=el('div',undefined,panel);choices.className='listening-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','听力题型');
+ const note=el('p','正在查找分题型标记…',panel);note.className='listening-note';note.setAttribute('aria-live','polite');
+ const transport=el('div',undefined,panel);transport.className='listening-transport';
+ const play=el('button','播放',transport);play.type='button';play.className='listening-play';play.setAttribute('aria-label','播放或暂停当前听力');
+ const position=el('span','0:00 / --:--',transport);position.className='listening-position';
+ let player=el('audio',undefined,panel);
+ let part=null,pending=null,seekAttempt=null,settledTime=null,timer=null,seekTimer=null,generation=0,segmentEnded=false,disposed=false,requesting=false,loadingRequested=false,hasPlayed=false,hadSeek=false,seekExpired=false;
+ const clear=()=>{clearTimeout(timer);timer=null};
+ const clearSeek=()=>{clearTimeout(seekTimer);seekTimer=null};
+ const retryNote='定位超时，请点击播放重新定位，或选择整卷重新加载。';
+ // A missing seeked may leave currentTime optimistic indefinitely. Do not
+ // accept that evidence or silently play on timeout; require a fresh gesture.
+ function armSeek(){
+  if(seekTimer!==null||seekExpired||disposed)return;
+  const media=player;
+  const handle=setTimeout(()=>{
+   if(disposed||media!==player||seekTimer!==handle)return;
+   seekTimer=null;seekExpired=true;generation++;requesting=false;clear();player.pause();show(retryNote);update();
+  },5000);
+  seekTimer=handle;
+ }
+ function configure(media){
+  media.controls=true;media.preload='metadata';media.setAttribute('playsinline','');media.setAttribute('webkit-playsinline','');
+  bindPlayer(media);media.src=downloadLink(row,audio);
+ }
+ // A replacement element, rather than load() on the same one, gives late
+ // seeked/play events from the abandoned source no authority over the retry.
+ function resetMedia(target){
+  generation++;requesting=false;clear();clearSeek();
+  const old=player,fresh=document.createElement('audio');
+  player=fresh;pending=target;seekAttempt=null;settledTime=null;loadingRequested=false;hasPlayed=false;hadSeek=false;seekExpired=false;
+  old.pause();old.removeAttribute('src');try{old.load()}catch{}old.replaceWith(fresh);
+  configure(fresh);update();
+ }
+ const fmt=t=>Math.floor(Math.max(0,t)/60)+':'+String(Math.floor(Math.max(0,t)%60)).padStart(2,'0');
+ const show=t=>{if(!disposed&&note.textContent!==t)note.textContent=t};
+ function update(){const t=Number(player.currentTime)||0,d=part?part.end-part.start:player.duration,elapsed=part?Math.max(0,Math.min(d,t-part.start)):t;position.textContent=fmt(elapsed)+' / '+(Number.isFinite(d)?fmt(d):'--:--');play.textContent=player.paused?(segmentEnded?'重播本段':'播放'):'暂停';}
+ function targetValid(t){return Number.isFinite(t)&&t>=0&&(!Number.isFinite(player.duration)||t<=player.duration+.25)}
+ function seekableAt(t){
+  if(!targetValid(t))return false;
+  try{const ranges=player.seekable;for(let i=0;i<ranges.length;i++){if(t>=ranges.start(i)&&t<ranges.end(i))return true}}catch{}
+  return false;
+ }
+ // A pending seek is not just an optimistic currentTime. Only a real seeked
+ // event may clear an issued attempt; readiness, seekable range and actual
+ // position must also agree. No media event ever invokes play().
+ function confirmed(t){
+  return player.readyState>=1&&!player.seeking&&seekableAt(t)&&seekableAt(player.currentTime)&&Number.isFinite(player.currentTime)&&Math.abs(player.currentTime-t)<=.16;
+ }
+ function naturalZero(t){return !hasPlayed&&!hadSeek&&t===0&&seekAttempt===null&&!player.seeking&&player.currentTime===0}
+ function prepare(t){
+  pending=t;
+  // Fresh whole/A playback from natural zero needs no seek.
+  if(naturalZero(t)){pending=null;clearSeek();return true}
+  if(player.seeking||seekAttempt!==null){armSeek();show('正在定位该段，请稍候，再点击播放。');return false}
+  if(player.readyState<1){show('正在加载音频，定位后请点击播放。若一直未就绪，可先播放整卷再选题型。');if(!loadingRequested){loadingRequested=true;try{player.load()}catch{loadingRequested=false}}return false}
+  if(!targetValid(t)){show('当前音频无法定位该段，请播放整卷。');return false}
+  if(!seekableAt(t)){show('正在等待可定位音频，准备好后请再点击播放；也可先播放整卷。');return false}
+  if(confirmed(t)&&settledTime!==null&&Math.abs(settledTime-t)<=.16){pending=null;clearSeek();return true} // previously observed real position; no seek
+  const previousTime=player.currentTime,previousSeek=hadSeek,previousSettled=settledTime;
+  seekAttempt=t;settledTime=null;hadSeek=true;armSeek();
+  function ignored(){
+   seekAttempt=null;clearSeek();
+   if(!player.seeking&&player.currentTime===previousTime){hadSeek=previousSeek;settledTime=previousSettled}
+  }
+  try{player.currentTime=t}catch{ignored();show('定位尚未完成，请点击播放重试。');return false}
+  if(pending===null&&seekAttempt===null&&confirmed(t))return true; // synchronous real seeked, if supported
+  // If the assignment was ignored altogether, a later user/progress event can
+  // retry. An optimistic matching currentTime still waits for seeked.
+  if(!player.seeking&&Math.abs(player.currentTime-t)>.16)ignored();
+  show('正在定位该段，请稍候，再点击播放。');
+  return false;
+ }
+ function playNow(){
+  const stamp=generation;requesting=true;
+  try{const result=player.play();Promise.resolve(result).then(()=>{if(stamp===generation&&!disposed){requesting=false;guard();if(!player.paused&&pending===null)show(part?'正在播放 '+part.label:'正在播放整卷')}},()=>{if(stamp===generation&&!disposed){requesting=false;show('未能开始播放，请点击播放重试。');update()}})}
+  catch{requesting=false;show('未能开始播放，请点击播放重试。');update()}
+ }
+ // This play() stays inside the actual touch/click handler, never await fetch,
+ // metadata or a Promise before invoking it. Cold nonzero seeks use a clear
+ // second tap after preparation, rather than audibly starting at zero.
+ function startCurrent(){
+  if(disposed)return;
+  if(seekExpired){resetMedia(pending!==null?pending:part?part.start:0)}
+  if(part&&Number.isFinite(player.duration)&&part.end>player.duration+.5){show('音频长度与题型标记不一致，请选择整卷播放。');return}
+  if(segmentEnded){segmentEnded=false;pending=part?part.start:0}
+  if(part&&(pending!==null||player.currentTime<part.start-.16||player.currentTime>=part.end-.05)){
+   if(!prepare(pending!==null?pending:part.start)){update();return}
+  }else if(pending!==null&&!prepare(pending)){update();return}
+  if(player.seeking||seekAttempt!==null){show('正在定位该段，请稍候，再点击播放。');update();return}
+  // Pause/resume inside a selected part also needs a real usable position.
+  // Whole playback is allowed to buffer naturally.
+  if(part&&!naturalZero(player.currentTime)&&!seekableAt(player.currentTime)){show('正在等待可定位音频，准备好后请再点击播放。');update();return}
+  playNow();update();
+ }
+ function select(seg,btn){
+  const replace=seekExpired||!seg&&(seekAttempt!==null||player.seeking||player.error||!naturalZero(0)&&!seekableAt(0));
+  generation++;requesting=false;clear();player.pause();part=seg;segmentEnded=false;pending=seg?seg.start:0;
+  // Whole playback must always be able to leave an abandoned seek, even
+  // before timeout; its replacement begins naturally at zero on this click.
+  if(replace)resetMedia(pending);
+  choices.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+  choices.classList.add('has-picked');show(seg?'已选择 '+seg.label:'整卷播放');startCurrent();
+ }
+ function option(label,seg){const btn=el('button',undefined,choices);btn.type='button';btn.setAttribute('aria-pressed',String(!seg));el('span',label,btn);if(seg)el('small',fmt(seg.end-seg.start),btn);else el('small','完整音频',btn);btn.onclick=e=>{if(e.isTrusted)select(seg,btn)};return btn}
+ function guard(){
+  clear();update();if(disposed||player.paused)return;
+  if(seekExpired){player.pause();show(retryNote);update();return;}
+  // A native control can attempt play while a custom selection is still
+  // pending. Pause it immediately; never permit playback at a guessed time.
+  if(pending!==null||seekAttempt!==null||part&&player.seeking){
+   player.pause();show('定位后请点击播放，避免从错误位置开始。');update();return;
+  }
+  if(!player.seeking){if(seekableAt(player.currentTime))settledTime=player.currentTime;show(part?'正在播放 '+part.label:'正在播放整卷')}
+  if(!part||player.seeking)return;
+  if(player.currentTime<part.start-.16){player.pause();prepare(part.start);show('已返回本题型起点，请点击播放。');update();return}
+  if(player.currentTime>=part.end-.04){player.pause();segmentEnded=true;show('本题型已结束，可重播或选择下一题型。');update();return}
+  timer=setTimeout(guard,Math.min(200,Math.max(20,(part.end-player.currentTime)*1000/(player.playbackRate||1))));
+ }
+ play.onclick=e=>{if(!e.isTrusted)return;if(seekExpired){startCurrent();return}if(!player.paused||requesting){generation++;requesting=false;player.pause();clear();update();show('已暂停，可继续播放。')}else startCurrent()};
  option('整卷播放',null);
- player.addEventListener('loadedmetadata',()=>{if(pending!==null)seek(pending)});player.addEventListener('play',()=>{if(part&&player.readyState&&pending===null&&(player.currentTime<part.start-.2||player.currentTime>=part.end-.05))seek(part.start);guard()});player.addEventListener('seeked',()=>{if(part&&player.currentTime<part.start-.2)seek(part.start);guard()});for(const ev of ['timeupdate','playing','ratechange'])player.addEventListener(ev,guard);player.addEventListener('pause',clear);player.addEventListener('ended',clear);
- const abort=new AbortController();panel.cleanup=()=>{abort.abort();clear();player.pause();player.removeAttribute('src');player.load();panel.remove();toggle.textContent='听力播放';toggle.setAttribute('aria-expanded','false')};
- const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
- fetch(downloadLink(row,{role:'sections'}),{signal:abort.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('sections');return r.json()}).then(data=>{if(!panel.isConnected)return;const sections=Array.isArray(data.sections)?data.sections:[];if(!sections.length){note.textContent='暂无分题型标记，仍可整卷播放。';return}for(const seg of sections){if(typeof seg.label!=='string'||!Number.isFinite(seg.start)||!Number.isFinite(seg.end)||seg.start<0||seg.end<=seg.start)continue;option(seg.label+' · '+fmt(seg.start)+'–'+fmt(seg.end),seg)}note.textContent='选择题型，从该段开头播放，结束自动暂停。'}).catch(()=>{if(panel.isConnected)note.textContent='分题型暂不可用，仍可整卷播放。'});
+ function mediaReady(){
+  if(disposed||seekExpired)return;
+  if(part&&Number.isFinite(player.duration)&&part.end>player.duration+.5){player.pause();show('音频长度与题型标记不一致，请选择整卷播放。');update();return}
+  if(pending!==null&&seekAttempt===null&&!player.seeking){if(prepare(pending)&&!requesting&&player.paused)show('已定位，点击播放。')}
+  update();
+ }
+ function bindPlayer(media){
+  const on=(ev,fn)=>media.addEventListener(ev,e=>{if(!disposed&&media===player)fn(e)});
+  on('loadedmetadata',()=>{loadingRequested=false;mediaReady()});
+  for(const ev of ['loadeddata','canplay','progress'])on(ev,mediaReady);
+  on('seeking',()=>{
+   if(seekExpired)return;hadSeek=true;settledTime=null;if(disposed||!part||segmentEnded)return;
+   if(pending===null){
+    const t=player.currentTime;
+    pending=Number.isFinite(t)&&t>=part.start-.16&&t<part.end-.05?t:part.start;
+    seekAttempt=t;
+   }
+   armSeek();if(!player.paused)player.pause();
+   show('正在定位该段，请稍候，再点击播放。');update();
+  });
+  on('seeked',()=>{
+   if(disposed||seekExpired||player.seeking)return;
+   clearSeek();const attempted=seekAttempt;seekAttempt=null;
+   if(pending!==null){
+    if(!player.paused)player.pause();
+    if(confirmed(pending)){settledTime=player.currentTime;pending=null;if(player.paused&&!requesting)show('已定位，点击播放。')}
+    else if(attempted!==null&&attempted!==pending){prepare(pending)}
+    else show('定位尚未完成，请点击播放重试。');
+   }else if(part&&!segmentEnded&&(player.currentTime<part.start-.16||player.currentTime>=part.end-.05)){player.pause();prepare(part.start);show('超出所选题型，已返回起点。')}
+   else if(seekableAt(player.currentTime))settledTime=player.currentTime;
+   guard();
+  });
+  on('play',()=>{
+   if(seekExpired){player.pause();show(retryNote);update();return}
+   hasPlayed=true;if(part&&segmentEnded){player.pause();segmentEnded=false;prepare(part.start);show('定位后请点击播放，重播本段。')}
+   guard();
+  });
+  for(const ev of ['timeupdate','playing','ratechange','durationchange'])on(ev,guard);
+  on('pause',()=>{clear();update()});
+  on('ended',()=>{if(seekExpired)return;clear();segmentEnded=Boolean(part);update();show(part?'本题型已结束，可重播。':'整卷播放结束。')});
+  on('error',()=>{clear();clearSeek();requesting=false;loadingRequested=false;if(pending!==null||seekAttempt!==null||player.seeking){seekExpired=true;generation++;player.pause();show('定位失败，请点击播放重新定位，或选择整卷重新加载。')}else show('音频暂时无法加载。请选择整卷或关闭后重试。');update()});
+ }
+ configure(player);
+ const abort=new AbortController();panel.cleanup=()=>{disposed=true;generation++;abort.abort();clear();clearSeek();player.pause();player.removeAttribute('src');player.load();panel.remove();p.classList.remove('listening-open');toggle.textContent='听力播放';toggle.setAttribute('aria-expanded','false')};
+ fetch(downloadLink(row,{role:'sections'}),{signal:abort.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('sections');return r.json()}).then(data=>{
+  if(disposed)return;
+  const sections=Array.isArray(data.sections)?data.sections:[];
+  const valid=sections.filter(seg=>typeof seg.label==='string'&&Number.isFinite(seg.start)&&Number.isFinite(seg.end)&&seg.start>=0&&seg.end>seg.start);
+  if(!valid.length){show('暂无分题型标记，仍可整卷播放。');return}
+  for(const seg of valid)option(seg.label,seg);
+  if(generation===0)show('选择题型，定位后播放，结束自动暂停；也可以播放整卷。');
+ }).catch(()=>{if(!disposed&&generation===0)show('分题型暂不可用，仍可整卷播放。')});
+ update();
 }
 function makePaper(row,parent){const p=el('div',undefined,parent);p.className='paper';const name=el('div',undefined,p);el('strong',row.type==='真题'?row.subject:(row.district==='上海市'?'上海市中考':row.district),name);if(row.type!=='真题'||row.district!=='上海市')el('small',row.title,name);const a=el('div',undefined,p);a.className='actions';for(const role of ['original','answer','combined','transcript']){const f=row.attachments.find(x=>x.role===role);if(f){const item=link(row,f,roles[role],a);if(role==='original'||role==='combined')item.classList.add('primary-action');if(role==='answer')item.classList.add('answer-action');if(role==='transcript')item.classList.add('transcript-action')}}
  const audio=row.attachments.find(x=>x.role==='audio');if(audio){const b=el('button','听力播放',a);b.type='button';b.className='secondary';b.setAttribute('aria-expanded','false');b.onclick=()=>openListening(row,p,b,audio);link(row,audio,'下载听力',a,true).className='secondary'}
@@ -791,9 +1001,9 @@ function draw(){renderTabs();const rows=(examByType.get(type)||[]).filter(r=>sel
    function populate(){if(built||!d.open)return;built=true;
     if(type==='真题'){const papers=el('div',undefined,ss);papers.className='papers truth-papers';const order=['语文','数学','英语','物理','化学','道法','历史','跨学科','科学','地理','生物'];const rank=s=>order.includes(s)?order.indexOf(s):order.length;for(const row of rs.slice().sort((a,b)=>rank(a.subject)-rank(b.subject)||a.subject.localeCompare(b.subject,'zh')||a.district.localeCompare(b.district,'zh')))makePaper(row,papers);return}
     const subjects=new Map();for(const r of rs){if(!subjects.has(r.subject))subjects.set(r.subject,[]);subjects.get(r.subject).push(r)}
-    for(const s of [...subjects.keys()].sort((a,b)=>a.localeCompare(b,'zh'))){const group=subjects.get(s).sort((a,b)=>a.district.localeCompare(b.district,'zh')),subj=el('details',undefined,ss);subj.className='subject';subj.open=Boolean($('#district').value||$('#subject').value);const head=el('summary',undefined,subj);el('h3',s,head);el('span',group.length+' 套',head).className='count';const papers=el('div',undefined,subj);papers.className='papers';let rendered=false;function reveal(){if(!rendered&&subj.open){rendered=true;for(const row of group)makePaper(row,papers)}}subj.addEventListener('toggle',reveal);reveal();}
+    for(const s of [...subjects.keys()].sort((a,b)=>a.localeCompare(b,'zh'))){const group=subjects.get(s).sort((a,b)=>a.district.localeCompare(b.district,'zh')),subj=el('details',undefined,ss);subj.className='subject';subj.open=Boolean($('#district').value||$('#subject').value);const head=el('summary',undefined,subj);el('h3',s,head);el('span',group.length+' 套',head).className='count';const papers=el('div',undefined,subj);papers.className='papers';let rendered=false;function reveal(){if(!subj.open){subj.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());return}if(!rendered){rendered=true;for(const row of group)makePaper(row,papers)}}subj.addEventListener('toggle',reveal);reveal();}
    }
-   d.addEventListener('toggle',populate);populate();
+   d.addEventListener('toggle',()=>{if(!d.open)d.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());else populate()});populate();
  }}
 for(const id of selects)$('#'+id).onchange=draw;$('#reset').onclick=()=>{filters(true);draw()};
 let examCatalogPromise=null;
