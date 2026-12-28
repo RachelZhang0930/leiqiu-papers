@@ -412,6 +412,39 @@ tfoot,tfoot td,tfoot td:nth-last-child(-n+2){background:#edf1f3}
 #years button:hover:not([aria-pressed=true]),td button:hover,td:nth-last-child(-n+2) button:hover,#examArea .actions a.primary-action:hover,.paper-action.primary-action:hover{background:var(--sage-hover);border-color:var(--sage-border);color:var(--sage-ink)}
 td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:active,td:nth-last-child(-n+2) button:active,#examArea .actions button[aria-expanded=true],#examArea .actions a.last-picked,#examArea .actions a.primary-action.last-picked,#examArea .actions a:active,#examArea .actions a.primary-action:active,#examArea .actions button:active,.paper-action.last-picked,.paper-action.primary-action.last-picked,.paper-action:active,.paper-action.primary-action:active{background:var(--selected);border-color:var(--selected-border);color:var(--selected-ink)}
 #examArea .listening-choices button:not([aria-pressed=true]){background:var(--sage);border-color:var(--sage-border);color:var(--sage-ink)}
+
+/* 校内筛选：学年、学期分层，学期数量等同下方可见矩阵。 */
+#schoolArea .school-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 14px;align-items:center}
+#schoolArea .school-head{display:contents}
+#schoolArea .school-head .school-filter{display:flex;align-items:center;gap:10px;min-width:0;margin:0}
+#schoolArea .school-head .school-filter:first-child{grid-column:1/-1;grid-row:1;align-items:flex-start}
+#schoolArea .school-head .school-filter:nth-child(2){grid-column:1;grid-row:2}
+#schoolArea .school-filter-label{display:block;flex:none;width:32px;font-size:13px;font-weight:700;line-height:1.4;color:var(--sage-ink)}
+#schoolArea .school-head .school-filter:first-child .school-filter-label{padding-top:10px}
+#schoolArea #years,#schoolArea #terms{display:flex;flex:1 1 auto;width:auto;min-width:0;gap:6px;flex-wrap:wrap;background:transparent;border:0;padding:0;margin:0}
+#schoolArea #years button,#schoolArea #terms button{display:flex;align-items:baseline;justify-content:center;gap:5px;flex:0 1 auto;min-width:0;min-height:39px;padding:8px 13px;border-radius:8px;font-size:13px;line-height:1.35;white-space:nowrap}
+#schoolArea #years button .year-count,#schoolArea #terms button .term-count{font-size:12px;font-weight:550;margin:0;color:inherit;white-space:nowrap}
+#schoolArea #years button[aria-pressed=true],#schoolArea #terms button[aria-pressed=true]{background:var(--selected);color:var(--selected-ink);border-color:var(--selected-border);box-shadow:none}
+#schoolArea #years button[aria-pressed=true] .year-count,#schoolArea #terms button[aria-pressed=true] .term-count{color:var(--selected-ink)}
+#schoolArea #schoolTools{grid-column:2;grid-row:2;margin:0;justify-self:end}
+@media(max-width:560px){
+ #schoolArea .school-controls{gap:8px 7px;padding:9px}
+ #schoolArea .school-head .school-filter{gap:5px}
+ #schoolArea .school-filter-label{width:26px;font-size:11px}
+ #schoolArea .school-head .school-filter:first-child .school-filter-label{padding-top:8px}
+ #schoolArea #years,#schoolArea #terms{gap:4px}
+ #schoolArea #years button,#schoolArea #terms button{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 5px;min-height:41px;font-size:12px}
+ #schoolArea #years button .year-count,#schoolArea #terms button .term-count{font-size:10px;line-height:1.3}
+ #schoolArea #schoolTools{gap:4px;font-size:11px}
+}
+@media(max-width:350px){
+ #schoolArea .school-controls{column-gap:5px}
+ #schoolArea .school-head .school-filter{gap:4px}
+ #schoolArea .school-filter-label{width:24px}
+ #schoolArea #years button,#schoolArea #terms button{padding-inline:3px;min-width:0}
+ #schoolArea #schoolTools{gap:3px;font-size:10px}
+ #schoolArea #refresh{font-size:10px;padding:5px}
+}
 </style>
 <header><div class="brandbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5Q9 3 15 8V28Q9 23 2 25ZM30 5Q23 3 17 8V28Q23 23 30 25Z"/></svg></span><div><strong>蕾丘试卷</strong><small>上海初中试卷资源</small></div></div><span class="brand-note">免费下，随时练</span></div></header>
 <main><div class="main-switch" role="group" aria-label="试卷分类"><button id="schoolTab" type="button" aria-label="校内试卷" aria-pressed="true"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11H3zM8 20v-6h8v6M9 10h6"/></svg></span><span><span class="tab-title">校内试卷</span><span class="tab-description">六至九年级 · 月考 / 期中 / 期末</span></span><span class="tab-arrow" aria-hidden="true">›</span></button><button id="examTab" type="button" aria-label="中考专区" aria-pressed="false"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12l2 2 4-4M9 17h6"/></svg></span><span><span class="tab-title">中考专区</span><span class="tab-description">历年真题 · 各区一模 / 二模</span></span><span class="tab-arrow" aria-hidden="true">›</span></button></div><div id="schoolArea"><div class="school-controls"><div class="school-head"><div class="school-filter"><span class="school-filter-label">学年</span><nav id="years" aria-label="学年"></nav></div><div class="school-filter"><span class="school-filter-label">学期</span><nav id="terms" aria-label="学期"></nav></div></div><div class="line" id="schoolTools"><p id="count">读取中…</p><button id="refresh">刷新</button></div></div>
@@ -471,17 +504,28 @@ function show(label,rows){
  }
  d.showModal();d.scrollTop=0;
 }
+// Keep the year totals (all year rows) separate from the visible
+// semester totals. The same helper drives the actual matrix below.
+function visibleSemesterRows(entry,t){return entry.normal.filter(x=>x.semester===t&&!['开学考','1月'].includes(exam(x)))}
+function selectSchoolFilter(group,value){
+ if(group==='years')year=value;else term=value;
+ const nav=$('#'+group);nav.classList.add('has-picked');draw();
+ nav.querySelector('button[aria-pressed="true"]')?.focus({preventScroll:true});
+}
 function draw(){
  for(const s of ['#years','#terms','section','aside'])$(s).textContent='' 
  $('#count').textContent='全库共 '+data.length+' 套'
- for(const y of years){const title=y.replace('-','–'),count=(schoolIndex.get(y)?.rows.length||0)+' 套',b=btn($('#years'),' ',()=>{year=y;draw()},year===y);b.textContent='';b.setAttribute('aria-label',title+' · '+count);add(b,'span',title).className='year-name';add(b,'span',' · '+count).className='year-count';}
+ for(const y of years){const title=y.replace('-','–'),count=(schoolIndex.get(y)?.rows.length||0)+' 套',b=btn($('#years'),' ',()=>selectSchoolFilter('years',y),year===y);b.textContent='';b.type='button';b.setAttribute('aria-label',title+' · '+count);add(b,'span',title).className='year-name';add(b,'span',count).className='year-count';}
  const entry=schoolIndex.get(year)||{rows:[],normal:[],special:[],cells:new Map()};const {rows,normal,special,cells:cellIndex}=entry
  const terms=Object.keys(cols)
  if(!terms.includes(term))term=terms[0]
- for(const option of terms)btn($('#terms'),option,()=>{term=option;draw()},term===option)
+ for(const option of terms){
+  const count='可见 '+visibleSemesterRows(entry,option).length+' 套',b=btn($('#terms'),'',()=>selectSchoolFilter('terms',option),term===option);
+  b.type='button';b.setAttribute('aria-label',option+' · '+count);add(b,'span',option).className='term-name';add(b,'span',count).className='term-count';
+ }
  for(const t of [term]){
- const a=add($('section'),'article'),head=add(a,'div'),termRows=normal.filter(x=>x.semester===t)
- const r=termRows.filter(x=>!['开学考','1月'].includes(exam(x)))
+ const a=add($('section'),'article'),head=add(a,'div')
+ const r=visibleSemesterRows(entry,t)
  a.classList.toggle('off',term!==t);head.className='line';add(head,'h2',year+' · '+t+' · 可见 '+r.length+' 套')
  add(head,'small','点击有数字的格子查看试卷')
  const columns=[...new Set([...cols[t],...r.map(exam)])]
