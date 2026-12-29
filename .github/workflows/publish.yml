@@ -72,15 +72,31 @@ jobs:
           await writeFile('site/index.html',html)
           await writeFile('site/catalog.json',JSON.stringify(rows))
           // Mirror only the public catalog metadata, never exam attachments or private storage keys.
-          try {
-            const response=await fetch(origin+'/api/exam-library',{signal:AbortSignal.timeout(35000)})
-            if(!response.ok)throw Error('Exam catalog unavailable')
-            const catalog=await response.json()
-            if(!Array.isArray(catalog)||!catalog.length||catalog.some(r=>!/^e-[a-f0-9]{64}$/.test(r.id)||!['真题','一模','二模'].includes(r.type)||!Array.isArray(r.attachments)))throw Error('Invalid public exam catalog')
-            const examRows=catalog.map(({id,title,examYear,district,type,subject,attachments})=>({id,title,examYear,district,type,subject,attachments:attachments.filter(f=>['original','answer','combined','audio','transcript'].includes(f.role)).map(({role,name,size})=>({role,name,size}))}))
-            await writeFile('site/exam-catalog.json',JSON.stringify({generatedAt:new Date().toISOString(),rows:examRows}))
-            console.log('Exam catalog snapshot: '+examRows.length+' sets')
-          } catch (error) { console.warn('Exam catalog snapshot unavailable; frontend will use live API') }
+          /* Public exam schema shared with parent.html. Inventory counts can decrease. */
+          function validExamRows(rows){
+           if(!Array.isArray(rows)||!rows.length)return false;
+           const ids=new Set(),categories=new Set(['真题','一模','二模']);
+           const subjects=new Set(['语文','数学','英语','物理','化学','道法','历史','跨学科','科学','生物','地理']);
+           const label=v=>typeof v==='string'&&v.trim().length>0&&v.length<=255&&!/[\x00-\x1f\x7f]/.test(v);
+           for(const r of rows){
+            if(!r||typeof r.id!=='string'||!/^e-[a-f0-9]{64}$/.test(r.id)||ids.has(r.id)||!categories.has(r.type)||!subjects.has(r.subject))return false;
+            if(!Number.isInteger(r.examYear)||r.examYear<1900||r.examYear>new Date().getUTCFullYear()+1||![r.title,r.district,r.subject].every(label)||!Array.isArray(r.attachments))return false;
+            ids.add(r.id);
+            const seen=new Set();
+            for(const f of r.attachments){
+             if(!f||!['original','answer','combined','audio','transcript'].includes(f.role)||seen.has(f.role)||!Number.isSafeInteger(f.size)||f.size<=0)return false;
+             if(!label(f.name)||/^[.]|[\/\\]/.test(f.name)||!(f.role==='audio'?/\.mp3$/i:/\.docx?$/i).test(f.name))return false;
+             seen.add(f.role);
+            }
+            if(!seen.has('original')&&!seen.has('combined'))return false;
+           }
+           return true;
+          }
+          const catalog=JSON.parse((await get('/api/exam-library')).toString('utf8'))
+          if(!validExamRows(catalog))throw Error('Invalid or incomplete exam catalog; keep previous Pages deployment')
+          const examRows=catalog.map(({id,title,examYear,district,type,subject,attachments})=>({id,title,examYear,district,type,subject,attachments:attachments.map(({role,name,size})=>({role,name,size}))}))
+          await writeFile('site/exam-catalog.json',JSON.stringify({generatedAt:new Date().toISOString(),rows:examRows}))
+          console.log('Exam catalog snapshot: '+examRows.length+' sets')
           await writeFile('site/wechat-qr.jpg',await get('/wechat-qr.jpg'))
           JS
       - uses: actions/upload-pages-artifact@v3
