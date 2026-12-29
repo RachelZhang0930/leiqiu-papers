@@ -91,6 +91,8 @@ body:has(dialog[open]){overflow:hidden}
 #examArea .filters label{display:flex;flex:1;min-width:145px;align-items:center;gap:8px;color:var(--muted);font-size:13px;white-space:nowrap;font-weight:600}
 #examArea .filters select{flex:1;width:auto;min-width:0;background:#f7f8f5;border:1px solid #dce3da;color:var(--ink);border-radius:7px;padding:9px 8px;font:inherit;font-weight:500}
 #examArea .filters button,#examArea .retry{font-size:13px}
+#examArea #examStatus{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.6}
+#examArea #examStatus button{margin-left:6px;padding:6px 10px;font-size:12px}
 #examArea .result{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 9px}
 #examArea .result h2{font-size:17px}
 #examArea .result p{font-size:12px;text-align:right}
@@ -499,6 +501,7 @@ td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:activ
 <nav aria-label="考试类别" id="types"></nav>
 <div class="filters"><label>年份<select id="year" aria-label="筛选年份" disabled><option value="">全部年份</option></select></label><label>区<select id="district" aria-label="筛选区" disabled><option value="">全部区</option></select></label><label>科目<select id="subject" aria-label="筛选科目" disabled><option value="">全部科目</option></select></label><button id="reset" type="button" disabled>重置筛选</button></div>
 <div class="result"><h2 id="resultTitle">中考真题</h2><p id="examCount" aria-live="polite">加载试卷目录…</p></div>
+<div id="examStatus" role="status" hidden></div>
 <div id="rows"><div class="catalog-loading" role="status"><span class="loading-mark" aria-hidden="true"></span><strong>正在加载试卷目录</strong><small>即将显示历年试卷和筛选选项</small></div></div>
 </div>
 <footer><div class="qr-crop"><img src="wechat-qr.jpg" alt="蕾丘英语微信二维码"></div><p class="contact-copy"><strong>蕾丘英语</strong><span>上海初高中英语独立老师</span><span>6-8人小班线上课在组中</span></p><span class="contact-hint">扫码或长按识别微信二维码</span></footer>
@@ -1006,22 +1009,166 @@ function draw(){renderTabs();const rows=(examByType.get(type)||[]).filter(r=>sel
    d.addEventListener('toggle',()=>{if(!d.open)d.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());else populate()});populate();
  }}
 for(const id of selects)$('#'+id).onchange=draw;$('#reset').onclick=()=>{filters(true);draw()};
-let examCatalogPromise=null;
-async function fetchExamCatalog(){
- const key='leiqiu-exam-catalog-v1';
- try{const packed=JSON.parse(sessionStorage.getItem(key)||'null');if(packed&&Date.now()-packed.loadedAt<300000&&Array.isArray(packed.rows)&&packed.rows.length)return packed.rows}catch{}
- let rows;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
- try{const res=await fetch('./exam-catalog.json',{signal:controller.signal});if(res.ok){const snapshot=await res.json();const age=Date.now()-Date.parse(snapshot.generatedAt);if(age>=0&&age<7200000&&Array.isArray(snapshot.rows)&&snapshot.rows.length)rows=snapshot.rows}}catch{}finally{clearTimeout(timer)}
- if(!rows){const res=await fetch('https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/exam-library',{cache:'no-store'});if(!res.ok)throw Error();rows=await res.json();if(!Array.isArray(rows))throw Error()}
- try{sessionStorage.setItem(key,JSON.stringify({loadedAt:Date.now(),rows}))}catch{}return rows
+/* Public exam schema shared with publish.yml. Inventory counts can decrease. */
+function validExamRows(rows){
+ if(!Array.isArray(rows)||!rows.length)return false;
+ const ids=new Set(),categories=new Set(['真题','一模','二模']);
+ const subjects=new Set(['语文','数学','英语','物理','化学','道法','历史','跨学科','科学','生物','地理']);
+ const label=v=>typeof v==='string'&&v.trim().length>0&&v.length<=255&&!/[\x00-\x1f\x7f]/.test(v);
+ for(const r of rows){
+  if(!r||typeof r.id!=='string'||!/^e-[a-f0-9]{64}$/.test(r.id)||ids.has(r.id)||!categories.has(r.type)||!subjects.has(r.subject))return false;
+  if(!Number.isInteger(r.examYear)||r.examYear<1900||r.examYear>new Date().getUTCFullYear()+1||![r.title,r.district,r.subject].every(label)||!Array.isArray(r.attachments))return false;
+  ids.add(r.id);
+  const seen=new Set();
+  for(const f of r.attachments){
+   if(!f||!['original','answer','combined','audio','transcript'].includes(f.role)||seen.has(f.role)||!Number.isSafeInteger(f.size)||f.size<=0)return false;
+   if(!label(f.name)||/^[.]|[\/\\]/.test(f.name)||!(f.role==='audio'?/\.mp3$/i:/\.docx?$/i).test(f.name))return false;
+   seen.add(f.role);
+  }
+  if(!seen.has('original')&&!seen.has('combined'))return false;
+ }
+ return true;
 }
-function examCatalog(){if(!examCatalogPromise)examCatalogPromise=fetchExamCatalog().catch(e=>{examCatalogPromise=null;throw e});return examCatalogPromise}
-async function init(){try{if(previewData){data=previewData;$('#preview').hidden=false}else{data=await examCatalog()}
- data=data.filter(r=>types.includes(r.type));examByType=new Map(types.map(t=>[t,[]]));for(const row of data)examByType.get(row.type).push(row);for(const id of [...selects,'reset'])$('#'+id).disabled=false;filters(true);draw()}catch{$('#examCount').textContent='目录暂时无法读取';$('#rows').replaceChildren();const box=el('div',undefined,$('#rows'));box.className='empty';el('p','暂时无法读取目录，请稍后重试。',box);const b=el('button','重新加载',box);b.className='retry';b.onclick=()=>{b.disabled=true;b.textContent='重新加载中…';init()}}}
+const examKey='leiqiu-exam-catalog-v2',softAge=2*3600000,maxAge=24*3600000;
+const staticBudget=12000,liveBudget=10000,liveDelay=4000;
+let current=null,pending=null,busy=false,failed=false,expiryTimer;
+function timely(snapshot){
+ if(!snapshot||typeof snapshot.generatedAt!=='string')return false;
+ const at=Date.parse(snapshot.generatedAt),age=Date.now()-at;
+ return age>=0&&age<maxAge&&new Date(at).toISOString()===snapshot.generatedAt;
+}
+function verified(snapshot,live){
+ // An empty API response means no available rows. Never publish or trust an empty mirror.
+ return timely(snapshot)&&(validExamRows(snapshot.rows)||(live&&Array.isArray(snapshot.rows)&&!snapshot.rows.length));
+}
+async function readCatalog(url,ms){
+ const controller=typeof AbortController==='function'?new AbortController():null;
+ let timer;
+ const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error('catalog timeout'));if(controller)controller.abort()},ms)});
+ try{
+  const read=async()=>{
+   const response=await fetch(url,{cache:'no-store',redirect:'error',signal:controller?controller.signal:undefined});
+   if(!response.ok||response.status!==200)throw Error('catalog unavailable');
+   return response.json();
+  };
+  return await Promise.race([read(),timeout]);
+ }finally{clearTimeout(timer)}
+}
+function showRows(rows){
+ data=rows;examByType=new Map(types.map(t=>[t,[]]));
+ for(const row of rows)examByType.get(row.type).push(row);
+ for(const id of [...selects,'reset'])$('#'+id).disabled=false;
+ filters(false);draw();
+}
+function status(){
+ const box=$('#examStatus');box.replaceChildren();box.hidden=!current;
+ if(!current)return;
+ const stamp=new Date(Date.parse(current.generatedAt)+8*3600000).toISOString().slice(0,16).replace('T',' ');
+ const stale=failed||Date.now()-Date.parse(current.generatedAt)>=softAge;
+ const title=(current.live?'在线核对于 ':'目录生成于 ')+stamp+'（北京时间）';
+ if(!current.rows.length){
+  el('span',title+(busy?' · 正在更新':failed?' · 更新失败，暂无可用目录':' · 在线目录为空，暂无可用试卷'),box);
+  if(!busy)el('button','重试更新',box).onclick=init;
+  return;
+ }
+ el('span',title+(pending?' · 新目录可用':busy?' · 正在更新':stale?' · 暂用上次目录，下载以服务器为准':''),box);
+ if(pending||(!busy&&stale)){
+  const button=el('button',pending?'查看新目录':'重试更新',box);button.type='button';
+  button.onclick=()=>{if(pending&&timely(pending))applySnapshot(pending);else init()};
+ }
+}
+function scheduleCheck(){
+ clearTimeout(expiryTimer);
+ const age=Date.now()-Date.parse(current.generatedAt);
+ expiryTimer=setTimeout(checkExpiry,Math.max(1,(age<softAge?softAge:maxAge)-age+1));
+}
+function clearRows(){
+ $('#rows').querySelectorAll('.listening-panel').forEach(x=>x.cleanup());
+ $('#rows').replaceChildren();$('#types').replaceChildren();data=[];examByType.clear();
+ for(const id of selects)options(id,[],'');
+ for(const id of [...selects,'reset'])$('#'+id).disabled=true;
+}
+function applySnapshot(snapshot){
+ // Updating a timestamp must not rebuild an expanded year or interrupt playback.
+ if(!snapshot.rows.length){
+  clearRows();$('#examCount').textContent='暂无可用试卷';
+ }else if(!current||snapshot.rows!==current.rows)showRows(snapshot.rows);
+ current=snapshot;pending=null;
+ scheduleCheck();
+ status();
+}
+function withdrawn(before,after){
+ const byId=new Map(after.map(r=>[r.id,r.attachments]));
+ return before.some(r=>{
+  const files=byId.get(r.id);
+  return !files||r.attachments.some(f=>!files.some(g=>g.role===f.role&&g.name===f.name&&g.size===f.size));
+ });
+}
+function offer(snapshot,live){
+ if(!verified(snapshot,live))return false;
+ const next={generatedAt:snapshot.generatedAt,rows:snapshot.rows,live};
+ const best=pending||current;
+ // A mirror can finish building after the API read while still containing older rows.
+ if(!live&&best&&(best.live||next.generatedAt<=best.generatedAt))return false;
+ try{sessionStorage.setItem(examKey,JSON.stringify(next))}catch{
+  try{sessionStorage.removeItem(examKey)}catch{}
+ }
+ if(current&&JSON.stringify(current.rows)===JSON.stringify(next.rows))next.rows=current.rows;
+ if(current&&current.rows.length&&next.rows!==current.rows&&!withdrawn(current.rows,next.rows)){
+  pending=next;status(); // Additions may wait. Withdrawals must disappear immediately.
+ }else applySnapshot(next);
+ return true;
+}
+function checkExpiry(){
+ if(!current)return;
+ if(timely(current)){scheduleCheck();status();return}
+ if(timely(pending)){applySnapshot(pending);return}
+ current=pending=null;
+ clearRows();
+ $('#examCount').textContent='目录已过期，正在更新…';status();init();
+}
+async function fetchExamCatalog(){
+ if(!current)try{
+  const cached=JSON.parse(sessionStorage.getItem(examKey)||'null');
+  if(cached&&typeof cached.live==='boolean'&&verified(cached,cached.live))applySnapshot(cached);
+ }catch{}
+ // A slow mirror gets a head start, then both reads run under separate deadlines.
+ let liveRequest;
+ function startLive(){
+  if(!liveRequest)liveRequest=readCatalog('https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/exam-library',liveBudget)
+   .then(rows=>offer({generatedAt:new Date().toISOString(),rows},true)).catch(()=>false);
+ }
+ if((pending||current)?.live){
+  startLive();failed=!await liveRequest;return;
+ }
+ const hedge=setTimeout(startLive,liveDelay);
+ try{
+  const snapshot=await readCatalog('./exam-catalog.json',staticBudget);
+  offer(snapshot,false);
+ }catch{}finally{clearTimeout(hedge)}
+ // Revalidate once even when the mirror is young. Do not wait to show valid rows.
+ startLive();failed=!await liveRequest;
+}
+async function init(){
+ if(busy)return;
+ if(previewData){$('#preview').hidden=false;showRows(previewData.filter(r=>types.includes(r.type)));return}
+ busy=true;failed=false;status();
+ try{await fetchExamCatalog()}finally{
+  busy=false;status();
+  if(!current){
+   $('#examCount').textContent='目录暂时无法读取';$('#rows').replaceChildren();
+   const box=el('div',undefined,$('#rows'));box.className='empty';el('p','暂时无法读取目录，请稍后重试。',box);
+   const b=el('button','重新加载',box);b.className='retry';b.onclick=()=>{b.disabled=true;b.textContent='重新加载中…';init()};
+  }
+ }
+}
+window.addEventListener('pageshow',checkExpiry);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkExpiry()});
 
 let initialized=false;
 const school=document.querySelector('#schoolArea'),examArea=document.querySelector('#examArea'),schoolTab=document.querySelector('#schoolTab'),examTab=document.querySelector('#examTab');
 function showArea(exams){school.hidden=exams;examArea.hidden=!exams;schoolTab.setAttribute('aria-pressed',!exams);examTab.setAttribute('aria-pressed',exams);
+ if(exams)checkExpiry();
  if(exams&&!initialized){initialized=true;init()}else if(!exams){examArea.querySelectorAll('audio').forEach(x=>x.pause())}}
 schoolTab.onclick=()=>showArea(false);examTab.onclick=()=>showArea(true);
 })();</script></html>
