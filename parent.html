@@ -494,15 +494,91 @@ td button.last-picked,td:nth-last-child(-n+2) button.last-picked,td button:activ
 #examArea .listening-choices button:not(:first-child) span{max-width:100%;line-height:1.2}
 #examArea .listening-choices button:not(:first-child) small{white-space:nowrap;line-height:1.15}
 }
+</style><style>:root{--sage:#e6f0e5;--sage-border:#cfdecc;--sage-hover:#d9e9d8;--sage-ink:#304f40;--selected:#faedc3;--selected-border:#e5cd83;--border:#dfe7e2;--shadow:0 1px 4px #26463406}
+body{background:#f5f7f6;font-variant-numeric:tabular-nums}
+.main-switch,#examArea nav{background:#f0f4ef;border-color:#dee7dc;gap:6px}
+.main-switch button[aria-pressed=true],#examArea nav button[aria-pressed=true]{background:var(--selected);border-color:var(--selected-border);color:var(--selected-ink)}
+.main-switch button[aria-pressed=true] .tab-symbol{background:#f2dfa3;color:var(--selected-ink)}
+.main-switch button[aria-pressed=true] .tab-description,#examArea nav button[aria-pressed=true] span{color:var(--selected-ink)}
+.main-switch button:not([aria-pressed=true]):hover,#examArea nav button:not([aria-pressed=true]):hover{background:var(--sage-hover)}
+#schoolArea thead th:nth-child(n){background:#eff4f1;color:#476054}
+#schoolArea tbody td button:not(.last-picked):not(:active){background:#e6f1e7;border-color:#d4e4d4;color:#29573f}
+@media(hover:hover){
+ #schoolArea tbody tr:hover td{background:#f8fbf8}
+ #schoolArea tbody td button:not(.last-picked):hover{background:#d4e9d9;border-color:#8db59a}
+}
+#examArea details.year{box-shadow:none}
+#examArea .actions a:not(.primary-action):not(.last-picked):not(:active),#examArea .actions button[aria-expanded=false]{color:#3a544a;border-color:#d6e1db}
+#examArea .actions a,#examArea .actions button{border-radius:7px}
+:is(button,a,select,summary):focus-visible{outline:2px solid #32715b;outline-offset:1px}
+@media(min-width:900px){
+ #schoolArea #years button,#schoolArea #terms button{min-width:168px}
+ #schoolArea #years,#schoolArea #terms{gap:8px}
+ #examArea .actions{gap:7px}
+}
+@media(max-width:600px){
+ #schoolArea #years button,#schoolArea #terms button,#examArea .actions a,#examArea .actions button{min-height:44px}
+}
+@media(max-width:560px){
+ .main-switch .tab-description{text-wrap:balance;word-break:keep-all}
+ .main-switch button{gap:4px;padding-inline:5px}
+ #schoolArea article .line{flex-direction:column;align-items:flex-start;gap:4px}
+ #schoolArea article .line h2{font-size:16px;line-height:1.45}
+ #schoolArea article .line small{font-size:12px}
+}
+@media(max-width:410px){.main-switch .tab-description{max-width:10.5em}}
+main{padding-top:10px}
+.browser-tip{display:flex;align-items:center;justify-content:center;gap:6px;color:#476457;font-size:13px;line-height:20px;margin:0 0 10px}
+@media(max-width:360px){.browser-tip{font-size:12px}}
+#examArea .result{align-items:center;gap:4px}
+#examArea .result h2{font-size:20px;line-height:1.45}
+#examArea .result p{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);text-align:left}
+#examArea .result p:not(:empty)::before{content:"";width:7px;height:7px;border-radius:3px;background:var(--green)}
+@media(max-width:560px){
+ #examArea .result{flex-direction:column;align-items:flex-start}
+ #examArea .result h2{font-size:16px}
+ .school-paper-actions .paper-action{min-height:44px}
+}
 </style>
-<header><div class="brandbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5Q9 3 15 8V28Q9 23 2 25ZM30 5Q23 3 17 8V28Q23 23 30 25Z"/></svg></span><div><strong>蕾丘试卷</strong><small>上海初中试卷资源</small></div></div><span class="brand-note">免费下，随时练</span></div></header>
-<main><div class="main-switch" role="group" aria-label="试卷分类"><button id="schoolTab" type="button" aria-label="校内试卷" aria-pressed="true"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11H3zM8 20v-6h8v6M9 10h6"/></svg></span><span><span class="tab-title">校内试卷</span><span class="tab-description">六至九年级 · 月考 / 期中 / 期末</span></span><span class="tab-arrow" aria-hidden="true">›</span></button><button id="examTab" type="button" aria-label="中考专区" aria-pressed="false"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12l2 2 4-4M9 17h6"/></svg></span><span><span class="tab-title">中考专区</span><span class="tab-description">历年真题 · 各区一模 / 二模</span></span><span class="tab-arrow" aria-hidden="true">›</span></button></div><div id="schoolArea"><div class="school-controls"><div class="school-head"><div class="school-filter"><span class="school-filter-label">学年</span><nav id="years" aria-label="学年"></nav></div><div class="school-filter"><span class="school-filter-label">学期</span><nav id="terms" aria-label="学期"></nav></div></div><div class="line" id="schoolTools"><p id="count">读取中…</p><button id="refresh">刷新</button></div></div>
+<style>main{padding-top:5px}
+.browser-tip{margin:0 0 5px}
+.main-switch,#examArea nav{padding:2px;gap:5px;margin-bottom:7px}
+.main-switch button{min-height:54px;padding-block:5px}
+.main-switch .tab-description{margin-top:1px}
+#examArea nav button{padding-block:4px;min-height:44px}
+#examArea .result{margin-bottom:2px}
+#examArea #examStatus{margin:0 0 4px}
+#examArea details.year{margin:5px 0}
+#examArea .year>summary,#examArea .subject>summary{padding-block:6px;min-height:44px}
+#examArea .subjects{padding:5px 8px 7px}
+#examArea .truth-papers{gap:5px}
+#examArea .truth-papers .paper{padding:6px 10px;row-gap:4px}
+#schoolArea .school-controls{padding-block:7px;row-gap:5px;margin-bottom:7px}
+#schoolArea article .line{padding-block:8px}
+@media(max-width:600px){
+ header .brandbar{height:50px}
+ .main-switch button{min-height:50px;padding-block:4px}
+ .main-switch .tab-description{line-height:1.2}
+ #examArea nav button{gap:1px;line-height:1.25;padding:3px 7px;justify-content:center}
+ #examArea .result,#schoolArea article .line{flex-direction:row;align-items:center;flex-wrap:wrap;gap:2px 6px}
+ #examArea .result p,#schoolArea article .line small{white-space:nowrap}
+ #schoolArea article .line{padding:6px 8px}
+ #schoolArea .school-controls{padding:5px;row-gap:4px}
+ #examArea .truth-papers .paper{padding:4px 8px}
+ #examArea .subjects{padding:4px 5px 6px}
+}
+@media(min-width:370px) and (max-width:560px){
+ .main-switch .tab-description{max-width:none;letter-spacing:0}
+ .main-switch button{gap:3px;padding-inline:4px}
+ .main-switch .tab-symbol{width:23px;height:25px;flex:0 0 23px}
+}
+</style><header><div class="brandbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5Q9 3 15 8V28Q9 23 2 25ZM30 5Q23 3 17 8V28Q23 23 30 25Z"/></svg></span><div><strong>蕾丘试卷</strong><small>上海初中试卷资源</small></div></div><span class="brand-note">免费下，随时练</span></div></header>
+<main><p class="browser-tip"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.6v1.8"/></svg>建议用手机自带浏览器或谷歌浏览器打开</p><div class="main-switch" role="group" aria-label="试卷分类"><button id="schoolTab" type="button" aria-label="校内试卷" aria-pressed="true"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11H3zM8 20v-6h8v6M9 10h6"/></svg></span><span><span class="tab-title">校内试卷</span><span class="tab-description">六至九年级 · 月考 / 期中 / 期末</span></span><span class="tab-arrow" aria-hidden="true">›</span></button><button id="examTab" type="button" aria-label="中考专区" aria-pressed="false"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12l2 2 4-4M9 17h6"/></svg></span><span><span class="tab-title">中考专区</span><span class="tab-description">历年真题 · 各区一模 / 二模</span></span><span class="tab-arrow" aria-hidden="true">›</span></button></div><div id="schoolArea"><div class="school-controls"><div class="school-head"><div class="school-filter"><span class="school-filter-label">学年</span><nav id="years" aria-label="学年"></nav></div><div class="school-filter"><span class="school-filter-label">学期</span><nav id="terms" aria-label="学期"></nav></div></div><div class="line" id="schoolTools"><p id="count">读取中…</p><button id="refresh">刷新</button></div></div>
 <p id="sync" role="status">正在同步最新目录…</p><section></section><aside hidden></aside></div><div id="examArea" hidden><div class="preview" id="preview" hidden>布局预览 · 当前示例仅用于查看设计，尚未正式上线。</div>
 <nav aria-label="考试类别" id="types"></nav>
-<div class="filters"><label>年份<select id="year" aria-label="筛选年份" disabled><option value="">全部年份</option></select></label><label>区<select id="district" aria-label="筛选区" disabled><option value="">全部区</option></select></label><label>科目<select id="subject" aria-label="筛选科目" disabled><option value="">全部科目</option></select></label><button id="reset" type="button" disabled>重置筛选</button></div>
 <div class="result"><h2 id="resultTitle">中考真题</h2><p id="examCount" aria-live="polite">加载试卷目录…</p></div>
 <div id="examStatus" role="status" hidden></div>
-<div id="rows"><div class="catalog-loading" role="status"><span class="loading-mark" aria-hidden="true"></span><strong>正在加载试卷目录</strong><small>即将显示历年试卷和筛选选项</small></div></div>
+<div id="rows"><div class="catalog-loading" role="status"><span class="loading-mark" aria-hidden="true"></span><strong>正在加载试卷目录</strong><small>即将显示历年试卷</small></div></div>
 </div>
 <footer><div class="qr-crop"><img src="wechat-qr.jpg" alt="蕾丘英语微信二维码"></div><p class="contact-copy"><strong>蕾丘英语</strong><span>上海初高中英语独立老师</span><span>6-8人小班线上课在组中</span></p><span class="contact-hint">扫码或长按识别微信二维码</span></footer>
 <p class="legal">本站试卷供学习参考，免费下载，无需报名课程。来自学习交流群或其他第三方渠道的资料，仅在取得公开分享授权或依法可以公开传播时提供下载。相关著作权归各权利人所有。</p>
@@ -536,8 +612,9 @@ function show(label,rows){
  const name=add(title,'strong',info.name);name.title=r.title;
  add(title,'small',[!label.includes(r.grade)?r.grade:'',!label.includes(r.semester)?r.semester:'',info.detail,r.files.map(f=>f.name.split('.').pop().toUpperCase()).filter((x,i,a)=>a.indexOf(x)===i).join(' / ')].filter(Boolean).join(' · ')).title=r.title;
  const actions=add(t,'div');actions.className='school-paper-actions';
- const roles=r.files.map(schoolFileRole),uniqueFileRoles=roles.every(role=>roles.filter(x=>x===role).length===1);
- r.files.forEach((f,i)=>{
+ const rank={original:0,answer:1,combined:2,unknown:3},ordered=[...r.files].sort((a,b)=>rank[schoolFileRole(a)]-rank[schoolFileRole(b)]);
+ const roles=ordered.map(schoolFileRole),uniqueFileRoles=roles.every(role=>roles.filter(x=>x===role).length===1);
+ ordered.forEach((f,i)=>{
  const role=roles[i],text=uniqueFileRoles&&role!=='unknown'?({original:'原卷',answer:'答案 / 解析',combined:'原卷及答案'}[role]):f.name;
  const cloud=add(actions,'a');cloud.className='paper-action '+(role==='original'||role==='combined'?'primary-action':'answer-file');inlineIcon(cloud,'download');add(cloud,'span',text);cloud.title=f.name;cloud.setAttribute('aria-label','下载 '+f.name);
  cloud.href='https://leiqiu-papers-1303089696.cos.ap-shanghai.myqcloud.com/papers/'+encodeURIComponent(r.id)+'/'+encodeURIComponent(f.name);
@@ -577,7 +654,7 @@ function draw(){
  const a=add($('section'),'article'),head=add(a,'div')
  const r=visibleSemesterRows(entry,t)
  a.classList.toggle('off',term!==t);head.className='line';add(head,'h2',year+' · '+t+' · 可见 '+r.length+' 套')
- add(head,'small','点击有数字的格子查看试卷')
+ add(head,'small','点击数字查看试卷')
  const columns=[...new Set([...cols[t],...r.map(exam)])]
  const wrap=add(a,'div');wrap.style.overflowX='auto'
  const table=add(wrap,'table');table.style.setProperty('--exam-cols',columns.length)
@@ -806,13 +883,10 @@ refresh()
 </script><script>(()=>{
 const previewData=null;
 const $=s=>document.querySelector('#examArea '+s),el=(t,v,p)=>{const e=document.createElement(t);if(v!==undefined)e.textContent=v;if(p)p.append(e);return e};
-const types=['真题','一模','二模'],labels={'真题':'中考真题','一模':'一模','二模':'二模'},roles={original:'原卷',answer:'答案 / 解析',combined:'原卷及答案 / 解析',audio:'听力',transcript:'听力文本'};
-let data=[],type='真题',examByType=new Map();const selects=['year','district','subject'];
-const selectValues={year:r=>String(r.examYear),district:r=>r.district,subject:r=>r.subject};
+const types=['真题','一模','二模'],labels={'真题':'中考真题','一模':'一模','二模':'二模'},roles={original:'原卷',answer:'答案 / 解析',combined:'原卷及答案',audio:'听力',transcript:'听力文本'};
+let data=[],type='真题',examByType=new Map();
 const unique=xs=>[...new Set(xs)];
-function options(id,values,old){const n=$('#'+id);n.replaceChildren();n.add(new Option(id==='year'?'全部年份':id==='district'?'全部区':'全部科目',''));for(const v of values)n.add(new Option(v,v));n.value=values.includes(old)?old:''}
-function filters(reset=false){const rows=examByType.get(type)||[];for(const id of selects){const s=$('#'+id),values=unique(rows.map(selectValues[id])).sort(id==='year'?(a,b)=>Number(b)-Number(a):(a,b)=>a.localeCompare(b,'zh'));options(id,values,reset?'':s.value)}}
-function renderTabs(){const nav=$('#types');nav.replaceChildren();for(const t of types){const b=el('button',undefined,nav);b.type='button';b.setAttribute('aria-pressed',t===type);el('strong',labels[t],b);el('span',(examByType.get(t)?.length||0)+' 套',b);b.onclick=()=>{type=t;filters(true);draw()}}}
+function renderTabs(){const nav=$('#types');nav.replaceChildren();for(const t of types){const b=el('button',undefined,nav);b.type='button';b.setAttribute('aria-pressed',t===type);el('strong',labels[t],b);el('span',(examByType.get(t)?.length||0)+' 套',b);b.onclick=()=>{if(type!==t){type=t;draw()}nav.querySelector('button[aria-pressed=true]')?.focus({preventScroll:true})}}}
 function downloadLink(row,file,download=false){return 'https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/exam-library/'+encodeURIComponent(row.id)+'/'+encodeURIComponent(file.role)+(download?'?download=1':'')}
 function link(row,file,label,parent,download=false){const a=el('a',label,parent);if(previewData){a.href='#';a.onclick=e=>{e.preventDefault();alert('这是布局预览，正式上线后可下载。')}}else{a.href=downloadLink(row,file,download);a.setAttribute('download',file.name)}return a}
 function openListening(row,p,toggle,audio){
@@ -999,16 +1073,15 @@ function openListening(row,p,toggle,audio){
 function makePaper(row,parent){const p=el('div',undefined,parent);p.className='paper';const name=el('div',undefined,p);el('strong',row.type==='真题'?row.subject:(row.district==='上海市'?'上海市中考':row.district),name);if(row.type!=='真题'||row.district!=='上海市')el('small',row.title,name);const a=el('div',undefined,p);a.className='actions';for(const role of ['original','answer','combined','transcript']){const f=row.attachments.find(x=>x.role===role);if(f){const item=link(row,f,roles[role],a);if(role==='original'||role==='combined')item.classList.add('primary-action');if(role==='answer')item.classList.add('answer-action');if(role==='transcript')item.classList.add('transcript-action')}}
  const audio=row.attachments.find(x=>x.role==='audio');if(audio){const b=el('button','听力播放',a);b.type='button';b.className='secondary';b.setAttribute('aria-expanded','false');b.onclick=()=>openListening(row,p,b,audio);link(row,audio,'下载听力',a,true).className='secondary'}
 }
-function draw(){renderTabs();const rows=(examByType.get(type)||[]).filter(r=>selects.every(id=>!$('#'+id).value||selectValues[id](r)===$('#'+id).value));$('#resultTitle').textContent=labels[type]+' · 年份目录';$('#examCount').textContent=rows.length+' 套'+(rows.length?' · 点击年份展开':'');const box=$('#rows');box.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());box.replaceChildren();const years=new Map();for(const r of rows){if(!years.has(r.examYear))years.set(r.examYear,[]);years.get(r.examYear).push(r)}const list=[...years.keys()].sort((a,b)=>b-a);if(!list.length){const p=el('div','暂无符合条件的试卷',box);p.className='empty';return}
+function draw(){renderTabs();const rows=(examByType.get(type)||[]);$('#resultTitle').textContent=labels[type]+' · 可见 '+rows.length+' 套';$('#examCount').textContent=rows.length?(type==='真题'?'点击年份查看试卷':'点击年份和学科查看试卷'):'';const box=$('#rows');box.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());box.replaceChildren();const years=new Map();for(const r of rows){if(!years.has(r.examYear))years.set(r.examYear,[]);years.get(r.examYear).push(r)}const list=[...years.keys()].sort((a,b)=>b-a);if(!list.length){const p=el('div','暂无符合条件的试卷',box);p.className='empty';return}
  for(const [i,yr] of list.entries()){const rs=years.get(yr),d=el('details',undefined,box);d.className='year';d.open=i===0;const sum=el('summary',undefined,d);el('h2',yr+' 年',sum);el('span',rs.length+' 套',sum).className='count';const ss=el('div',undefined,d);ss.className='subjects';let built=false;
    function populate(){if(built||!d.open)return;built=true;
     if(type==='真题'){const papers=el('div',undefined,ss);papers.className='papers truth-papers';const order=['语文','数学','英语','物理','化学','道法','历史','跨学科','科学','地理','生物'];const rank=s=>order.includes(s)?order.indexOf(s):order.length;for(const row of rs.slice().sort((a,b)=>rank(a.subject)-rank(b.subject)||a.subject.localeCompare(b.subject,'zh')||a.district.localeCompare(b.district,'zh')))makePaper(row,papers);return}
     const subjects=new Map();for(const r of rs){if(!subjects.has(r.subject))subjects.set(r.subject,[]);subjects.get(r.subject).push(r)}
-    for(const s of [...subjects.keys()].sort((a,b)=>a.localeCompare(b,'zh'))){const group=subjects.get(s).sort((a,b)=>a.district.localeCompare(b.district,'zh')),subj=el('details',undefined,ss);subj.className='subject';subj.open=Boolean($('#district').value||$('#subject').value);const head=el('summary',undefined,subj);el('h3',s,head);el('span',group.length+' 套',head).className='count';const papers=el('div',undefined,subj);papers.className='papers';let rendered=false;function reveal(){if(!subj.open){subj.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());return}if(!rendered){rendered=true;for(const row of group)makePaper(row,papers)}}subj.addEventListener('toggle',reveal);reveal();}
+    for(const s of [...subjects.keys()].sort((a,b)=>a.localeCompare(b,'zh'))){const group=subjects.get(s).sort((a,b)=>a.district.localeCompare(b.district,'zh')),subj=el('details',undefined,ss);subj.className='subject';const head=el('summary',undefined,subj);el('h3',s,head);el('span',group.length+' 套',head).className='count';const papers=el('div',undefined,subj);papers.className='papers';let rendered=false;function reveal(){if(!subj.open){subj.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());return}if(!rendered){rendered=true;for(const row of group)makePaper(row,papers)}}subj.addEventListener('toggle',reveal);reveal();}
    }
    d.addEventListener('toggle',()=>{if(!d.open)d.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());else populate()});populate();
  }}
-for(const id of selects)$('#'+id).onchange=draw;$('#reset').onclick=()=>{filters(true);draw()};
 /* Public exam schema shared with publish.yml. Inventory counts can decrease. */
 function validExamRows(rows){
  if(!Array.isArray(rows)||!rows.length)return false;
@@ -1057,8 +1130,7 @@ async function readCatalog(url,ms){
 function showRows(rows){
  data=rows;examByType=new Map(types.map(t=>[t,[]]));
  for(const row of rows)examByType.get(row.type).push(row);
- for(const id of [...selects,'reset'])$('#'+id).disabled=false;
- filters(false);draw();
+ draw();
 }
 function status(){
  const box=$('#examStatus');box.replaceChildren();box.hidden=!current;
@@ -1084,9 +1156,7 @@ function scheduleCheck(){
 }
 function clearRows(){
  $('#rows').querySelectorAll('.listening-panel').forEach(x=>x.cleanup());
- $('#rows').replaceChildren();$('#types').replaceChildren();data=[];examByType.clear();
- for(const id of selects)options(id,[],'');
- for(const id of [...selects,'reset'])$('#'+id).disabled=true;
+ $('#rows').replaceChildren();$('#types').replaceChildren();$('#resultTitle').textContent=labels[type];data=[];examByType.clear();
 }
 function applySnapshot(snapshot){
  // Updating a timestamp must not rebuild an expanded year or interrupt playback.
