@@ -74,7 +74,6 @@ footer{display:flex;align-items:center;gap:16px;margin-top:18px;padding:17px 20p
 .contact-copy{flex:1}
 .contact-copy strong{font-size:19px;line-height:1.4;color:var(--green-dark);display:block;margin-bottom:3px}
 .contact-copy span{display:block;font-size:14px;line-height:1.6;color:var(--muted)}
-.contact-hint{font-size:12px;color:var(--muted);white-space:nowrap;padding:7px 10px;border-radius:7px}
 .legal{margin-top:13px;font-size:12px;line-height:1.65;color:#657369}
 dialog{width:min(700px,calc(100% - 24px));max-height:85dvh;border:1px solid var(--border);border-radius:15px;padding:0;color:inherit;background:#fff;box-shadow:0 14px 60px #102e2540;overflow:auto}
 dialog::backdrop{background:#152b23a0}
@@ -204,7 +203,6 @@ body:has(dialog[open]){overflow:hidden}
  .qr-crop{width:103px;height:103px;flex-basis:103px}
  .contact-copy strong{font-size:17px}
  .contact-copy span{font-size:12px}
- .contact-hint{display:none}
  .legal{font-size:11px}
 }
 @media(max-width:350px){
@@ -266,7 +264,6 @@ tfoot{background:#edf2ef}
 tfoot td{background:#edf2ef}
 tfoot td button,tfoot td:nth-last-child(-n+2) button{background:#fff;border-color:#bdcfc4}
 footer{border-left:1px solid var(--border);border-radius:11px;background:white}
-.contact-hint{background:#f1f5f2}
 #examArea nav{padding:3px;border-radius:10px;border:1px solid #dce4df;gap:3px}
 #examArea nav button{border:1px solid transparent;background:transparent;min-height:44px;padding:9px 13px;box-shadow:none}
 #examArea nav button[aria-pressed=true]{background:#fff;border:1px solid #d5e0d9;box-shadow:0 1px 4px #25473112;color:var(--green-dark)}
@@ -572,23 +569,181 @@ main{padding-top:10px}
  .main-switch button{gap:3px;padding-inline:4px}
  .main-switch .tab-symbol{width:23px;height:25px;flex:0 0 23px}
 }
+@media(min-width:360px) and (max-width:560px){
+ #schoolArea #years button{flex:1 1 28%;flex-direction:row;gap:5px;padding:5px 3px;min-height:44px}
+ #schoolArea #years button .year-count{font-size:11px}
+}
+/* One contact card, reached from the list, empty results or download dialog. */
+.wechat-guide,.wechat-empty,.wechat-dialog{display:block;width:100%;min-height:44px;padding:8px 6px;background:transparent;color:#416753;font-size:13px;font-weight:500;line-height:1.55;text-align:center;text-wrap:balance}
+.wechat-guide{margin-top:10px;background:#edf0ef;border-radius:10px;color:#456052}
+.wechat-dialog{font-size:12px;color:#546b61}
+.wechat-guide:hover,.wechat-empty:hover,.wechat-dialog:hover{background:#e4ede7;color:var(--green-dark)}
+#schoolArea .empty{text-align:center;color:var(--muted);padding:20px 10px 9px}
+#wechatCard{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 18px}
+#wechatHome{grid-row:1/3;width:116px;aspect-ratio:1}
+#wechatHome .qr-crop{width:100%;height:100%}
+#wechatDialog{width:min(324px,calc(100% - 36px));border:0;border-radius:18px;max-height:90vh;max-height:90dvh}
+#wechatDialog::backdrop{background:rgba(18,35,29,.46)}
+#wechatDialog .wechat-body{text-align:center;padding:27px 20px 23px}
+#wechatDialog h2{margin:0 20px;color:var(--green-dark);font-size:clamp(16px,5vw,20px)}
+#wechatInstructions{font-size:14px;line-height:1.55;margin-top:10px;color:#42594d}
+#wechatInstructions strong{color:var(--green-dark);font-weight:650;white-space:nowrap}
+#wechatDialog .qr-crop{width:min(232px,100%,54vh);height:auto;aspect-ratio:1;margin:13px auto 0}
+#wechatClose{position:absolute;right:4px;top:4px;width:44px;height:44px;display:grid;place-items:center;background:transparent;padding:0;color:#53665e;border-radius:50%}
+#wechatClose svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#wechatClose:hover{background:#f0f4f1}
+#wechatClose:focus-visible{outline-offset:-5px}
+@media(max-height:430px){
+ #wechatDialog .wechat-body{padding-block:12px}
+ #wechatDialog .qr-crop{margin-top:4px}
+}
+#wechatCard h2{font-size:16px;color:var(--green-dark);align-self:end}
+#wechatCard .contact-copy{grid-column:2;align-self:start;color:var(--ink);font-size:14px;line-height:1.65;text-wrap:pretty}
+#wechatCard .wechat-fields{display:inline;font:inherit;color:inherit;white-space:nowrap}
+#wechatCard .wechat-course{margin-top:3px;font-size:13px;word-break:keep-all;overflow-wrap:anywhere}
+@keyframes wechatGlow{0%,100%{border-color:var(--border);box-shadow:var(--shadow)}28%,58%{border-color:#86ad94;box-shadow:0 0 0 4px #7fb99326}}
+#wechatCard.qr-highlight{animation:wechatGlow 1.2s ease-in-out}
+@media(max-width:740px){
+ #wechatCard{grid-template-columns:auto minmax(0,1fr);gap:9px 12px;padding:14px}
+ #wechatCard h2{grid-column:1/-1;font-size:15px}
+ #wechatHome{grid-area:2/1;width:103px}
+ #wechatCard .contact-copy{grid-area:2/2;font-size:13px;align-self:center}
+ #wechatCard .wechat-course{font-size:12px}
+}
+@media(max-width:440px){
+ #wechatCard{padding:12px;gap:8px 10px}
+ #wechatHome{width:96px}
+ .wechat-empty{font-size:12px}
+ #examArea .empty:has(.wechat-empty){padding-inline:8px}
+}
 </style><header><div class="brandbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5Q9 3 15 8V28Q9 23 2 25ZM30 5Q23 3 17 8V28Q23 23 30 25Z"/></svg></span><div><strong>蕾丘试卷</strong><small>上海初中试卷资源</small></div></div><span class="brand-note">免费下，随时练</span></div></header>
 <main><p class="browser-tip"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.6v1.8"/></svg>建议用手机自带浏览器或谷歌浏览器打开</p><div class="main-switch" role="group" aria-label="试卷分类"><button id="schoolTab" type="button" aria-label="校内试卷" aria-pressed="true"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11H3zM8 20v-6h8v6M9 10h6"/></svg></span><span><span class="tab-title">校内试卷</span><span class="tab-description">六至九年级 · 月考 / 期中 / 期末</span></span><span class="tab-arrow" aria-hidden="true">›</span></button><button id="examTab" type="button" aria-label="中考专区" aria-pressed="false"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12l2 2 4-4M9 17h6"/></svg></span><span><span class="tab-title">中考专区</span><span class="tab-description">历年真题 · 各区一模 / 二模</span></span><span class="tab-arrow" aria-hidden="true">›</span></button></div><div id="schoolArea"><div class="school-controls"><div class="school-head"><div class="school-filter"><span class="school-filter-label">学年</span><nav id="years" aria-label="学年"></nav></div><div class="school-filter"><span class="school-filter-label">学期</span><nav id="terms" aria-label="学期"></nav></div></div><div class="line" id="schoolTools"><p id="count">读取中…</p><button id="refresh">刷新</button></div></div>
-<p id="sync" role="status">正在同步最新目录…</p><section></section><aside hidden></aside></div><div id="examArea" hidden><div class="preview" id="preview" hidden>布局预览 · 当前示例仅用于查看设计，尚未正式上线。</div>
+<p id="sync" role="status">正在同步最新目录…</p><section></section><aside hidden></aside>
+<button type="button" class="wechat-guide" aria-haspopup="dialog" aria-controls="wechatDialog">没找到你们学校的卷子？发我学校+年级，我优先帮你找 ›</button>
+</div><div id="examArea" hidden><div class="preview" id="preview" hidden>布局预览 · 当前示例仅用于查看设计，尚未正式上线。</div>
 <nav aria-label="考试类别" id="types"></nav>
 <div class="result"><h2 id="resultTitle">中考真题</h2><p id="examCount" aria-live="polite">加载试卷目录…</p></div>
 <div id="examStatus" role="status" hidden></div>
 <div id="rows"><div class="catalog-loading" role="status"><span class="loading-mark" aria-hidden="true"></span><strong>正在加载试卷目录</strong><small>即将显示历年试卷</small></div></div>
 </div>
-<footer><div class="qr-crop"><img src="wechat-qr.jpg" alt="蕾丘英语微信二维码"></div><p class="contact-copy"><strong>蕾丘英语</strong><span>上海初高中英语独立老师</span><span>6-8人小班线上课在组中</span></p><span class="contact-hint">扫码或长按识别微信二维码</span></footer>
+<footer id="wechatCard">
+ <div id="wechatHome"><div class="qr-crop"><img src="wechat-qr.jpg" alt="蕾丘英语微信二维码"></div></div>
+ <h2>蕾丘英语 · 上海初高中英语独立老师</h2>
+ <p class="contact-copy">找不到你们学校的卷子？扫码发我<span class="wechat-fields">「学校+年级」</span>，我优先帮你找<span class="wechat-course">6-8 人线上英语小班课同步在组，有需要可顺便咨询</span></p>
+</footer>
 <p class="legal">本站试卷供学习参考，免费下载，无需报名课程。来自学习交流群或其他第三方渠道的资料，仅在取得公开分享授权或依法可以公开传播时提供下载。相关著作权归各权利人所有。</p>
 
 </main>
-<dialog id="downloadPanel" aria-labelledby="downloadTitle"><div class="download-header"><div class="download-heading"><span class="download-eyebrow">校内试卷 · 文件下载</span><h2 id="downloadTitle"></h2><small></small></div><button class="download-close" aria-label="关闭" onclick="this.closest('dialog').close()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>关闭</button></div><div class="download-summary"><strong>试卷列表</strong><span>原卷、答案可分别下载</span></div><div id="wechatDownloadHelp" hidden style="padding:10px 14px;margin:10px 14px;background:#edf5ef;color:#254b38;border-radius:8px;font-size:13px;line-height:1.55"><strong>微信里下载试卷</strong><br>点右上角「···」→「在浏览器打开」，再点原卷或答案下载。</div><div id="downloadLinks"></div><div class="download-footer">点击所需文件即可下载；未提供的附件会明确标记。</div></dialog>
+<dialog id="downloadPanel" aria-labelledby="downloadTitle"><div class="download-header"><div class="download-heading"><span class="download-eyebrow">校内试卷 · 文件下载</span><h2 id="downloadTitle"></h2><small></small></div><button class="download-close" aria-label="关闭" onclick="this.closest('dialog').close()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>关闭</button></div><div class="download-summary"><strong>试卷列表</strong><span>原卷、答案可分别下载</span></div><div id="wechatDownloadHelp" hidden style="padding:10px 14px;margin:10px 14px;background:#edf5ef;color:#254b38;border-radius:8px;font-size:13px;line-height:1.55"><strong>微信里下载试卷</strong><br>点右上角「···」→「在浏览器打开」，再点原卷或答案下载。</div><div id="downloadLinks"></div><div class="download-footer">点击所需文件即可下载；未提供的附件会明确标记。</div>
+<button type="button" class="wechat-dialog" aria-haspopup="dialog" aria-controls="wechatDialog"></button>
+</dialog>
+<dialog id="wechatDialog" aria-labelledby="wechatTitle" aria-describedby="wechatInstructions">
+ <div class="wechat-body">
+  <button id="wechatClose" type="button" aria-label="关闭微信二维码" autofocus><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="wechatTitle">截图扫码优先帮你找</h2>
+  <div id="wechatCode"></div>
+  <p id="wechatInstructions">加蕾丘英语微信，发我<strong>「学校+年级」</strong></p>
+ </div>
+</dialog>
 <script>
 const $=s=>document.querySelector(s);let data=[],years=[],schoolIndex=new Map(),catalogStamp=''
 const cols={上学期:['9月','10月','11月','12月','期中','期末'],下学期:['3月','4月','5月','6月','期中','期末']}
-let year=years[0],term='上学期'
+let wechatTimer,waitForScroll
+function scrollToWechat(){
+ const card=$('#wechatCard')
+ clearTimeout(wechatTimer)
+ card.classList.remove('qr-highlight')
+ function highlight(){
+  window.removeEventListener('scroll',afterScroll);waitForScroll=null
+  card.classList.add('qr-highlight')
+  wechatTimer=setTimeout(()=>card.classList.remove('qr-highlight'),1200)
+ }
+ // Debounce native smooth scrolling. This also works when the card is already in view.
+ function afterScroll(){clearTimeout(wechatTimer);wechatTimer=setTimeout(highlight,110)}
+ if(waitForScroll)window.removeEventListener('scroll',waitForScroll)
+ waitForScroll=afterScroll
+ window.addEventListener('scroll',afterScroll,{passive:true})
+ card.scrollIntoView({behavior:'smooth',block:'center'})
+ afterScroll()
+}
+// Reuse the real image for WeChat's native long-press menu. Keep its space in the footer.
+const wechatDialog=$('#wechatDialog'),wechatHome=$('#wechatHome'),wechatQr=wechatHome.firstElementChild
+let wechatReturn
+function restoreWechat(){
+ if(wechatDialog.open)return
+ wechatHome.append(wechatQr)
+ if(wechatReturn?.isConnected)wechatReturn.focus({preventScroll:true})
+ wechatReturn=null
+}
+function openWechat(event){
+ if(wechatDialog.open)return
+ const download=$('#downloadPanel')
+ const fromDownload=download.hasAttribute('open')
+ if(fromDownload)download.close()
+ wechatReturn=fromDownload?$('#schoolArea .last-picked')||document.activeElement:event.currentTarget
+ $('#wechatCode').append(wechatQr)
+ try{
+  wechatDialog.showModal()
+  if(wechatDialog.classList.contains('compat'))$('#wechatClose').focus({preventScroll:true})
+ }
+ catch{restoreWechat();scrollToWechat()}
+}
+wechatDialog.addEventListener('close',restoreWechat)
+function closeWechat(){
+ wechatDialog.close()
+ if(wechatDialog.classList.contains('compat'))restoreWechat()
+}
+$('#wechatClose').onclick=closeWechat
+wechatDialog.onclick=e=>{if(e.target===wechatDialog)closeWechat()}
+wechatDialog.onkeydown=e=>{if(e.key==='Escape'&&wechatDialog.classList.contains('compat'))closeWechat()}
+$('.wechat-guide').onclick=openWechat
+$('.wechat-dialog').onclick=openWechat
+function findPaperCopy(rows){
+ const kind=exam(rows[0])
+ const paper=kind==='期中'||kind==='期末'?kind+'卷':
+  /^(?:\d{1,2}月|月考)$/.test(kind)?'月考卷':kind==='自招考'?'自招卷':'试卷'
+ return '缺答案或想找同校其他'+paper+'？点这里发我学校+年级 ›'
+}
+function emptyResults(parent){
+ const box=add(parent,'div','暂无符合条件的试卷')
+ box.className='empty'
+ const contact=add(box,'button','这套还没来得及传？点这里发我学校+年级，我优先帮你找 ›')
+ contact.type='button';contact.className='wechat-empty';contact.onclick=openWechat
+ contact.setAttribute('aria-haspopup','dialog');contact.setAttribute('aria-controls','wechatDialog')
+}
+
+// The URL omits the display suffix “学年”. Keep explicit choices separate from calendar defaults.
+const month=new Date().getMonth()+1
+const defaultTerm=month>=2&&month<=7?'下学期':'上学期'
+let year,term=defaultTerm,wantedYear='',wantedTerm='',schoolReady=false,schoolLoaded=false
+const schoolYearKey=y=>String(y||'').replace(/学年$/,'').replace(/[–—]/g,'-')
+function writeRoute(...parts){
+ const hash='#'+parts.filter(Boolean).map(encodeURIComponent).join('/')
+ if(location.hash!==hash){
+  try{history.replaceState(history.state,'',hash)}catch{} // Restricted in some embedded browsers.
+ }
+}
+function chooseSchool(){
+ const chosen=years.find(y=>schoolYearKey(y)===wantedYear)
+ year=chosen||years[0]
+ term=wantedTerm||defaultTerm
+ const entry=schoolIndex.get(year)
+ if(entry&&!wantedTerm&&!visibleSemesterRows(entry,term).length){
+  const other=term==='上学期'?'下学期':'上学期'
+  if(visibleSemesterRows(entry,other).length)term=other
+ }
+}
+function restoreSchool(target){
+ wantedYear=target?.year||'';wantedTerm=target?.term||''
+ chooseSchool();draw()
+}
+function shareSchool(){
+ if(!schoolReady||$('#schoolArea').hidden)return
+ if(!year){if(schoolLoaded)writeRoute('school');return}
+ // A link may point to a year only present in the live catalog.
+ if(wantedYear&&schoolYearKey(year)!==wantedYear&&!schoolLoaded)return
+ writeRoute('school',schoolYearKey(year),term)
+}
 const exam=x=>{const verified=x.identityStatus==='confirmed'&&x.paperIdentity?.version==='leiqiu-paper-v1';const text=String((verified?x.paperIdentity.fields?.['考试']:null)||x.exam||'').normalize('NFKC').replace(/\s/g,'');const month=text.match(/^(1[012]|0?[1-9])月(?:份)?(?:月考|考|练|月练|测|阶段测试)?$/);return month?Number(month[1])+'月':text.replace(/^(期中|期末)考$/,'$1')}
 function add(parent,tag,text=''){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 function btn(p,label,action,selected){let b=add(p,'button',label);b.onclick=action;if(selected!==undefined)b.setAttribute('aria-pressed',selected);return b}
@@ -604,6 +759,7 @@ function inlineIcon(parent,kind){
  path.setAttribute('d',kind==='file'?'M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 15h6': 'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4');svg.append(path);parent.append(svg);
 }
 function show(label,rows){
+ $('.wechat-dialog').textContent=findPaperCopy(rows)
  const d=$('#downloadPanel'),l=$('#downloadLinks');l.textContent='';d.querySelector('h2').textContent=label;d.querySelector('small').textContent=year+' · '+rows.length+' 套 · '+rows.reduce((n,r)=>n+r.files.length,0)+' 个文件';
  for(const r of rows){
  const t=add(l,'div');t.className='school-paper';
@@ -635,14 +791,22 @@ function show(label,rows){
 // semester totals. The same helper drives the actual matrix below.
 function visibleSemesterRows(entry,t){return entry.normal.filter(x=>x.semester===t&&!['开学考','1月'].includes(exam(x)))}
 function selectSchoolFilter(group,value){
- if(group==='years')year=value;else term=value;
+ if(group==='years')wantedYear=schoolYearKey(value)
+ else{wantedYear=schoolYearKey(year);wantedTerm=value}
+ chooseSchool();shareSchool()
  const nav=$('#'+group);nav.classList.add('has-picked');draw();
  nav.querySelector('button[aria-pressed="true"]')?.focus({preventScroll:true});
 }
 function draw(){
  for(const s of ['#years','#terms','section','aside'])$(s).textContent='' 
  $('#count').textContent='全库共 '+data.length+' 套'
- for(const y of years){const title=y.replace('-','–'),count=(schoolIndex.get(y)?.rows.length||0)+' 套',b=btn($('#years'),' ',()=>selectSchoolFilter('years',y),year===y);b.textContent='';b.type='button';b.setAttribute('aria-label',title+' · '+count);add(b,'span',title).className='year-name';add(b,'span',count).className='year-count';}
+ for(const y of years){
+  const title=y.replace('-','–'),count=(schoolIndex.get(y)?.rows.length||0)+' 套'
+  const shortYear=schoolYearKey(y).replace(/^20(\d{2})-20(\d{2})$/,'$1–$2')
+  const b=btn($('#years'),'',()=>selectSchoolFilter('years',y),year===y)
+  b.type='button';b.title=title;b.setAttribute('aria-label',title+' · '+count)
+  add(b,'span',shortYear).className='year-name';add(b,'span',count).className='year-count'
+ }
  const entry=schoolIndex.get(year)||{rows:[],normal:[],special:[],cells:new Map()};const {rows,normal,special,cells:cellIndex}=entry
  const terms=Object.keys(cols)
  if(!terms.includes(term))term=terms[0]
@@ -653,7 +817,9 @@ function draw(){
  for(const t of [term]){
  const a=add($('section'),'article'),head=add(a,'div')
  const r=visibleSemesterRows(entry,t)
- a.classList.toggle('off',term!==t);head.className='line';add(head,'h2',year+' · '+t+' · 可见 '+r.length+' 套')
+ a.classList.toggle('off',term!==t);head.className='line';add(head,'h2',(year?year+' · ':'')+t+' · 可见 '+r.length+' 套')
+ $('.wechat-guide').hidden=!r.length
+ if(!r.length){emptyResults(a);continue}
  add(head,'small','点击数字查看试卷')
  const columns=[...new Set([...cols[t],...r.map(exam)])]
  const wrap=add(a,'div');wrap.style.overflowX='auto'
@@ -864,7 +1030,7 @@ function applyCatalog(records){
  if(stamp===catalogStamp)return false;catalogStamp=stamp;
  data=[...new Map(records.map(row=>[row.id,row])).values()];schoolIndex=new Map();
  for(const row of data){let group=schoolIndex.get(row.year);if(!group){group={rows:[],normal:[],special:[],cells:new Map()};schoolIndex.set(row.year,group)}group.rows.push(row);const ex=exam(row);if(Object.hasOwn(cols,row.semester)&&ex){group.normal.push(row);for(const key of [[row.semester,row.grade,row.subject,ex],[row.semester,'','',ex]]){const k=key.join('|');if(!group.cells.has(k))group.cells.set(k,[]);group.cells.get(k).push(row)}}else group.special.push(row)}
- years=[...schoolIndex.keys()].sort().reverse();if(!years.includes(year))year=years[0];draw();return true;
+ years=[...schoolIndex.keys()].sort().reverse();chooseSchool();draw();shareSchool();return true;
 }
 applyCatalog(mirror||backup)
 const SCHOOL_API='https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/papers';
@@ -875,7 +1041,7 @@ async function refresh(force=false){
  schoolRefreshFlight=(async()=>{try{
  const res=await fetch(SCHOOL_API+(force?'?fresh=1':''),{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error();const records=await res.json();applyCatalog(records.sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))));sync.textContent='';
  }catch(e){try{if(!mirror){const res=await fetch('./catalog.json',{cache:'no-store',signal:AbortSignal.timeout(5000)});if(res.ok)applyCatalog(await res.json())}}catch{}sync.textContent='暂时无法刷新实时目录，保留上次有效试卷。';}
- finally{button.disabled=false;schoolRefreshFlight=null;}})();return schoolRefreshFlight;
+ finally{button.disabled=false;schoolRefreshFlight=null;schoolLoaded=true;shareSchool()}})();return schoolRefreshFlight;
 }
 $('#refresh').onclick=()=>refresh(true)
 window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
@@ -886,7 +1052,49 @@ const $=s=>document.querySelector('#examArea '+s),el=(t,v,p)=>{const e=document.
 const types=['真题','一模','二模'],labels={'真题':'中考真题','一模':'一模','二模':'二模'},roles={original:'原卷',answer:'答案 / 解析',combined:'原卷及答案',audio:'听力',transcript:'听力文本'};
 let data=[],type='真题',examByType=new Map();
 const unique=xs=>[...new Set(xs)];
-function renderTabs(){const nav=$('#types');nav.replaceChildren();for(const t of types){const b=el('button',undefined,nav);b.type='button';b.setAttribute('aria-pressed',t===type);el('strong',labels[t],b);el('span',(examByType.get(t)?.length||0)+' 套',b);b.onclick=()=>{if(type!==t){type=t;draw()}nav.querySelector('button[aria-pressed=true]')?.focus({preventScroll:true})}}}
+const examSubjects=new Set(['语文','数学','英语','物理','化学','道法','历史','跨学科','科学','生物','地理'])
+let examPlace={year:'',subject:''}
+const yearNodes=new Map(),opening=new WeakSet()
+let linkedPlace=null
+function shareExam(){
+ if(!examArea.hidden)writeRoute('exam',type,examPlace.year,examPlace.subject)
+}
+function rememberDetail(node,year,subject=''){
+ // Initial and hash-driven opens also fire asynchronous toggle events.
+ if(opening.delete(node)&&node.open)return
+ if(examArea.hidden||!node.isConnected||(subject&&!node.closest('.year').open))return
+ if(node.open)examPlace={year,subject}
+ else if(examPlace.year===year&&(!subject||subject===examPlace.subject))
+  examPlace={year:subject?year:'',subject:''}
+ else return
+ shareExam()
+}
+function expand(node){
+ if(!node.open){opening.add(node);node.open=true}
+}
+function openExamPlace(){
+ const found=yearNodes.get(examPlace.year)
+ if(!found)return
+ expand(found.node);found.populate()
+ const subject=found.subjects.get(examPlace.subject)
+ if(subject)expand(subject)
+}
+function locateSharedPaper(){
+ if(examArea.hidden||!linkedPlace||linkedPlace!==examPlace)return
+ const found=yearNodes.get(examPlace.year)
+ if(!found)return
+ // The real-exam view has a flat list, whereas mock exams have subject disclosures.
+ let node=found.node
+ if(examPlace.subject){
+  node=type==='真题'?[...found.node.querySelectorAll('.paper')].find(p=>p.querySelector('strong')?.textContent===examPlace.subject):found.subjects.get(examPlace.subject)
+ }
+ if(!node)return
+ linkedPlace=null
+ const anchor=node.querySelector('summary')||node
+ const rect=anchor.getBoundingClientRect()
+ if(rect.bottom>innerHeight||rect.top<0)anchor.scrollIntoView({block:'center'})
+}
+function renderTabs(){const nav=$('#types');nav.replaceChildren();for(const t of types){const b=el('button',undefined,nav);b.type='button';b.setAttribute('aria-pressed',t===type);el('strong',labels[t],b);el('span',(examByType.get(t)?.length||0)+' 套',b);b.onclick=()=>{if(type!==t){type=t;examPlace={year:'',subject:''};draw();shareExam()}nav.querySelector('button[aria-pressed=true]')?.focus({preventScroll:true})}}}
 function downloadLink(row,file,download=false){return 'https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/exam-library/'+encodeURIComponent(row.id)+'/'+encodeURIComponent(file.role)+(download?'?download=1':'')}
 function link(row,file,label,parent,download=false){const a=el('a',label,parent);if(previewData){a.href='#';a.onclick=e=>{e.preventDefault();alert('这是布局预览，正式上线后可下载。')}}else{a.href=downloadLink(row,file,download);a.setAttribute('download',file.name)}return a}
 function openListening(row,p,toggle,audio){
@@ -1073,20 +1281,27 @@ function openListening(row,p,toggle,audio){
 function makePaper(row,parent){const p=el('div',undefined,parent);p.className='paper';const name=el('div',undefined,p);el('strong',row.type==='真题'?row.subject:(row.district==='上海市'?'上海市中考':row.district),name);if(row.type!=='真题'||row.district!=='上海市')el('small',row.title,name);const a=el('div',undefined,p);a.className='actions';for(const role of ['original','answer','combined','transcript']){const f=row.attachments.find(x=>x.role===role);if(f){const item=link(row,f,roles[role],a);if(role==='original'||role==='combined')item.classList.add('primary-action');if(role==='answer')item.classList.add('answer-action');if(role==='transcript')item.classList.add('transcript-action')}}
  const audio=row.attachments.find(x=>x.role==='audio');if(audio){const b=el('button','听力播放',a);b.type='button';b.className='secondary';b.setAttribute('aria-expanded','false');b.onclick=()=>openListening(row,p,b,audio);link(row,audio,'下载听力',a,true).className='secondary'}
 }
-function draw(){renderTabs();const rows=(examByType.get(type)||[]);$('#resultTitle').textContent=labels[type]+' · 可见 '+rows.length+' 套';$('#examCount').textContent=rows.length?(type==='真题'?'点击年份查看试卷':'点击年份和学科查看试卷'):'';const box=$('#rows');box.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());box.replaceChildren();const years=new Map();for(const r of rows){if(!years.has(r.examYear))years.set(r.examYear,[]);years.get(r.examYear).push(r)}const list=[...years.keys()].sort((a,b)=>b-a);if(!list.length){const p=el('div','暂无符合条件的试卷',box);p.className='empty';return}
- for(const [i,yr] of list.entries()){const rs=years.get(yr),d=el('details',undefined,box);d.className='year';d.open=i===0;const sum=el('summary',undefined,d);el('h2',yr+' 年',sum);el('span',rs.length+' 套',sum).className='count';const ss=el('div',undefined,d);ss.className='subjects';let built=false;
+function draw(){renderTabs();const rows=(examByType.get(type)||[]);$('#resultTitle').textContent=labels[type]+' · 可见 '+rows.length+' 套';$('#examCount').textContent=rows.length?(type==='真题'?'点击年份查看试卷':'点击年份和学科查看试卷'):'';const box=$('#rows');box.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());box.replaceChildren();const years=new Map();for(const r of rows){if(!years.has(r.examYear))years.set(r.examYear,[]);years.get(r.examYear).push(r)}const list=[...years.keys()].sort((a,b)=>b-a);yearNodes.clear()
+ if(!list.length){emptyResults(box);return}
+ for(const [i,yr] of list.entries()){const rs=years.get(yr),d=el('details',undefined,box);d.className='year'
+   const key=String(yr),subjectNodes=new Map()
+   yearNodes.set(key,{node:d,populate,subjects:subjectNodes})
+   if(examPlace.year===key||(!years.has(Number(examPlace.year))&&i===0))expand(d)
+   const sum=el('summary',undefined,d);el('h2',yr+' 年',sum);el('span',rs.length+' 套',sum).className='count';const ss=el('div',undefined,d);ss.className='subjects';let built=false;
    function populate(){if(built||!d.open)return;built=true;
     if(type==='真题'){const papers=el('div',undefined,ss);papers.className='papers truth-papers';const order=['语文','数学','英语','物理','化学','道法','历史','跨学科','科学','地理','生物'];const rank=s=>order.includes(s)?order.indexOf(s):order.length;for(const row of rs.slice().sort((a,b)=>rank(a.subject)-rank(b.subject)||a.subject.localeCompare(b.subject,'zh')||a.district.localeCompare(b.district,'zh')))makePaper(row,papers);return}
     const subjects=new Map();for(const r of rs){if(!subjects.has(r.subject))subjects.set(r.subject,[]);subjects.get(r.subject).push(r)}
-    for(const s of [...subjects.keys()].sort((a,b)=>a.localeCompare(b,'zh'))){const group=subjects.get(s).sort((a,b)=>a.district.localeCompare(b.district,'zh')),subj=el('details',undefined,ss);subj.className='subject';const head=el('summary',undefined,subj);el('h3',s,head);el('span',group.length+' 套',head).className='count';const papers=el('div',undefined,subj);papers.className='papers';let rendered=false;function reveal(){if(!subj.open){subj.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());return}if(!rendered){rendered=true;for(const row of group)makePaper(row,papers)}}subj.addEventListener('toggle',reveal);reveal();}
+    for(const s of [...subjects.keys()].sort((a,b)=>a.localeCompare(b,'zh'))){const group=subjects.get(s).sort((a,b)=>a.district.localeCompare(b.district,'zh')),subj=el('details',undefined,ss);subj.className='subject';subjectNodes.set(s,subj);const head=el('summary',undefined,subj);el('h3',s,head);el('span',group.length+' 套',head).className='count';const papers=el('div',undefined,subj);papers.className='papers';let rendered=false;function reveal(){if(!subj.open){subj.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());return}if(!rendered){rendered=true;for(const row of group)makePaper(row,papers)}}subj.addEventListener('toggle',()=>{reveal();rememberDetail(subj,key,s)})
+     if(examPlace.year===key&&examPlace.subject===s)expand(subj)
+     reveal();}
    }
-   d.addEventListener('toggle',()=>{if(!d.open)d.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());else populate()});populate();
+   d.addEventListener('toggle',()=>{if(!d.open)d.querySelectorAll('.listening-panel').forEach(x=>x.cleanup());else populate();rememberDetail(d,key)});populate();
  }}
 /* Public exam schema shared with publish.yml. Inventory counts can decrease. */
 function validExamRows(rows){
  if(!Array.isArray(rows)||!rows.length)return false;
  const ids=new Set(),categories=new Set(['真题','一模','二模']);
- const subjects=new Set(['语文','数学','英语','物理','化学','道法','历史','跨学科','科学','生物','地理']);
+ const subjects=examSubjects;
  const label=v=>typeof v==='string'&&v.trim().length>0&&v.length<=255&&!/[\x00-\x1f\x7f]/.test(v);
  for(const r of rows){
   if(!r||typeof r.id!=='string'||!/^e-[a-f0-9]{64}$/.test(r.id)||ids.has(r.id)||!categories.has(r.type)||!subjects.has(r.subject))return false;
@@ -1130,7 +1345,7 @@ async function readCatalog(url,ms){
 function showRows(rows){
  data=rows;examByType=new Map(types.map(t=>[t,[]]));
  for(const row of rows)examByType.get(row.type).push(row);
- draw();
+ draw();locateSharedPaper()
 }
 function status(){
  const box=$('#examStatus');box.replaceChildren();box.hidden=!current;
@@ -1140,13 +1355,13 @@ function status(){
  const title=(current.live?'在线核对于 ':'目录生成于 ')+stamp+'（北京时间）';
  if(!current.rows.length){
   el('span',title+(busy?' · 正在更新':failed?' · 更新失败，暂无可用目录':' · 在线目录为空，暂无可用试卷'),box);
-  if(!busy)el('button','重试更新',box).onclick=init;
+  if(!busy)el('button','重试更新',box).onclick=()=>init(true);
   return;
  }
  el('span',title+(pending?' · 新目录可用':busy?' · 正在更新':stale?' · 暂用上次目录，下载以服务器为准':''),box);
  if(pending||(!busy&&stale)){
   const button=el('button',pending?'查看新目录':'重试更新',box);button.type='button';
-  button.onclick=()=>{if(pending&&timely(pending))applySnapshot(pending);else init()};
+  button.onclick=()=>{if(pending&&timely(pending))applySnapshot(pending);else init(true)};
  }
 }
 function scheduleCheck(){
@@ -1156,12 +1371,12 @@ function scheduleCheck(){
 }
 function clearRows(){
  $('#rows').querySelectorAll('.listening-panel').forEach(x=>x.cleanup());
- $('#rows').replaceChildren();$('#types').replaceChildren();$('#resultTitle').textContent=labels[type];data=[];examByType.clear();
+ $('#rows').replaceChildren();$('#types').replaceChildren();$('#resultTitle').textContent=labels[type];data=[];examByType.clear();yearNodes.clear();
 }
 function applySnapshot(snapshot){
  // Updating a timestamp must not rebuild an expanded year or interrupt playback.
  if(!snapshot.rows.length){
-  clearRows();$('#examCount').textContent='暂无可用试卷';
+  clearRows();$('#examCount').textContent='暂无可用试卷';emptyResults($('#rows'));
  }else if(!current||snapshot.rows!==current.rows)showRows(snapshot.rows);
  current=snapshot;pending=null;
  scheduleCheck();
@@ -1174,6 +1389,11 @@ function withdrawn(before,after){
   return !files||r.attachments.some(f=>!files.some(g=>g.role===f.role&&g.name===f.name&&g.size===f.size));
  });
 }
+function needsLinkedPaper(rows){
+ if(!linkedPlace||linkedPlace!==examPlace||examArea.hidden||$('#rows .listening-panel'))return false
+ const matches=r=>r.type===type&&String(r.examYear)===examPlace.year&&(!examPlace.subject||r.subject===examPlace.subject)
+ return rows.some(matches)&&!data.some(matches)
+}
 function offer(snapshot,live){
  if(!verified(snapshot,live))return false;
  const next={generatedAt:snapshot.generatedAt,rows:snapshot.rows,live};
@@ -1184,7 +1404,7 @@ function offer(snapshot,live){
   try{sessionStorage.removeItem(examKey)}catch{}
  }
  if(current&&JSON.stringify(current.rows)===JSON.stringify(next.rows))next.rows=current.rows;
- if(current&&current.rows.length&&next.rows!==current.rows&&!withdrawn(current.rows,next.rows)){
+ if(current&&current.rows.length&&next.rows!==current.rows&&!withdrawn(current.rows,next.rows)&&!needsLinkedPaper(next.rows)){
   pending=next;status(); // Additions may wait. Withdrawals must disappear immediately.
  }else applySnapshot(next);
  return true;
@@ -1193,52 +1413,110 @@ function checkExpiry(){
  if(!current)return;
  if(timely(current)){scheduleCheck();status();return}
  if(timely(pending)){applySnapshot(pending);return}
- current=pending=null;
+ ++examRun;busy=false;current=pending=null;
  clearRows();
  $('#examCount').textContent='目录已过期，正在更新…';status();init();
 }
-async function fetchExamCatalog(){
+let examRun=0
+const freshAge=30*60*1000
+async function fetchExamCatalog(run,manual){
  if(!current)try{
-  const cached=JSON.parse(sessionStorage.getItem(examKey)||'null');
-  if(cached&&typeof cached.live==='boolean'&&verified(cached,cached.live))applySnapshot(cached);
+  const cached=JSON.parse(sessionStorage.getItem(examKey)||'null')
+  if(cached&&typeof cached.live==='boolean'&&verified(cached,cached.live))applySnapshot(cached)
  }catch{}
- // A slow mirror gets a head start, then both reads run under separate deadlines.
- let liveRequest;
+ let liveRequest
  function startLive(){
+  if(run!==examRun)return
   if(!liveRequest)liveRequest=readCatalog('https://leiqiu-english-papers.rachelzhang.chatgpt.site/api/exam-library',liveBudget)
-   .then(rows=>offer({generatedAt:new Date().toISOString(),rows},true)).catch(()=>false);
+    .then(rows=>run===examRun&&offer({generatedAt:new Date().toISOString(),rows},true)).catch(()=>false)
+  return liveRequest
  }
- if((pending||current)?.live){
-  startLive();failed=!await liveRequest;return;
+ if(!manual&&!(pending||current)?.live){
+  const hedge=setTimeout(startLive,liveDelay)
+  try{
+   const snapshot=await readCatalog('./exam-catalog.json',staticBudget)
+   if(run!==examRun)return
+   offer(snapshot,false)
+  }catch{}finally{clearTimeout(hedge)}
+  if(run!==examRun)return
+  // A valid, visible young mirror can be used while the same live read revalidates it.
+  const best=pending||current
+  if(best&&!best.live&&timely(best)&&Date.now()-Date.parse(best.generatedAt)<=freshAge){
+   startLive()
+   return
+  }
  }
- const hedge=setTimeout(startLive,liveDelay);
- try{
-  const snapshot=await readCatalog('./exam-catalog.json',staticBudget);
-  offer(snapshot,false);
- }catch{}finally{clearTimeout(hedge)}
- // Revalidate once even when the mirror is young. Do not wait to show valid rows.
- startLive();failed=!await liveRequest;
+ const ok=await startLive()
+ if(run===examRun)failed=!ok
 }
-async function init(){
- if(busy)return;
+async function init(manual=false){
+ if(busy)return
  if(previewData){$('#preview').hidden=false;showRows(previewData.filter(r=>types.includes(r.type)));return}
- busy=true;failed=false;status();
- try{await fetchExamCatalog()}finally{
-  busy=false;status();
-  if(!current){
-   $('#examCount').textContent='目录暂时无法读取';$('#rows').replaceChildren();
-   const box=el('div',undefined,$('#rows'));box.className='empty';el('p','暂时无法读取目录，请稍后重试。',box);
-   const b=el('button','重新加载',box);b.className='retry';b.onclick=()=>{b.disabled=true;b.textContent='重新加载中…';init()};
+ const run=++examRun
+ busy=true;failed=false;status()
+ try{await fetchExamCatalog(run,manual)}finally{
+  if(run===examRun){
+   busy=false;status()
+   if(!current){
+    $('#examCount').textContent='目录暂时无法读取';$('#rows').replaceChildren()
+    const box=el('div',undefined,$('#rows'));box.className='empty';el('p','暂时无法读取目录，请稍后重试。',box)
+    const b=el('button','重新加载',box);b.className='retry'
+    b.onclick=()=>{b.disabled=true;b.textContent='重新加载中…';init(true)}
+   }
   }
  }
 }
 window.addEventListener('pageshow',checkExpiry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkExpiry()});
 
-let initialized=false;
-const school=document.querySelector('#schoolArea'),examArea=document.querySelector('#examArea'),schoolTab=document.querySelector('#schoolTab'),examTab=document.querySelector('#examTab');
-function showArea(exams){school.hidden=exams;examArea.hidden=!exams;schoolTab.setAttribute('aria-pressed',!exams);examTab.setAttribute('aria-pressed',exams);
- if(exams)checkExpiry();
- if(exams&&!initialized){initialized=true;init()}else if(!exams){examArea.querySelectorAll('audio').forEach(x=>x.pause())}}
-schoolTab.onclick=()=>showArea(false);examTab.onclick=()=>showArea(true);
+let initialized=false
+const school=document.querySelector('#schoolArea'),examArea=document.querySelector('#examArea'),schoolTab=document.querySelector('#schoolTab'),examTab=document.querySelector('#examTab')
+function showArea(exams){
+ school.hidden=exams;examArea.hidden=!exams
+ schoolTab.setAttribute('aria-pressed',!exams);examTab.setAttribute('aria-pressed',exams)
+ if(!exams){
+  examArea.querySelectorAll('audio').forEach(x=>x.pause())
+  shareSchool();return
+ }
+ checkExpiry()
+ if(!initialized){initialized=true;init()}
+ shareExam()
+}
+function readRoute(){
+ let parts
+ try{parts=location.hash.slice(1).split('/').map(decodeURIComponent)}catch{return null}
+ const [area,value,y,subject]=parts
+ if(area==='school'&&parts.length===3&&/^\d{4}-\d{4}$/.test(value)&&
+    Number(value.slice(0,4))+1===Number(value.slice(-4))&&Object.hasOwn(cols,y))
+  return {area,year:value,term:y}
+ if(area==='exam'&&parts.length>=2&&parts.length<=4&&types.includes(value)){
+  if(parts.length>=3&&(!/^\d{4}$/.test(y)||+y<1900||+y>new Date().getUTCFullYear()+1))return null
+  if(parts.length===4&&!examSubjects.has(subject))return null
+  return {area,type:value,year:y||'',subject:subject||''}
+ }
+ return null
+}
+function route(){
+ const target=readRoute()
+ if(!target&&location.hash&&location.hash!=='#school'&&!/^#(?:school|exam)(?:\/|$)/.test(location.hash))return
+ if(target?.area==='exam'){
+  const change=type!==target.type
+  type=target.type;examPlace={year:target.year,subject:target.subject}
+  linkedPlace=target.year?examPlace:null
+  if(change&&data.length)draw()
+  else openExamPlace()
+  showArea(true)
+  if(timely(pending)&&needsLinkedPaper(pending.rows))applySnapshot(pending)
+  locateSharedPaper()
+ }else{
+  linkedPlace=null
+  restoreSchool(target);showArea(false)
+ }
+}
+schoolTab.onclick=()=>showArea(false)
+examTab.onclick=()=>showArea(true)
+window.addEventListener('hashchange',route)
+schoolReady=true
+if(location.hash)route()
+else shareSchool()
 })();</script></html>

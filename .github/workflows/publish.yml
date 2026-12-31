@@ -25,19 +25,47 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: library-cache
-          key: library-v1-${{ hashFiles('catalog.json') }}
-          restore-keys: library-v1-
+          key: library-v2-${{ hashFiles('catalog.json') }}
+          restore-keys: |
+            library-v2-
+            library-v1-
       - name: Build and check public downloads
         run: |
           node --input-type=module <<'JS'
-          import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises'
+          import {constants,copyFile,lstat,mkdir,readFile,readdir,unlink,writeFile} from 'node:fs/promises'
           import {createHash} from 'node:crypto'
           const origin='https://leiqiu-english-papers.rachelzhang.chatgpt.site'
           const rows=JSON.parse(await readFile('catalog.json','utf8'))
-          if(!Array.isArray(rows))throw Error('Invalid catalog')
+          if(!Array.isArray(rows)||!rows.length)throw Error('Invalid or empty school catalog')
+          const ids=new Set()
+          for(const r of rows){
+            if(typeof r?.id!=='string'||!/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,79}$/.test(r.id)||ids.has(r.id))throw Error('Invalid or duplicate ID')
+            ids.add(r.id)
+            if(!['title','year','semester','grade','subject','exam','publishedAt'].every(k=>typeof r[k]==='string'&&r[k].trim())||
+               !Number.isFinite(Date.parse(r.publishedAt))||!Array.isArray(r.files)||!r.files.length||
+               ('fileCount' in r&&r.fileCount!==r.files.length))throw Error('Incomplete school catalog entry: '+r.id)
+            const names=new Set()
+            for(const f of r.files){
+              const name=f?.name
+              if(typeof name!=='string'||!/^[^/\\\x00-\x1f\x7f]+\.docx?$/i.test(name)||name.startsWith('.')||Buffer.byteLength(name)>255||names.has(name))throw Error('Invalid or duplicate filename: '+r.id)
+              names.add(name)
+            }
+          }
           rows.sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)))
-          await mkdir('site/papers',{recursive:true})
-          await mkdir('library-cache',{recursive:true})
+          async function directory(path){
+            await mkdir(path,{recursive:true})
+            const info=await lstat(path)
+            if(!info.isDirectory())throw Error('Expected a real directory: '+path)
+            return info
+          }
+          const writeSite=(path,data)=>writeFile(path,data,{flag:'wx'})
+          await directory('site')
+          await directory('site/papers')
+          const cacheRoot=await directory('library-cache')
+          async function checkCacheRoot(){
+            const current=await lstat('library-cache')
+            if(!current.isDirectory()||current.dev!==cacheRoot.dev||current.ino!==cacheRoot.ino)throw Error('Cache directory changed')
+          }
           async function get(path){
             for(let n=1;n<=4;n++){
               try{
@@ -47,30 +75,37 @@ jobs:
               }catch(e){if(n===4)throw e;await new Promise(resolve=>setTimeout(resolve,1000*n))}
             }
           }
-          const tasks=[]
+          const tasks=[],usedKeys=new Set(),newFiles=[]
           for(const r of rows){
-            if(!/^[a-zA-Z0-9_.-]{1,80}$/.test(r.id)||r.id.startsWith('.'))throw Error('Invalid ID')
             const dir='site/papers/'+r.id
-            await mkdir(dir,{recursive:true})
+            await directory(dir)
             r.files.forEach(({name},i)=>tasks.push(async()=>{
-              if(!/^[^/\\]+\.docx?$/i.test(name)||name.startsWith('.')||Buffer.byteLength(name)>255)throw Error('Invalid filename: '+name)
-              const key='library-cache/'+createHash('sha256').update(JSON.stringify([r.id,r.publishedAt,i,name])).digest('hex')
-              let b=await readFile(key).catch(()=>null)
-              if(!b){
+              const key=createHash('sha256').update(JSON.stringify([r.id,r.publishedAt,i,name])).digest('hex')
+              const cached='library-cache/'+key,target=dir+'/'+name
+              let b
+              await checkCacheRoot()
+              try{
+                if(!(await lstat(cached)).isFile())throw Error('Invalid cache entry: '+key)
+                b=await readFile(cached,{flag:constants.O_RDONLY|constants.O_NOFOLLOW})
+              }catch(e){
+                if(e.code!=='ENOENT')throw e
                 b=await get('/api/papers/'+r.id+'/'+i)
-                if(!['504b0304','d0cf11e0'].includes(b.subarray(0,4).toString('hex')))throw Error('Invalid document: '+name)
-                await writeFile(key,b)
+                newFiles.push([target,cached])
               }
-              await copyFile(key,dir+'/'+name)
+              if(!['504b0304','d0cf11e0'].includes(b.subarray(0,4).toString('hex')))throw Error('Invalid document: '+name)
+              await writeSite(target,b)
+              usedKeys.add(key)
             }))
           }
-          console.log(rows.length+' sets, '+tasks.length+' files')
+          const expected=tasks.length
+          console.log(rows.length+' sets, '+expected+' files')
           await Promise.all(Array.from({length:6},async()=>{while(tasks.length)await tasks.shift()()}))
+          if(usedKeys.size!==expected)throw Error('Incomplete paper mirror')
           let html=(await readFile('parent.html','utf8')).replaceAll("'/api/papers","'"+origin+"/api/papers")
           if(!html.includes('const mirror=null;'))throw Error('Expected free catalog template')
           html=html.replace('const mirror=null;',()=> 'const mirror='+JSON.stringify(rows).replaceAll('<','\\u003c')+';')
-          await writeFile('site/index.html',html)
-          await writeFile('site/catalog.json',JSON.stringify(rows))
+          await writeSite('site/index.html',html)
+          await writeSite('site/catalog.json',JSON.stringify(rows))
           // Mirror only the public catalog metadata, never exam attachments or private storage keys.
           /* Public exam schema shared with parent.html. Inventory counts can decrease. */
           function validExamRows(rows){
@@ -95,9 +130,42 @@ jobs:
           const catalog=JSON.parse((await get('/api/exam-library')).toString('utf8'))
           if(!validExamRows(catalog))throw Error('Invalid or incomplete exam catalog; keep previous Pages deployment')
           const examRows=catalog.map(({id,title,examYear,district,type,subject,attachments})=>({id,title,examYear,district,type,subject,attachments:attachments.map(({role,name,size})=>({role,name,size}))}))
-          await writeFile('site/exam-catalog.json',JSON.stringify({generatedAt:new Date().toISOString(),rows:examRows}))
+          await writeSite('site/exam-catalog.json',JSON.stringify({generatedAt:new Date().toISOString(),rows:examRows}))
           console.log('Exam catalog snapshot: '+examRows.length+' sets')
-          await writeFile('site/wechat-qr.jpg',await get('/wechat-qr.jpg'))
+          const qr=await get('/wechat-qr.jpg')
+          if(qr.subarray(0,3).toString('hex')!=='ffd8ff')throw Error('Invalid QR image')
+          await writeSite('site/wechat-qr.jpg',qr)
+
+          async function treeBytes(dir){
+            let total=0
+            for(const name of await readdir(dir)){
+              const path=dir+'/'+name,info=await lstat(path)
+              if(info.isDirectory())total+=await treeBytes(path)
+              else if(info.isFile())total+=info.size
+              else throw Error('Unexpected site entry: '+path)
+            }
+            return total
+          }
+          const bytes=await treeBytes('site'),mb=bytes/(1024*1024)
+          console.log('site/ total: '+mb.toFixed(2)+' MB ('+bytes+' bytes)')
+          if(mb>800)console.log('::warning::site/ exceeds 800 MB ('+bytes+' bytes). Deployment will continue.')
+
+          // Leave the restored cache untouched until the entire site has passed validation.
+          for(const [from,to] of newFiles){
+            await checkCacheRoot()
+            await copyFile(from,to,constants.COPYFILE_EXCL)
+          }
+          let removed=0
+          await checkCacheRoot()
+          for(const name of await readdir('library-cache')){
+            if(!/^[0-9a-f]{64}$/.test(name)||usedKeys.has(name))continue
+            await checkCacheRoot()
+            const path='library-cache/'+name
+            if(!(await lstat(path)).isFile())continue
+            await unlink(path)
+            removed++
+          }
+          console.log('library-cache: '+usedKeys.size+' in use, '+removed+' obsolete files removed')
           JS
       - uses: actions/upload-pages-artifact@v3
         with:
